@@ -1,0 +1,93 @@
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+function check(ok, message) {
+  if (!ok) throw new Error(message);
+}
+const text = s => typeof s === 'string' && s.trim().length > 0;
+function index(rows, label) {
+  check(Array.isArray(rows), label + ' 应为数组');
+  const map = new Map();
+  for (const row of rows) {
+    check(text(row?.id) && !map.has(row.id), label + ' 标识缺失或重复 ' + row?.id);
+    map.set(row.id, row);
+  }
+  return map;
+}
+function refs(ids, map, where) {
+  check(Array.isArray(ids), where + ' 缺少引用列表');
+  for (const id of ids) check(map.has(id), where + ' 未定义 ' + id);
+  return ids;
+}
+
+export function audit({knowledge, objects, videos}) {
+  const goals = index(knowledge, '知识');
+  const cases = index(objects, '对象');
+  index(videos, '视频');
+  for (const item of objects) check(text(item.source), item.id + ' 缺少出处');
+  const visiting = new Set(), done = new Set();
+  function visit(id) {
+    if (done.has(id)) return;
+    check(!visiting.has(id), '循环依赖 ' + [...visiting, id].join(' → '));
+    visiting.add(id);
+    const goal = goals.get(id);
+    check(text(goal.outcome), id + ' 缺少学习目标');
+    for (const dep of refs(goal.requires, goals, id)) visit(dep);
+    visiting.delete(id);
+    done.add(id);
+  }
+  for (const id of goals.keys()) visit(id);
+
+  const errors = [];
+  const rows = new Map(knowledge.map(g => [g.id, {...g, plan: [], reviewed: [], uses: []}]));
+  // A future lesson cannot fill a gap in the currently reviewed sequence.
+  const planned = new Set(), reviewed = new Set();
+  for (const video of videos) {
+    const live = video.status === 'reviewed';
+    check(live || video.status === 'planned', video.id + ' 状态无效');
+    check(Array.isArray(video.steps) && video.steps.length, video.id + ' 缺少段落');
+    let last = -1;
+    for (const [i, step] of video.steps.entries()) {
+      const at = video.id + ' #' + (i + 1);
+      if (live) {
+        check(Number.isFinite(step.second) && step.second >= 0 && step.second > last, at + ' 成片时间缺失或顺序错误');
+        last = step.second;
+      }
+      const place = live ? at + ' @' + last + 's' : at;
+      const teach = refs(step.teach, goals, at);
+      const use = refs(step.use, goals, at);
+      refs(step.objects ?? [], cases, at);
+      const needs = new Set([...use, ...teach.flatMap(id => goals.get(id).requires)]);
+      // All inputs must be available before this step starts.
+      for (const id of needs) {
+        rows.get(id).uses.push(place);
+        if (!planned.has(id)) errors.push(at + ' 尚未讲授 ' + id);
+        else if (live && !reviewed.has(id)) errors.push(at + ' 前置仅在计划中 ' + id);
+      }
+      for (const id of teach) {
+        if (live) check(text(step.evidence?.[id]), place + ' 缺少讲解证据 ' + id);
+        planned.add(id);
+        rows.get(id).plan.push(place);
+        if (live) {
+          reviewed.add(id);
+          rows.get(id).reviewed.push(place + ' ' + step.evidence[id]);
+        }
+      }
+    }
+  }
+  return {errors, rows: [...rows.values()]};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const dir = process.argv[2] ?? 'courses/gpu';
+  const load = key => JSON.parse(readFileSync(resolve(dir, key + '.json'), 'utf8'));
+  const {errors, rows} = audit({knowledge: load('knowledge'), objects: load('objects'), videos: load('videos')});
+  for (const r of rows) {
+    console.log([r.id, r.outcome, r.plan.join('、') || '未排课', r.reviewed.join('、') || '未审', r.uses.join('、') || '未调用'].join(' | '));
+  }
+  if (!rows.length) console.log('知识清单尚未建立，无法评估覆盖情况。');
+  else console.log('目标 %d，已排入 %d，已审讲解 %d', rows.length, rows.filter(r => r.plan.length).length, rows.filter(r => r.reviewed.length).length);
+  for (const error of errors) console.error(error);
+  if (errors.length || !rows.length || (process.argv.includes('--complete') && rows.some(r => !r.reviewed.length))) process.exitCode = 1;
+}
