@@ -1,0 +1,11 @@
+[
+  {"id":"timing","tool":"剪辑时间轴","requires":[]},
+  {"id":"model","tool":"建模","requires":[]},
+  {"id":"camera","tool":"相机轨迹","requires":["timing"]},
+  {"id":"surface","tool":"三维渲染","requires":["model","camera"]},
+  {"id":"projection","tool":"顶点投影","requires":["model","camera"]},
+  {"id":"labels","tool":"二维标注","requires":["projection","timing"]},
+  {"id":"sound","tool":"声音编辑","requires":["timing"]},
+  {"id":"preview","tool":"视听合成","requires":["surface","labels","sound"]},
+  {"id":"review","tool":"成片检查","requires":["preview"]}
+]
