@@ -1,1 +1,163 @@
-[]
+[
+  {
+    "id": "matrix",
+    "kind": "book",
+    "source": "Immersive Linear Algebra §6 Matrix-Matrix Multiplication https://immersivemath.com/ila/ch06_matrices/ch06.html",
+    "claim": "输出由左边的行和右边的列配对求和",
+    "scope": "实数与兼容形状"
+  },
+  {
+    "id": "mit",
+    "kind": "course",
+    "source": "MIT 18.06SC 1.3 Multiplication and Inverse Matrices https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/1963da71c4d96e5d14e7939780f79bcc_MIT18_06SCF11_Ses1.3sum.pdf",
+    "claim": "可按列组合、按行列点积或按块理解同一乘积",
+    "scope": "重新组织实数运算"
+  },
+  {
+    "id": "cgt",
+    "kind": "course",
+    "source": "3Blue1Brown Essence of Linear Algebra Ch.3 基向量变换 https://www.3blue1brown.com/lessons/linear-transformations/",
+    "claim": "基向量的像给出矩阵的列",
+    "scope": "以列表示输入的线性变换"
+  },
+  {
+    "id": "torch",
+    "kind": "spec",
+    "source": "torch.nn.Linear Shape 与公式 https://docs.pytorch.org/docs/main/generated/torch.nn.Linear.html",
+    "claim": "对末维做 xWᵀ+b，权重按输出与输入维度组织",
+    "scope": "接口形状不承诺运行时复制"
+  },
+  {
+    "id": "attn",
+    "kind": "history",
+    "source": "Attention Is All You Need §3.2.1–2 https://arxiv.org/abs/1706.03762",
+    "claim": "多头注意力有学习得到的查询键值投影",
+    "scope": "原始 Transformer"
+  },
+  {
+    "id": "roof",
+    "kind": "history",
+    "source": "03_papers_and_patents/Williams_Waterman_Patterson_2008_Roofline.pdf operational intensity 段与图 3",
+    "claim": "用经过缓存后到达主存的字节定义操作强度",
+    "scope": "需匹配带宽边界"
+  },
+  {
+    "id": "float",
+    "kind": "spec",
+    "source": "06_course_references/Floating_Point_on_NVIDIA_GPU.pdf §2.3 和 §3 Dot Product",
+    "claim": "融合乘加在乘加结束时舍入，分开计算可能不同",
+    "scope": "对应精度和舍入模式"
+  },
+  {
+    "id": "bp",
+    "kind": "spec",
+    "source": "02_nvidia_cuda_docs/CUDA_C_Best_Practices_Guide.pdf 13.5 图 3、6、11 和 §10.2.3.2",
+    "claim": "相邻线程的同时访问和分块复用是两种优化",
+    "scope": "标量全局访问、指定 CUDA 设备"
+  },
+  {
+    "id": "cs",
+    "kind": "course",
+    "source": "04_university_lectures/Caltech_CS179_2020_Lec04_GPU_Memory_Systems.pdf PDF 13 Memory Coalescing",
+    "claim": "合并访问应按 warp 分析",
+    "scope": "课程示意的事务粒度需按目标复核"
+  },
+  {
+    "id": "vx",
+    "kind": "implementation",
+    "source": "05_open_rtl/vortex/tests/regression/sgemm/kernel.cpp kernel_main 普通分支，指纹见报告",
+    "claim": "二维索引决定一个输出，沿 e 累加",
+    "scope": "该方阵样例的非宽加载分支"
+  },
+  {
+    "id": "ptx",
+    "kind": "spec",
+    "source": "LLVM NVPTX User Guide Introduction 与 Linking with Driver API https://llvm.org/docs/NVPTXUsage.html",
+    "claim": "NVPTX 后端与驱动 JIT 是两个可区分的阶段",
+    "scope": "NVPTX 工具链"
+  },
+  {
+    "id": "driver",
+    "kind": "implementation",
+    "source": "gemm.ps1 Source、Run 和 gemm.csv，driver 616.87",
+    "claim": "修改 B 的起始偏移和步长可保留数值输出，改变实测耗时",
+    "scope": "本机三个尺寸小整数，主机批计时"
+  },
+  {
+    "id": "tiling",
+    "kind": "implementation",
+    "source": "06_course_references/Triton_Matmul.html.txt L2 Cache Optimizations 与 matmul_kernel",
+    "claim": "程序实例负责输出块，块顺序影响复用机会",
+    "scope": "教程配置"
+  },
+  {
+    "id": "cutlass",
+    "kind": "implementation",
+    "source": "CUTLASS 4.5.2 Efficient GEMM Loop Nest https://docs.nvidia.com/cutlass/4.5.2/media/docs/cpp/efficient_gemm.html",
+    "claim": "不同层次的分块分别承担数据复用与计算",
+    "scope": "教程中的 CUDA 实现"
+  },
+  {
+    "id": "fpunit",
+    "kind": "implementation",
+    "source": "05_open_rtl/vortex/hw/rtl/fpu/VX_fma_unit_rtl.sv 57–84",
+    "claim": "总延迟参数用于分配乘法级与其他级，掩码分段传播",
+    "scope": "Vortex 指定 RTL 配置"
+  },
+  {
+    "id": "pe",
+    "kind": "implementation",
+    "source": "05_open_rtl/vortex/hw/rtl/tcu/VX_tcu_pe.sv 138–170 pipe_fedp",
+    "claim": "行列和累加输入携带格式经过流水寄存器",
+    "scope": "条件编译分支"
+  },
+  {
+    "id": "tcu",
+    "kind": "implementation",
+    "source": "05_open_rtl/vortex/tests/regression/sgemm_tcu/kernel.cpp k_tiles",
+    "claim": "片段加载与 mma_sync 在 K 方向迭代",
+    "scope": "KUNROLL 大于 1 的分支"
+  },
+  {
+    "id": "pipe",
+    "kind": "course",
+    "source": "MIT 6.004 Pipelined worksheet Latency and throughput https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/db49e401bf3dff26f96252c672480569_pipelined_answers.pdf",
+    "claim": "单个任务延迟与单位时间完成数分开计算",
+    "scope": "无阻塞理想例"
+  },
+  {
+    "id": "digital",
+    "kind": "course",
+    "source": "CMU 18-240 Topics https://courses.apps.ece.cmu.edu/18240",
+    "claim": "数字表示、组合逻辑与时序系统是数字设计的基础训练",
+    "scope": "教学范围"
+  },
+  {
+    "id": "amd",
+    "kind": "spec",
+    "source": "06_course_references/rdna4-instruction-set-architecture.pdf 图 2 与 §1.2.2.1",
+    "claim": "工作组内可通过 LDS 共享数据",
+    "scope": "RDNA4"
+  },
+  {
+    "id": "ga",
+    "kind": "spec",
+    "source": "01_nvidia_whitepapers/NVIDIA_Ampere_GA100_Whitepaper.pdf 图 6",
+    "claim": "完整 GA100 示意与 A100 产品启用的 SM 数量不同",
+    "scope": "仅该图与产品"
+  },
+  {
+    "id": "flash",
+    "kind": "history",
+    "source": "06_course_references/FlashAttention-2205.14135.pdf 图 1 和算法 1",
+    "claim": "分块和在线统计避免完整中间注意力矩阵写回",
+    "scope": "原始注意力算法"
+  },
+  {
+    "id": "fa3",
+    "kind": "frontier",
+    "source": "FlashAttention-3 Abstract 与 §3 https://arxiv.org/abs/2407.08608",
+    "claim": "通过异步执行与低精度重组注意力计算",
+    "scope": "Hopper 研究，未在本机复现"
+  }
+]

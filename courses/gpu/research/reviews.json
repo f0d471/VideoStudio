@@ -1,1 +1,418 @@
-[]
+[
+  {
+    "id": "check-index",
+    "topic": "same-computation",
+    "findings": [
+      "vx",
+      "matrix"
+    ],
+    "needs": [
+      "task-index"
+    ],
+    "decision": "include",
+    "goals": [
+      "index"
+    ],
+    "reason": "给顶点编号需要读出一排数中给定位置的值并从零编号。验收深度为理论与应用，用新条件考查位置 2 为什么是第三项。"
+  },
+  {
+    "id": "check-pair",
+    "topic": "same-computation",
+    "findings": [
+      "matrix",
+      "mit"
+    ],
+    "needs": [
+      "task-pair"
+    ],
+    "decision": "include",
+    "goals": [
+      "pair"
+    ],
+    "reason": "手算坐标需要将两组等长数据按位置相乘求和，区分部分和与新输入。验收深度为理论与应用，用新条件考查把 5 改为 6 并预测差值。"
+  },
+  {
+    "id": "check-matrix",
+    "topic": "same-computation",
+    "findings": [
+      "mit",
+      "matrix"
+    ],
+    "needs": [
+      "task-matrix"
+    ],
+    "decision": "include",
+    "goals": [
+      "matrix"
+    ],
+    "reason": "批量变换需要由点积推出矩阵形状和每个输出所用的行列。验收深度为理论与应用，用新条件考查两行三列乘三行四列，指出第一个输出的三对输入。"
+  },
+  {
+    "id": "check-geom",
+    "topic": "same-computation",
+    "findings": [
+      "cgt",
+      "mit"
+    ],
+    "needs": [
+      "task-geom"
+    ],
+    "decision": "include",
+    "goals": [
+      "geom"
+    ],
+    "reason": "改变模型形状需要用两根单位方向的像构造二维线性变换，预测顶点位置。验收深度为理论与应用，用新条件考查解释新横坐标为 23 而纵坐标不变。"
+  },
+  {
+    "id": "check-projection",
+    "topic": "same-computation",
+    "findings": [
+      "torch",
+      "attn"
+    ],
+    "needs": [
+      "task-projection"
+    ],
+    "decision": "include",
+    "goals": [
+      "projection"
+    ],
+    "reason": "批量投影需要区分输入位置和特征维，算无偏置的线性投影。验收深度为理论与应用，用新条件考查权重按输出存放时标出一个分量所读的元素。"
+  },
+  {
+    "id": "check-layout",
+    "topic": "same-computation",
+    "findings": [
+      "vx",
+      "driver"
+    ],
+    "needs": [
+      "task-layout"
+    ],
+    "decision": "include",
+    "goals": [
+      "layout"
+    ],
+    "reason": "定位矩阵元素需要从行列号推出行优先偏移，区分换索引和重新排布。验收深度为理论与应用，用新条件考查手算两种布局下同一元素的编号。"
+  },
+  {
+    "id": "check-parallel",
+    "topic": "same-computation",
+    "findings": [
+      "mit",
+      "float"
+    ],
+    "needs": [
+      "task-parallel"
+    ],
+    "decision": "include",
+    "goals": [
+      "parallel"
+    ],
+    "reason": "安排计算需要按读写依赖区分可同时计算的乘积和等待累加的步骤。验收深度为理论与应用，用新条件考查画四项相加的链与树并比较依赖步数。"
+  },
+  {
+    "id": "check-thread",
+    "topic": "same-computation",
+    "findings": [
+      "vx",
+      "bp"
+    ],
+    "needs": [
+      "task-thread"
+    ],
+    "decision": "include",
+    "goals": [
+      "thread"
+    ],
+    "reason": "分派输出需要从重复执行同一程序的独立索引推出线程与线程块分工。验收深度为理论与应用，用新条件考查计算块坐标和局部编号对应的行列并检查边界。"
+  },
+  {
+    "id": "check-warp",
+    "topic": "same-computation",
+    "findings": [
+      "cs",
+      "bp",
+      "driver"
+    ],
+    "needs": [
+      "task-warp"
+    ],
+    "decision": "include",
+    "goals": [
+      "warp"
+    ],
+    "reason": "跟踪 32 个线程需要说明一组线程执行同一加载操作时如何列出地址集合。验收深度为理论与应用，用新条件考查用固定 k 画出同一行中连续列的访问。"
+  },
+  {
+    "id": "check-binary",
+    "topic": "same-computation",
+    "findings": [
+      "digital",
+      "bp"
+    ],
+    "needs": [
+      "task-binary"
+    ],
+    "decision": "include",
+    "goals": [
+      "binary"
+    ],
+    "reason": "确定存储需求需要解释位、字节和定宽表示，换算元素编号与字节偏移。验收深度为理论与应用，用新条件考查计算 32 个 32 位元素的字节数。"
+  },
+  {
+    "id": "check-coalesce",
+    "topic": "same-computation",
+    "findings": [
+      "bp",
+      "cs",
+      "driver"
+    ],
+    "needs": [
+      "task-coalesce"
+    ],
+    "decision": "include",
+    "goals": [
+      "coalesce"
+    ],
+    "reason": "预测访存差异需要计算对齐时一次标量读取覆盖的 32 字节区段，区别地址跨度和有效数据量。验收深度为工程实现，用新条件考查手算 N=512 的两组区段数并解释适用条件。"
+  },
+  {
+    "id": "check-codegen",
+    "topic": "same-computation",
+    "findings": [
+      "ptx",
+      "driver"
+    ],
+    "needs": [
+      "task-codegen"
+    ],
+    "decision": "include",
+    "goals": [
+      "codegen"
+    ],
+    "reason": "辨认编译产物需要辨别源程序、虚拟指令、目标机器码和驱动加载的职责。验收深度为理论与应用，用新条件考查指出手写 PTX 实验省略了哪些前端阶段。"
+  },
+  {
+    "id": "check-kernel",
+    "topic": "same-computation",
+    "findings": [
+      "driver",
+      "vx"
+    ],
+    "needs": [
+      "task-kernel"
+    ],
+    "decision": "include",
+    "goals": [
+      "kernel"
+    ],
+    "reason": "重做布局对照需要从 PTX 地址增量反推分工，核对 CPU 与 GPU 输出。验收深度为工程实现，用新条件考查指出 BSTART 与 BSTEP 的取值并验证全部输出。"
+  },
+  {
+    "id": "check-timing",
+    "topic": "same-computation",
+    "findings": [
+      "driver",
+      "roof"
+    ],
+    "needs": [
+      "task-timing"
+    ],
+    "decision": "include",
+    "goals": [
+      "timing"
+    ],
+    "reason": "判断变慢原因需要区分核函数计时、启动成本和端到端时间，设计检验替代解释的实验。验收深度为创新研究，用新条件考查列出能区分缓存与地址分散影响的观测。"
+  },
+  {
+    "id": "check-tile",
+    "topic": "same-computation",
+    "findings": [
+      "bp",
+      "cutlass"
+    ],
+    "needs": [
+      "task-tile"
+    ],
+    "decision": "include",
+    "goals": [
+      "tile"
+    ],
+    "reason": "规划片上存储需要构造输出分块，计算共享输入的复用次数和读写屏障。验收深度为理论与应用，用新条件考查为 16 阶块计算输入占用并定位覆盖前的同步。"
+  },
+  {
+    "id": "check-schedule",
+    "topic": "same-computation",
+    "findings": [
+      "tiling",
+      "cutlass"
+    ],
+    "needs": [
+      "task-schedule"
+    ],
+    "decision": "include",
+    "goals": [
+      "schedule"
+    ],
+    "reason": "阅读 Triton 教程需要沿 K 分块追踪部分和，解释输出块遍历顺序对缓存的影响。验收深度为工程实现，用新条件考查给定两个块顺序，指出可能重复读取的输入。"
+  },
+  {
+    "id": "check-roofline",
+    "topic": "same-computation",
+    "findings": [
+      "roof",
+      "bp"
+    ],
+    "needs": [
+      "task-roofline"
+    ],
+    "decision": "include",
+    "goals": [
+      "roofline"
+    ],
+    "reason": "判断增加算力的收益需要选择带宽边界，推导吞吐上界并设计测量。验收深度为创新研究，用新条件考查给出实测流量需要什么计数器，解释上界与实测差距。"
+  },
+  {
+    "id": "check-precision",
+    "topic": "same-computation",
+    "findings": [
+      "float"
+    ],
+    "needs": [
+      "task-precision"
+    ],
+    "decision": "include",
+    "goals": [
+      "precision"
+    ],
+    "reason": "判断计算正确性需要说明浮点近似、舍入与融合乘加的结果差异。验收深度为理论与应用，用新条件考查构造分开舍入与一次舍入不同的例子。"
+  },
+  {
+    "id": "check-logic",
+    "topic": "same-computation",
+    "findings": [
+      "digital",
+      "pipe",
+      "pe"
+    ],
+    "needs": [
+      "task-logic"
+    ],
+    "decision": "include",
+    "goals": [
+      "logic"
+    ],
+    "reason": "构造累加器需要用真值表推导组合输出，追踪寄存器在时钟边沿保留的状态。验收深度为理论与应用，用新条件考查列出使能关闭和打开时下一拍的值。"
+  },
+  {
+    "id": "check-pipeline",
+    "topic": "same-computation",
+    "findings": [
+      "pipe",
+      "fpunit"
+    ],
+    "needs": [
+      "task-pipeline"
+    ],
+    "decision": "include",
+    "goals": [
+      "pipeline"
+    ],
+    "reason": "计算完成时间需要区分流水线延迟与连续输入的完成间隔。验收深度为理论与应用，用新条件考查给出三级无阻塞流水接收四项的首末输出时刻。"
+  },
+  {
+    "id": "check-fma",
+    "topic": "same-computation",
+    "findings": [
+      "fpunit",
+      "float"
+    ],
+    "needs": [
+      "task-fma"
+    ],
+    "decision": "include",
+    "goals": [
+      "fma"
+    ],
+    "reason": "修改流水深度需要在 Vortex 源码中定位乘法、对齐、累加与舍入的延迟分配。验收深度为工程实现，用新条件考查从 LATENCY 变化推断 MUL_LATENCY 及有效位索引。"
+  },
+  {
+    "id": "check-tensor",
+    "topic": "same-computation",
+    "findings": [
+      "tcu",
+      "pe"
+    ],
+    "needs": [
+      "task-tensor"
+    ],
+    "decision": "include",
+    "goals": [
+      "tensor"
+    ],
+    "reason": "阅读两端源码需要对照矩阵片段和硬件点积单元的输入，说明还缺哪部分映射证据。验收深度为工程实现，用新条件考查标出片段调用、寄存器边界和仍需仿真验证的连接。"
+  },
+  {
+    "id": "check-compare",
+    "topic": "same-computation",
+    "findings": [
+      "amd",
+      "bp",
+      "ga"
+    ],
+    "needs": [
+      "task-compare"
+    ],
+    "decision": "include",
+    "goals": [
+      "compare"
+    ],
+    "reason": "跨厂商分析需要区分工作组共享语义与实现参数。验收深度为理论与应用，用新条件考查对照 LDS 与 CUDA 共享存储并指出不能移植的常数。"
+  },
+  {
+    "id": "check-attention",
+    "topic": "same-computation",
+    "findings": [
+      "attn",
+      "flash",
+      "fa3"
+    ],
+    "needs": [
+      "task-attention"
+    ],
+    "decision": "include",
+    "goals": [
+      "attention"
+    ],
+    "reason": "分析长序列存储需要说明注意力分块如何改变中间结果的保存方式。验收深度为理论与应用，用新条件考查画出分块前后保留的数据和还需解释的归一化步骤。"
+  },
+  {
+    "id": "check-counters",
+    "topic": "same-computation",
+    "findings": [
+      "driver",
+      "bp"
+    ],
+    "needs": [
+      "task-timing"
+    ],
+    "decision": "investigate",
+    "reason": "地址区段数与耗时比不能唯一确定瓶颈。",
+    "next": "采集请求区段、L1/L2、DRAM 字节、时钟和活动 warp，比较不同步长。"
+  },
+  {
+    "id": "check-vortex",
+    "topic": "same-computation",
+    "findings": [
+      "tcu",
+      "pe"
+    ],
+    "needs": [
+      "task-tensor"
+    ],
+    "decision": "investigate",
+    "reason": "尚未从软件片段逐拍追踪到指定 RTL 配置。",
+    "next": "固定配置、生成指令和波形，核对 fragment 到 PE 的映射。"
+  }
+]

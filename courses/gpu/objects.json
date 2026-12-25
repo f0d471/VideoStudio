@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "vx",
+    "source": "05_open_rtl/vortex/tests/regression/sgemm/kernel.cpp kernel_main 普通分支，指纹见报告"
+  },
+  {
+    "id": "driver",
+    "source": "gemm.ps1 Source、Run 和 gemm.csv，driver 616.87"
+  },
+  {
+    "id": "tiling",
+    "source": "06_course_references/Triton_Matmul.html.txt L2 Cache Optimizations 与 matmul_kernel"
+  },
+  {
+    "id": "cutlass",
+    "source": "CUTLASS 4.5.2 Efficient GEMM Loop Nest https://docs.nvidia.com/cutlass/4.5.2/media/docs/cpp/efficient_gemm.html"
+  },
+  {
+    "id": "fpunit",
+    "source": "05_open_rtl/vortex/hw/rtl/fpu/VX_fma_unit_rtl.sv 57–84"
+  },
+  {
+    "id": "pe",
+    "source": "05_open_rtl/vortex/hw/rtl/tcu/VX_tcu_pe.sv 138–170 pipe_fedp"
+  },
+  {
+    "id": "tcu",
+    "source": "05_open_rtl/vortex/tests/regression/sgemm_tcu/kernel.cpp k_tiles"
+  }
+]

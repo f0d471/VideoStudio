@@ -2,6 +2,12 @@
 
 面向不同学科的通用视频创作工作流。首个应用是 GPU 体系结构课程。
 
+## 第一轮研究
+
+[打开本地样片、交互地图与九张图版](out/round1/index.html) · [矩阵乘法专题](courses/gpu/research/round1.md) · [教学研究](courses/gpu/research/learning-01.md) · [美术对照](courses/gpu/research/art-review.md) · [本机实测与重建](courses/gpu/research/bench-01.md)
+
+本地审阅页与视频由实验源文件生成，放在忽略目录 out/round1。新检出需按重建说明生成。第一轮保留待测问题，尚未排定正式集数。
+
 ## 工作流与学科
 
 通用工作流负责组织创作、审阅和交付。每个学科独立定义知识体系、证据、专业对象、表达手段和正确性检查。

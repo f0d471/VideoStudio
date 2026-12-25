@@ -1,1 +1,700 @@
-[]
+[
+  {
+    "id": "index",
+    "outcome": "读出一排数中给定位置的值并从零编号",
+    "requires": [],
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "vx"
+    ]
+  },
+  {
+    "id": "pair",
+    "outcome": "将两组等长数据按位置相乘求和，区分部分和与新输入",
+    "requires": [
+      "index"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "matrix",
+    "outcome": "由点积推出矩阵形状和每个输出所用的行列",
+    "requires": [
+      "pair"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "geom",
+    "outcome": "用两根单位方向的像构造二维线性变换，预测顶点位置",
+    "requires": [
+      "matrix"
+    ],
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "应用需求",
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "projection",
+    "outcome": "区分输入位置和特征维，算无偏置的线性投影",
+    "requires": [
+      "matrix"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "应用需求",
+        "计算框架"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "layout",
+    "outcome": "从行列号推出行优先偏移，区分换索引和重新排布",
+    "requires": [
+      "index"
+    ],
+    "dimensions": {
+      "field": [
+        "算法",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "算法",
+        "编程模型"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "vx",
+      "driver"
+    ]
+  },
+  {
+    "id": "parallel",
+    "outcome": "按读写依赖区分可同时计算的乘积和等待累加的步骤",
+    "requires": [
+      "pair"
+    ],
+    "dimensions": {
+      "field": [
+        "算法",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "thread",
+    "outcome": "从重复执行同一程序的独立索引推出线程与线程块分工",
+    "requires": [
+      "parallel",
+      "layout",
+      "matrix"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "vx"
+    ]
+  },
+  {
+    "id": "warp",
+    "outcome": "说明一组线程执行同一加载操作时如何列出地址集合",
+    "requires": [
+      "thread"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "driver"
+    ]
+  },
+  {
+    "id": "binary",
+    "outcome": "解释位、字节和定宽表示，换算元素编号与字节偏移",
+    "requires": [
+      "index"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构",
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "coalesce",
+    "outcome": "计算对齐时一次标量读取覆盖的 32 字节区段，区别地址跨度和有效数据量",
+    "requires": [
+      "warp",
+      "binary"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "objects": [
+      "driver"
+    ]
+  },
+  {
+    "id": "codegen",
+    "outcome": "辨别源程序、虚拟指令、目标机器码和驱动加载的职责",
+    "requires": [
+      "thread",
+      "binary"
+    ],
+    "dimensions": {
+      "field": [
+        "编译器",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编译器",
+        "运行时",
+        "指令集"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "driver"
+    ]
+  },
+  {
+    "id": "kernel",
+    "outcome": "从 PTX 地址增量反推分工，核对 CPU 与 GPU 输出",
+    "requires": [
+      "coalesce",
+      "codegen"
+    ],
+    "dimensions": {
+      "field": [
+        "编译器",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "运行时",
+        "指令集"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "objects": [
+      "driver",
+      "vx"
+    ]
+  },
+  {
+    "id": "timing",
+    "outcome": "区分核函数计时、启动成本和端到端时间，设计检验替代解释的实验",
+    "requires": [
+      "kernel"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "运行时",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "创新研究"
+      ]
+    },
+    "objects": [
+      "driver"
+    ]
+  },
+  {
+    "id": "tile",
+    "outcome": "构造输出分块，计算共享输入的复用次数和读写屏障",
+    "requires": [
+      "thread",
+      "binary"
+    ],
+    "dimensions": {
+      "field": [
+        "算法",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "cutlass"
+    ]
+  },
+  {
+    "id": "schedule",
+    "outcome": "沿 K 分块追踪部分和，解释输出块遍历顺序对缓存的影响",
+    "requires": [
+      "tile",
+      "codegen"
+    ],
+    "dimensions": {
+      "field": [
+        "编译器",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编译器",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "objects": [
+      "tiling",
+      "cutlass"
+    ]
+  },
+  {
+    "id": "roofline",
+    "outcome": "选择带宽边界，推导吞吐上界并设计测量",
+    "requires": [
+      "tile",
+      "timing"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "创新研究"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "precision",
+    "outcome": "说明浮点近似、舍入与融合乘加的结果差异",
+    "requires": [
+      "binary",
+      "pair"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "算法",
+        "指令集"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "logic",
+    "outcome": "用真值表推导组合输出，追踪寄存器在时钟边沿保留的状态",
+    "requires": [
+      "binary"
+    ],
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "pe"
+    ]
+  },
+  {
+    "id": "pipeline",
+    "outcome": "区分流水线延迟与连续输入的完成间隔",
+    "requires": [
+      "logic",
+      "parallel"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构",
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "微体系结构",
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "fpunit"
+    ]
+  },
+  {
+    "id": "fma",
+    "outcome": "在 Vortex 源码中定位乘法、对齐、累加与舍入的延迟分配",
+    "requires": [
+      "precision",
+      "pipeline"
+    ],
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "objects": [
+      "fpunit"
+    ]
+  },
+  {
+    "id": "tensor",
+    "outcome": "对照矩阵片段和硬件点积单元的输入，说明还缺哪部分映射证据",
+    "requires": [
+      "tile",
+      "pipeline",
+      "precision"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构",
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "编程模型",
+        "微体系结构",
+        "数字逻辑"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "objects": [
+      "tcu",
+      "pe"
+    ]
+  },
+  {
+    "id": "compare",
+    "outcome": "区分工作组共享语义与实现参数",
+    "requires": [
+      "tile",
+      "warp"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  },
+  {
+    "id": "attention",
+    "outcome": "说明注意力分块如何改变中间结果的保存方式",
+    "requires": [
+      "projection",
+      "tile",
+      "precision"
+    ],
+    "dimensions": {
+      "field": [
+        "算法",
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "算法",
+        "计算框架"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": []
+  }
+]
