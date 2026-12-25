@@ -2,10 +2,12 @@ import subprocess as sp,json,os,pathlib,math,hashlib,sys
 from PIL import Image,ImageDraw
 R=pathlib.Path('../../../../out/round2')
 os.chdir(R)
-movie='WaterPavilion.mp4'
+movie='WaterPavilion-709.mp4'
 timeline=json.loads(pathlib.Path('timeline.json').read_text(encoding='utf8'))
 meta=json.loads(sp.check_output(['ffprobe','-v','error','-of','json','-show_streams','-show_chapters',movie]))
 v,a=meta['streams'][:2]
+delivery={k:v.get(k) for k in ('codec_name','pix_fmt','color_range','color_space','color_transfer','color_primaries')}
+assert tuple(delivery.values())==('h264','yuv420p','tv','bt709','bt709','bt709'),delivery
 total=sum(t['n'] for t in timeline.values())
 assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'24/1',total)
 assert abs(float(a['duration'])-total/24)<1/24 and len(meta['chapters'])==10
@@ -25,5 +27,6 @@ p=sp.run(['ffmpeg','-nostdin','-nostats','-xerror','-i',movie,'-vf','scale=320:1
 log=p.stderr.decode('utf8',errors='replace')
 assert 'black_start:' not in log
 qa=dict(frames=total,shots=len(timeline),subtitles=rows,duration=v['duration'],audio=a['duration'],chapters=len(meta['chapters']),sha256=hashlib.file_digest(open(movie,'rb'),'sha256').hexdigest(),sound=log.split('Summary:')[-1].strip())
+qa['delivery']=delivery
 pathlib.Path('qc.json').write_text(json.dumps(qa,indent=2))
 print(qa)

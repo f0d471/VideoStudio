@@ -1,6 +1,6 @@
 # 水榭 · 一座建筑，如何成为一次计算？
 
-[播放成片](../../../out/round2/WaterPavilion.mp4) · [分章审阅和专项对照](../../../out/round2/index.html) · [成片图版](../../../out/round2/film.jpg) · [旁白](film02/script.txt) · [制作与复现](film02/README.md)
+[播放成片](../../../out/round2/WaterPavilion-709.mp4) · [分章审阅和专项对照](../../../out/round2/index.html) · [成片图版](../../../out/round2/film.jpg) · [旁白](film02/script.txt) · [制作与复现](film02/README.md)
 
 第 27 项决策采用一部完整实验作品和多项独立研究。以暖光建筑模型为起点，片长 12 分 27 秒。作品独立审阅，未占用正式课程集号。下文区分观众能看到的解释、后台证据和仍需补足的内容。
 
