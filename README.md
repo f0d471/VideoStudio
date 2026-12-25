@@ -81,6 +81,8 @@ GPU 课程由主线问题引出基础知识。简单概念就地解释，需要�
 
 课程允许多轮深入同一个对象。用真实需求引出问题，用独立专题系统展开，按学科复查遗漏。按[多轮学习与责任追踪](docs/learning-path.md#多轮学习与责任追踪)检查各阶段的计划、已审成片与尚未形成目标的研究缺口。运行 `node tools/course.mjs courses/gpu --paths` 查看全课。
 
+GPU 主线提供默认观看顺序。相关学科支持[独立学习](docs/learning-path.md#独立学科路径)，运行 `node tools/course.mjs courses/gpu --tracks` 检查每条路径的前置与覆盖缺口。
+
 ## 合作方式
 
 每集制作前先完成[教学设计书](docs/lesson.md)，按[示例](docs/lesson.example.json)分别登记本集成果、独立验收任务和全课尚待完成的责任。

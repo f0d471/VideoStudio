@@ -72,20 +72,61 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
   return {errors, rows: [...rows.values()]};
 }
 
+// Start every viewing order with an empty ledger, including reviewed episodes.
+export function auditTracks(data, tracks) {
+  const goals = index(data.knowledge, '知识'), catalog = index(data.videos, '视频');
+  index(tracks, '学科路径');
+  return tracks.map(track => {
+    const at = track.id;
+    for (const field of ['name','scope','motivation'])
+      check(text(track[field]), at + ' 缺少 ' + field);
+    const core = refs(track.goals, goals, at);
+    check(core.length && new Set(core).size === core.length, at + ' 目标缺失或重复');
+    const videos = refs(track.videos, catalog, at).map(id => catalog.get(id));
+    const {rows,errors} = audit({...data,videos});
+    const needed = new Set();
+    function include(id) {
+      if (needed.has(id)) return;
+      for (const dep of goals.get(id).requires) include(dep);
+      needed.add(id);
+    }
+    core.forEach(include);
+    const missing = rows.filter(r => needed.has(r.id) && !r.reviewed.length);
+    return {id:at, name:track.name, support:[...needed].filter(id => !core.includes(id)),
+      unplanned:missing.filter(r => !r.plan.length).map(r => r.id),
+      pending:missing.filter(r => r.plan.length).map(r => r.id),
+      unreviewed:videos.filter(v => v.status !== 'reviewed').map(v => v.id),
+      errors:errors.map(e => at + ' / ' + e)};
+  });
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dir = process.argv[2] ?? 'courses/gpu';
   const load = key => JSON.parse(readFileSync(resolve(dir, key + '.json'), 'utf8'));
   const dimensions = existsSync(resolve(dir, 'dimensions.json')) ? load('dimensions') : [];
   const objects = load('objects');
-  const {errors, rows: all} = audit({knowledge: load('knowledge'), objects, videos: load('videos'), dimensions}, {requireDesign:true});
+  const data = {knowledge:load('knowledge'),objects,videos:load('videos'),dimensions};
+  const {errors, rows: all} = audit(data);
+  const tracks = existsSync(resolve(dir,'tracks.json')) ? auditTracks(data,load('tracks')) : [];
+  const showTracks = process.argv.includes('--tracks');
+  check(!showTracks || tracks.length, '该课程未登记独立学科路径');
+  for (const t of tracks) errors.push(...t.errors);
+  const incomplete = tracks.filter(t => t.unplanned.length || t.pending.length || t.unreviewed.length);
   const showPaths = process.argv.includes('--paths');
   const hasPaths = existsSync(resolve(dir, 'paths.json'));
   check(!showPaths || hasPaths, '该课程尚未建立 paths.json');
   const report = hasPaths ? progression(load('paths'), all) : {stages:[], pending:[]};
-  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths'].includes(arg));
+  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths','--tracks'].includes(arg));
+  check(!showTracks || (!showPaths && !filters.length), '--tracks 请与路径、学科筛选分开使用');
   check(!showPaths || !filters.length, '--paths 查看完整路径，请单独使用学科筛选');
   const rows = selectGoals(all, dimensions, objects, filters);
-  if (showPaths) {
+  if (showTracks) {
+    for (const t of tracks) {
+      console.log(t.name, '| 跨目标前置', t.support.join('、') || '无');
+      console.log('  未排课', t.unplanned.join('、') || '无', '| 已排待审目标', t.pending.join('、') || '无',
+        '| 待审视频', t.unreviewed.join('、') || '无');
+    }
+  } else if (showPaths) {
     for (const stage of report.stages) {
       console.log(stage.name, stage.at, stage.question);
       for (const item of stage.items) console.log(' ', item.id, item.status, ...item.locations);
@@ -103,5 +144,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   else console.log('目标 %d，已排入 %d，已审讲解 %d', rows.length, rows.filter(r => r.plan.length).length, rows.filter(r => r.reviewed.length).length);
   for (const error of errors) console.error(error);
   if (report.pending.length) console.log('全课路径待处理 %d 项，详见 --paths', report.pending.length);
-  if (errors.length || !rows.length || (process.argv.includes('--complete') && (report.pending.length || all.some(r => !r.reviewed.length)))) process.exitCode = 1;
+  if (incomplete.length) console.log('独立学科路径尚未完成 %d 条，详见 --tracks',incomplete.length);
+  if (errors.length || !rows.length || (process.argv.includes('--complete') && (incomplete.length || report.pending.length || all.some(r => !r.reviewed.length)))) process.exitCode = 1;
 }

@@ -1,0 +1,44 @@
+[
+  {
+    "id":"math","name":"数学与数值计算",
+    "motivation":"同一组乘加怎样改变一个顶点或一组特征？",
+    "scope":"从点积推导矩阵运算，比较几何与特征变换，解释有限精度下的误差。",
+    "goals":["pair","matrix","geom","projection","binary","precision"],"videos":[]
+  },
+  {
+    "id":"algorithms","name":"算法与并行分解",
+    "motivation":"把同一计算分给多人同时做，谁需要等谁，哪些输入可以复用？",
+    "scope":"从下标、布局与依赖推导分工和分块，分析搬运量与计算量。",
+    "goals":["index","layout","parallel","thread","tile","roofline"],"videos":[]
+  },
+  {
+    "id":"arch","name":"计算机体系结构",
+    "motivation":"同一段计算改用不同的数据组织，处理器承担的工作如何变化？",
+    "scope":"围绕执行、存储、调度及性能边界比较架构选择。",
+    "goals":["pipeline","warp","coalesce","compare","timing","roofline"],"videos":[]
+  },
+  {
+    "id":"compiler","name":"编译器与代码生成",
+    "motivation":"源程序中相邻的元素，编译后由哪些指令访问？",
+    "scope":"从源代码追踪到目标指令、地址计算与循环分块，核对执行结果。",
+    "goals":["codegen","kernel","schedule"],"videos":[]
+  },
+  {
+    "id":"rtl","name":"数字 IC 前端设计",
+    "motivation":"连续送入两组操作数，电路在哪个时钟边沿保留哪一个结果？",
+    "scope":"沿逻辑、状态和流水线追到乘加数据通路与矩阵计算单元。物理后端不在培养范围内。",
+    "goals":["logic","pipeline","fma","tensor"],"videos":[]
+  },
+  {
+    "id":"infra","name":"AI 计算基础设施",
+    "motivation":"计算注意力时，哪些中间数据可以省去反复写回？",
+    "scope":"从线性投影追踪算子分块、数值精度、执行与性能测量，聚焦单机计算，不展开云端服务。",
+    "goals":["projection","precision","attention","schedule","timing"],"videos":[]
+  },
+  {
+    "id":"graphics","name":"计算机图形学",
+    "motivation":"移动模型时，程序怎样计算每个顶点的新位置？",
+    "scope":"当前候选目标仅覆盖几何变换及其并行分工。投影与可见性等图形知识仍待专项研究。",
+    "goals":["geom","thread"],"videos":[]
+  }
+]
