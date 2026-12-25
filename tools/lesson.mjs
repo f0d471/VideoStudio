@@ -1,5 +1,32 @@
 import {check, text, index, refs} from './records.mjs';
 
+// Long prerequisite excursions use stable step IDs, independent of edit times.
+function checkBranches(video, targets) {
+  const {branches} = video.design;
+  if (branches === undefined) return;
+  const label = video.id + ' 长分支';
+  index(branches, label);
+  if (!branches.length) return;
+  const steps = video.steps;
+  index(steps, label + ' 段落');
+  const positions = new Map(steps.map((s,i) => [s.id,i]));
+  const ranges = [];
+  for (const b of branches) {
+    const at = label + ' ' + b.id;
+    for (const key of ['enter','resume','object','entryLine','returnLine','focus','apply'])
+      check(text(b[key]), at + ' 缺少 ' + key);
+    const start = positions.get(b.enter), end = positions.get(b.resume);
+    check(start < end, at + ' 进入或返回位置无效');
+    for (const [left,right] of ranges)
+      check(end <= left || right <= start || (start > left && end < right) ||
+        (left > start && right < end), at + ' 返回顺序交叉或边界重合');
+    ranges.push([start,end]);
+    const learned = new Set(steps.slice(start,end).flatMap(s => s.teach));
+    check(targets.has(b.goal) && learned.has(b.goal), at + ' 分支内未讲授 ' + b.goal);
+    check(steps[end].use?.includes(b.goal), at + ' 返回时未使用 ' + b.goal);
+  }
+}
+
 // A local assessment can cover only part of a course outcome.
 export function lessonPlan(video, goals, dimensions) {
   const d = video.design, at = video.id + ' 教学设计书';
@@ -23,5 +50,6 @@ export function lessonPlan(video, goals, dimensions) {
     else check(!required || t.depth === required, where + ' 深度与全课要求不符');
   }
   for (const id of taught) check(targets.has(id), at + ' 漏列讲授目标 ' + id);
+  checkBranches(video, targets);
   return targets;
 }

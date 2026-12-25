@@ -2,11 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {audit} from './course.mjs';
 import lesson from '../docs/lesson.example.json' with {type:'json'};
+import matrix from '../docs/branch.example.json' with {type:'json'};
 import knowledge from '../courses/gpu/knowledge.json' with {type:'json'};
 import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};
 import objects from '../courses/gpu/objects.json' with {type:'json'};
 
 const data = () => structuredClone({knowledge,dimensions,objects,videos:[lesson]});
+test('长分支按位置返回，短解释无需单独标记', () => {
+  assert.deepEqual(audit({...data(),videos:[matrix]}).errors,[]);
+  assert.deepEqual(audit(data()).errors,[]);
+  for (const key of ['entryLine','returnLine','object','focus','apply','enter','resume','goal']) {
+    const v=structuredClone(matrix);
+    delete v.design.branches[0][key];
+    assert.throws(()=>audit({...data(),videos:[v]}),/长分支/);
+  }
+});
+test('禁止倒序返回、返回未使用、分支交叉及分支外补讲', () => {
+  for (const change of [
+    (b,v)=>{b.resume='tables'},
+    (b,v)=>{v.steps.at(-1).use=[]},
+    (b,v)=>{v.design.branches.unshift({...b,id:'earlier',enter:'tables',resume:'dot',goal:'index'})},
+    b=>{b.goal='matrix'}
+  ]) {
+    const v=structuredClone(matrix);
+    change(v.design.branches[0],v);
+    assert.throws(()=>audit({...data(),videos:[v]}),/长分支/);
+  }
+});
 test('设计书示例可排课，计划尚无成片证据', () => {
   const {rows,errors} = audit(data());
   assert.deepEqual(errors,[]);
