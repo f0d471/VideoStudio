@@ -1,0 +1,39 @@
+.version 7.8
+.target sm_89
+.address_size 64
+.visible .entry dot(.param .u64 A,.param .u64 B,.param .u64 C){
+ .reg .b32 r<12>;
+ .reg .b64 p<10>;
+ .reg .f32 f<3>;
+ .reg .pred done;
+ ld.param.u64 p0,[A];
+ ld.param.u64 p1,[B];
+ ld.param.u64 p2,[C];
+ mov.u32 r0,%ctaid.x;
+ mov.u32 r1,%tid.x;
+ mad.lo.u32 r2,r0,32,r1;
+ mov.u32 r0,%ctaid.y;
+ mov.u32 r1,%tid.y;
+ mad.lo.u32 r3,r0,4,r1;
+ mul.lo.u32 r4,r3,2;
+ add.u32 r5,r4,r4; add.u32 r5,r5,r4; add.u32 r5,r5,r2;
+ mul.wide.u32 p3,r5,4;
+ add.u64 p2,p2,p3;
+ mul.wide.u32 p4,r4,4;
+ add.u64 p0,p0,p4;
+ mul.wide.u32 p5,r2,4;
+ add.u64 p1,p1,p5;
+ mov.f32 f0,0f00000000;
+ mov.u32 r6,0;
+ LOOP:
+ ld.global.f32 f1,[p0];
+ ld.global.f32 f2,[p1];
+ fma.rn.f32 f0,f1,f2,f0;
+ add.u64 p0,p0,4;
+ add.u64 p1,p1,24;
+ add.u32 r6,r6,1;
+ setp.lt.u32 done,r6,2;
+ @done bra LOOP;
+ st.global.f32 [p2],f0;
+ ret;
+}

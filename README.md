@@ -2,6 +2,12 @@
 
 面向不同学科的通用视频创作工作流。首个应用是 GPU 体系结构课程。
 
+## 第二轮研究 · 水榭
+
+[观看完整实验片](out/round2/WaterPavilion.mp4) · [按章节审阅](out/round2/index.html) · [成片图版](out/round2/film.jpg) · [研究报告与证据](courses/gpu/research/round2.md) · [制作与复现](courses/gpu/research/film02/README.md)
+
+从一座水榭的檐角出发，推导矩阵变换，用程序、显卡与独立电路仿真解释乘加，再比较三轮实测。实验作品不占正式集号。视频和配音保存在本机 out/round2，仓库保留剧本、制作程序与采集数据。
+
 ## 第一轮研究
 
 [打开本地样片、交互地图与九张图版](out/round1/index.html) · [矩阵乘法专题](courses/gpu/research/round1.md) · [教学研究](courses/gpu/research/learning-01.md) · [美术对照](courses/gpu/research/art-review.md) · [本机实测与重建](courses/gpu/research/bench-01.md)

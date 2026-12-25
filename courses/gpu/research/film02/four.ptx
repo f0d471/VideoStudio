@@ -1,0 +1,49 @@
+.version 7.8
+.target sm_89
+.address_size 64
+.visible .entry dot(.param .u64 A,.param .u64 B,.param .u64 C){
+ .reg .b32 r<12>;
+ .reg .b64 p<10>;
+ .reg .f32 f<6>;
+ .reg .pred done;
+ ld.param.u64 p0,[A];
+ ld.param.u64 p1,[B];
+ ld.param.u64 p2,[C];
+ mov.u32 r0,%ctaid.x;
+ mov.u32 r1,%tid.x;
+ mad.lo.u32 r2,r0,32,r1;
+ mov.u32 r0,%ctaid.y;
+ mov.u32 r1,%tid.y;
+ mad.lo.u32 r3,r0,4,r1;
+ shl.b32 r3,r3,2;
+ mul.lo.u32 r4,r3,512;
+ add.u32 r5,r4,r2;
+ mul.wide.u32 p3,r5,4;
+ add.u64 p2,p2,p3;
+ mul.wide.u32 p4,r4,4;
+ add.u64 p0,p0,p4;
+ mul.wide.u32 p5,r2,4;
+ add.u64 p1,p1,p5;
+ mov.f32 f0,0f00000000;
+ mov.u32 r6,0;
+ mov.f32 f3,0f00000000;
+mov.f32 f4,0f00000000;
+mov.f32 f5,0f00000000;
+LOOP:
+ ld.global.f32 f1,[p0];
+ ld.global.f32 f2,[p1];
+ fma.rn.f32 f0,f1,f2,f0;
+ ld.global.f32 f1,[p0+2048]; fma.rn.f32 f3,f1,f2,f3;
+ld.global.f32 f1,[p0+4096]; fma.rn.f32 f4,f1,f2,f4;
+ld.global.f32 f1,[p0+6144]; fma.rn.f32 f5,f1,f2,f5;
+add.u64 p0,p0,4;
+ add.u64 p1,p1,2048;
+ add.u32 r6,r6,1;
+ setp.lt.u32 done,r6,512;
+ @done bra LOOP;
+ st.global.f32 [p2],f0;
+ st.global.f32 [p2+2048],f3;
+st.global.f32 [p2+4096],f4;
+st.global.f32 [p2+6144],f5;
+ret;
+}
