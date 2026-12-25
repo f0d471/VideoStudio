@@ -3,7 +3,14 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {check, text, index, refs} from './records.mjs';
 
-export function review({findings, needs, reviews, knowledge}) {
+const kinds = new Map(Object.entries({
+  book:'教材与专著', course:'大学课程', spec:'规范与手册',
+  history:'经典论文与技术史', implementation:'工程实现与实验', frontier:'前沿研究'
+}));
+
+export function review({findings, needs, reviews, knowledge, topics}) {
+  const areas = index(topics, '研究专题');
+  const evidence = new Map(topics.map(t => [t.id, new Set()]));
   const sources = index(findings, '资料');
   const skills = index(needs, '能力');
   const goals = index(knowledge, '目标');
@@ -13,12 +20,16 @@ export function review({findings, needs, reviews, knowledge}) {
   function requireFields(row, fields) {
     for (const key of fields) check(text(row[key]), row.id + ' 缺少 ' + key);
   }
-  for (const f of findings) requireFields(f, ['source','claim','scope']);
+  for (const f of findings) {
+    requireFields(f, ['source','claim','scope','kind']);
+    check(kinds.has(f.kind), f.id + ' 未知资料类别 ' + f.kind);
+  }
   for (const n of needs) requireFields(n, ['task','ability','test']);
   if (!sources.size) pending.push('资料路线为空');
   if (!skills.size) pending.push('能力路线为空');
   for (const r of reviews) {
-    requireFields(r, ['decision','reason']);
+    requireFields(r, ['decision','reason','topic']);
+    check(areas.has(r.topic), r.id + ' 未定义专题 ' + r.topic);
     const a = refs(r.findings, sources, r.id);
     const b = refs(r.needs, skills, r.id);
     check(a.length || b.length, r.id + ' 未引用任何记录');
@@ -33,24 +44,49 @@ export function review({findings, needs, reviews, knowledge}) {
       if (r.decision !== 'exclude') requireFields(r, ['next']);
       if (['conflict','investigate'].includes(r.decision)) pending.push(r.id + ' ' + r.next);
     }
-    for (const id of a) seen.add(id);
+    for (const id of a) {
+      seen.add(id);
+      evidence.get(r.topic).add(id);
+    }
     for (const id of b) used.add(id);
-    decisions.push([r.id, side, a.join(','), b.join(','), r.decision, r.goals?.join(','), r.reason, r.next].filter(Boolean).join(' | '));
+    decisions.push([r.id, r.topic, side, a.join(','), b.join(','), r.decision, r.goals?.join(','), r.reason, r.next].filter(Boolean).join(' | '));
+  }
+  const coverage = [];
+  for (const t of topics) {
+    requireFields(t, ['question']);
+    const skip = t.notApplicable ?? {};
+    refs(Object.keys(skip), kinds, t.id);
+    const ids = [...evidence.get(t.id)];
+    if (!ids.length) pending.push(t.id + ' 缺少专题资料');
+    if (!text(t.comparison)) pending.push(t.id + ' 待交叉比较');
+    coverage.push(t.id + ' | ' + t.question);
+    for (const [kind, label] of kinds) {
+      const matches = ids.filter(id => sources.get(id).kind === kind);
+      const at = t.id + ' ' + label;
+      if (Object.hasOwn(skip, kind)) {
+        check(text(skip[kind]) && !matches.length, at + ' 不适用理由为空或与引用冲突');
+        coverage.push(at + ' | 不适用 | ' + skip[kind]);
+      } else if (matches.length) coverage.push(at + ' | 已对读 | ' + matches.join(','));
+      else pending.push(at + ' 待核查');
+    }
+    if (text(t.comparison)) coverage.push(t.id + ' | 比较 | ' + t.comparison);
   }
   for (const id of sources.keys()) if (!seen.has(id)) pending.push('资料未审 ' + id);
   for (const id of skills.keys()) if (!used.has(id)) pending.push('能力未审 ' + id);
   for (const id of goals.keys()) if (!linked.has(id)) pending.push('目标缺少纳入决定 ' + id);
-  return {pending, decisions};
+  return {pending, decisions, coverage};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const dir = args.find(a => !a.startsWith('--')) ?? 'courses/gpu';
   const load = file => JSON.parse(readFileSync(resolve(dir, file + '.json'), 'utf8'));
-  const {pending, decisions} = review({
+  const {pending, decisions, coverage} = review({
+    topics:load('research/topics'),
     findings:load('research/findings'), needs:load('research/needs'),
     reviews:load('research/reviews'), knowledge:load('knowledge')
   });
+  for (const line of coverage) console.log(line);
   for (const line of decisions) console.log(line);
   for (const line of pending) console.log('待处理 | ' + line);
   console.log('审查记录 %d，待处理 %d', decisions.length, pending.length);
