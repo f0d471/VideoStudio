@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {audit} from './course.mjs';
+import {audit as courseAudit} from './course.mjs';
+// Isolate dependency tests from the separate lesson design tests.
+const audit = data => courseAudit(data, {requireDesign:false});
 import {progression} from './progression.mjs';
 import {selectGoals} from './dimensions.mjs';
 import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};

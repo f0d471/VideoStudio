@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {audit} from './course.mjs';
+import lesson from '../docs/lesson.example.json' with {type:'json'};
+import knowledge from '../courses/gpu/knowledge.json' with {type:'json'};
+import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};
+import objects from '../courses/gpu/objects.json' with {type:'json'};
+
+const data = () => structuredClone({knowledge,dimensions,objects,videos:[lesson]});
+test('设计书示例可排课，计划尚无成片证据', () => {
+  const {rows,errors} = audit(data());
+  assert.deepEqual(errors,[]);
+  const pair = rows.find(r => r.id === 'pair');
+  assert.equal(pair.plan.length,1);
+  assert.equal(pair.reviewed.length,0);
+});
+test('制作前必须填写主题、主要目标、逐项目标和验收依据', () => {
+  for (const key of ['title','main','topic','question','mechanism','boundary','targets']) {
+    const d=data();
+    delete d.videos[0].design[key];
+    assert.throws(()=>audit(d),/教学设计书/);
+  }
+  for (const key of ['task','pass','source','depth','outcome','scope']) {
+    const d=data();
+    delete d.videos[0].design.targets[1][key];
+    assert.throws(()=>audit(d),/教学设计书/);
+  }
+  const d=data();
+  d.videos[0].design.targets.shift();
+  assert.throws(()=>audit(d),/漏列/);
+  delete d.videos[0].design;
+  assert.throws(()=>audit(d),/教学设计书/);
+});
+test('局部讲解保留证据，不能抵扣全课目标或满足完整前置', () => {
+  const d=data(), v=d.videos[0], t=v.design.targets[0];
+  d.knowledge.find(g=>g.id==='index').dimensions.depth=['工程实现'];
+  assert.throws(()=>audit(d),/深度与全课/);
+  t.scope='partial';
+  assert.throws(()=>audit(d),/后续责任/);
+  t.remaining='在数组实现专题中实现按下标取值';
+  v.status='reviewed';
+  v.steps.forEach((s,i)=>Object.assign(s,{second:i,evidence:{[s.teach[0]]:'逐项追踪'}}));
+  const {rows,errors}=audit(d);
+  assert.match(errors[0],/尚未讲授 index/);
+  const g=rows.find(g=>g.id==='index');
+  assert.equal(g.lessons[0].evidence,'逐项追踪');
+  assert.equal(g.plan.length+g.reviewed.length,0);
+});

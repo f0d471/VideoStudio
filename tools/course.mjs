@@ -5,8 +5,9 @@ import {pathToFileURL} from 'node:url';
 import {check, text, index, refs} from './records.mjs';
 import {selectGoals, validateDimensions} from './dimensions.mjs';
 import {progression} from './progression.mjs';
+import {lessonPlan} from './lesson.mjs';
 
-export function audit({knowledge, objects, videos, dimensions = []}) {
+export function audit({knowledge, objects, videos, dimensions = []}, {requireDesign = true} = {}) {
   const goals = index(knowledge, '知识');
   const cases = index(objects, '对象');
   validateDimensions(dimensions, knowledge, cases);
@@ -26,13 +27,14 @@ export function audit({knowledge, objects, videos, dimensions = []}) {
   for (const id of goals.keys()) visit(id);
 
   const errors = [];
-  const rows = new Map(knowledge.map(g => [g.id, {...g, plan: [], reviewed: [], uses: []}]));
+  const rows = new Map(knowledge.map(g => [g.id, {...g, plan: [], reviewed: [], uses: [], lessons: []}]));
   // A future lesson cannot fill a gap in the currently reviewed sequence.
   const planned = new Set(), reviewed = new Set();
   for (const video of videos) {
     const live = video.status === 'reviewed';
     check(live || video.status === 'planned', video.id + ' 状态无效');
     check(Array.isArray(video.steps) && video.steps.length, video.id + ' 缺少段落');
+    const targets = requireDesign || video.design ? lessonPlan(video, goals, dimensions) : null;
     let last = -1;
     for (const [i, step] of video.steps.entries()) {
       const at = video.id + ' #' + (i + 1);
@@ -53,6 +55,11 @@ export function audit({knowledge, objects, videos, dimensions = []}) {
       }
       for (const id of teach) {
         if (live) check(text(step.evidence?.[id]), place + ' 缺少讲解证据 ' + id);
+        const target = targets?.get(id);
+        if (target) {
+          rows.get(id).lessons.push({...target, place, evidence: live ? step.evidence[id] : null});
+          if (target.scope === 'partial') continue;
+        }
         planned.add(id);
         rows.get(id).plan.push(place);
         if (live) {
@@ -70,7 +77,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const load = key => JSON.parse(readFileSync(resolve(dir, key + '.json'), 'utf8'));
   const dimensions = existsSync(resolve(dir, 'dimensions.json')) ? load('dimensions') : [];
   const objects = load('objects');
-  const {errors, rows: all} = audit({knowledge: load('knowledge'), objects, videos: load('videos'), dimensions});
+  const {errors, rows: all} = audit({knowledge: load('knowledge'), objects, videos: load('videos'), dimensions}, {requireDesign:true});
   const showPaths = process.argv.includes('--paths');
   const hasPaths = existsSync(resolve(dir, 'paths.json'));
   check(!showPaths || hasPaths, '该课程尚未建立 paths.json');
@@ -88,6 +95,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log([r.id, r.outcome, r.plan.join('、') || '未排课', r.reviewed.join('、') || '未审', r.uses.join('、') || '未调用'].join(' | '));
     console.log('  前置 ' + (r.requires.join('、') || '无') + ' | 对象 ' + (r.objects?.join('、') || '无'));
     for (const d of dimensions) if (r.dimensions?.[d.id]?.length) console.log('  ' + d.label + ' ' + r.dimensions[d.id].join('、'));
+    for (const t of r.lessons) console.log('  单集', t.place, t.depth, t.outcome,
+      t.scope === 'partial' ? '局部讲解，待补 ' + t.remaining : '完整目标', t.evidence ?? '待审');
   }
   if (!all.length) console.log('知识清单尚未建立，无法评估覆盖情况。');
   else if (!rows.length) console.log('没有匹配的目标。');
