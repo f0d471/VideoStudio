@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {audit} from './course.mjs';
+import {progression} from './progression.mjs';
 import {selectGoals} from './dimensions.mjs';
 import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};
 
@@ -22,6 +23,27 @@ function sample() {
     ]
   };
 }
+test('同一对象分阶段复查，首轮讲授不抵扣后续计划和研究缺口', () => {
+  const data = sample();
+  data.videos[1].status = 'planned';
+  const paths = [{id:'p',name:'依赖',stages:[
+    {id:'start',question:'读写什么？',goals:['a']},
+    {id:'later',question:'需要等待吗？',goals:['b','c'],gap:'验证硬件实现'}
+  ]}];
+  const {stages,pending} = progression(paths,audit(data).rows);
+  assert.deepEqual(stages.flatMap(s => s.items.map(i => i.status)),['已审讲解','已排待审','未排课']);
+  assert.match(stages[0].items[0].locations[0],/@5s/);
+  assert.deepEqual(pending,['p/later 待研究 验证硬件实现']);
+});
+
+test('路径检查遗漏、重复、空阶段和无效引用，允许跨路径共享', () => {
+  const {rows} = audit(sample());
+  const path = goals => ({id:'p',name:'依赖',stages:[{id:'s',question:'如何并行？',goals}]});
+  assert.deepEqual(progression([path(['a','b'])],rows).pending,['c 未归入学习路径']);
+  assert.deepEqual(progression([path(['a','b']),{...path(['b','c']),id:'q'}],rows).pending,[]);
+  for (const ids of [[],['a','a'],['x']]) assert.throws(() => progression([path(ids)],rows));
+});
+
 test('跨集依赖成立，未排课也可见', () => {
   const {errors, rows} = audit(sample());
   assert.deepEqual(errors, []);

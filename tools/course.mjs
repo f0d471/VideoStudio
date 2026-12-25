@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 
 import {check, text, index, refs} from './records.mjs';
 import {selectGoals, validateDimensions} from './dimensions.mjs';
+import {progression} from './progression.mjs';
 
 export function audit({knowledge, objects, videos, dimensions = []}) {
   const goals = index(knowledge, '知识');
@@ -70,9 +71,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const dimensions = existsSync(resolve(dir, 'dimensions.json')) ? load('dimensions') : [];
   const objects = load('objects');
   const {errors, rows: all} = audit({knowledge: load('knowledge'), objects, videos: load('videos'), dimensions});
-  const filters = process.argv.slice(3).filter(arg => arg !== '--complete');
+  const showPaths = process.argv.includes('--paths');
+  const hasPaths = existsSync(resolve(dir, 'paths.json'));
+  check(!showPaths || hasPaths, '该课程尚未建立 paths.json');
+  const report = hasPaths ? progression(load('paths'), all) : {stages:[], pending:[]};
+  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths'].includes(arg));
+  check(!showPaths || !filters.length, '--paths 查看完整路径，请单独使用学科筛选');
   const rows = selectGoals(all, dimensions, objects, filters);
-  for (const r of rows) {
+  if (showPaths) {
+    for (const stage of report.stages) {
+      console.log(stage.name, stage.at, stage.question);
+      for (const item of stage.items) console.log(' ', item.id, item.status, ...item.locations);
+    }
+    for (const gap of report.pending) console.log('待处理 | ' + gap);
+  } else for (const r of rows) {
     console.log([r.id, r.outcome, r.plan.join('、') || '未排课', r.reviewed.join('、') || '未审', r.uses.join('、') || '未调用'].join(' | '));
     console.log('  前置 ' + (r.requires.join('、') || '无') + ' | 对象 ' + (r.objects?.join('、') || '无'));
     for (const d of dimensions) if (r.dimensions?.[d.id]?.length) console.log('  ' + d.label + ' ' + r.dimensions[d.id].join('、'));
@@ -81,5 +93,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   else if (!rows.length) console.log('没有匹配的目标。');
   else console.log('目标 %d，已排入 %d，已审讲解 %d', rows.length, rows.filter(r => r.plan.length).length, rows.filter(r => r.reviewed.length).length);
   for (const error of errors) console.error(error);
-  if (errors.length || !rows.length || (process.argv.includes('--complete') && all.some(r => !r.reviewed.length))) process.exitCode = 1;
+  if (report.pending.length) console.log('全课路径待处理 %d 项，详见 --paths', report.pending.length);
+  if (errors.length || !rows.length || (process.argv.includes('--complete') && (report.pending.length || all.some(r => !r.reviewed.length)))) process.exitCode = 1;
 }

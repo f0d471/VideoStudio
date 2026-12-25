@@ -1,0 +1,30 @@
+[
+  {"id":"product","name":"点积与矩阵","stages":[
+    {"id":"value","question":"怎样从两排输入算出一个结果？","goals":["index","pair"]},
+    {"id":"shape","question":"把许多结果排在一起，怎样找到每个结果的输入？","goals":["matrix"]},
+    {"id":"meaning","question":"建筑顶点和模型特征怎样用同一种运算变换？","goals":["geom","projection"]},
+    {"id":"proof","question":"点积为什么能描述方向？","goals":[],"gap":"补齐从有向投影到分量公式的独立证明和编程验收。"},
+    {"id":"number","question":"数学上相等的算式在机器上何时产生不同结果？","goals":["precision"]}
+  ]},
+  {"id":"execution","name":"执行与分工","stages":[
+    {"id":"work","question":"哪些乘积可以同时算，哪些结果需要等待？","goals":["parallel"]},
+    {"id":"group","question":"怎样把输出分给线程，怎样读出一组线程的请求？","goals":["thread","warp"]},
+    {"id":"run","question":"怎样从程序追到实际执行的计算并核对结果？","goals":["codegen","kernel"]},
+    {"id":"port","question":"换一种架构，哪些分工假设仍然成立？","goals":["compare"]}
+  ]},
+  {"id":"movement","name":"数据移动","stages":[
+    {"id":"location","question":"一个元素放在哪里，占多少字节？","goals":["layout","binary"]},
+    {"id":"request","question":"同一时刻的读取跨过几个地址区段？","goals":["coalesce"]},
+    {"id":"reuse","question":"哪些输入可以共享，何时可以覆盖？","goals":["tile","schedule"]},
+    {"id":"measure","question":"怎样判断改变布局有没有实际收益？","goals":["timing","roofline"]},
+    {"id":"transfer","question":"注意力计算怎样减少中间数据的保存？","goals":["attention"]}
+  ]},
+  {"id":"state","name":"寄存器与计算状态","stages":[
+    {"id":"hold","question":"累加器什么时候保留新值？","goals":["logic"]},
+    {"id":"circuit","question":"怎样实现带使能的寄存器并验证边沿行为？","goals":[],"gap":"研究触发器实现、时序条件和 RTL 验证。"},
+    {"id":"flow","question":"多组输入连续到来时，怎样追踪每个结果？","goals":["pipeline","fma","tensor"]},
+    {"id":"ports","question":"多个操作数同时读取时怎样组织存储？","goals":[],"gap":"比较寄存器文件的端口、分组与读写冲突。"},
+    {"id":"allocation","question":"每线程占用的寄存器如何限制驻留和影响程序？","goals":[],"gap":"联合核查编译器分配、溢出、资源上限与真实性能。"},
+    {"id":"research","question":"能否降低操作数搬运成本？","goals":[],"gap":"对读论文和开源实现，提出可复现的对照实验。"}
+  ]}
+]
