@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {audit} from './course.mjs';
+import {selectGoals} from './dimensions.mjs';
+import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};
 
 function sample() {
   return {
@@ -61,4 +63,40 @@ test('未排课的循环依赖也会报错', () => {
   const s = sample();
   s.knowledge[0].requires = ['c'];
   assert.throws(() => audit(s), /循环依赖/);
+});
+
+function tagged() {
+  const s = sample();
+  s.dimensions = dimensions;
+  for (const g of s.knowledge) g.dimensions = {
+    field:['算法'], layer:['算法'], problem:['哪些计算可以同时进行'], depth:['理论与应用']
+  };
+  s.knowledge[1].dimensions.field.push('编译器');
+  s.knowledge[1].objects = ['code'];
+  return s;
+}
+
+test('多维交集保留前置引用，跨学科目标只计一次', () => {
+  const s = tagged();
+  const {rows, errors} = audit(s);
+  assert.deepEqual(errors, []);
+  assert.equal(rows.length, 3);
+  const subset = selectGoals(rows, dimensions, s.objects, ['field=算法','field=编译器','object=code']);
+  assert.deepEqual(subset.map(r => r.id), ['b']);
+  assert.deepEqual(subset[0].requires, ['a']);
+  assert.equal(subset[0].reviewed.length, 1);
+  assert.throws(() => selectGoals(rows, dimensions, s.objects, ['fields=算法']), /无效/);
+});
+
+test('未排课目标也检查分类、深度和工程对象', () => {
+  const s = tagged(), g = s.knowledge[2];
+  g.dimensions.depth.push('工程实现');
+  assert.throws(() => audit(s), /只能选一项/);
+  g.dimensions.depth = [];
+  assert.throws(() => audit(s), /缺少分类/);
+  g.dimensions.depth = ['未知'];
+  assert.throws(() => audit(s), /未定义/);
+  g.dimensions.depth = ['工程实现'];
+  g.objects = ['missing'];
+  assert.throws(() => audit(s), /未定义 missing/);
 });

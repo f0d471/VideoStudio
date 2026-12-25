@@ -1,0 +1,7 @@
+[
+  {"id":"field","label":"学科","required":true,"values":["数学","算法","AI 计算基础设施","编译器","计算机体系结构","数字 IC 设计"]},
+  {"id":"layer","label":"抽象层次","required":true,"values":["应用需求","算法","计算框架","编程模型","编译器","运行时","指令集","微体系结构","数字逻辑"]},
+  {"id":"problem","label":"核心问题","required":true,"values":["如何表示和处理信息","哪些计算可以同时进行","如何及时提供数据","如何协调执行","软件如何利用硬件","如何权衡设计成本与性能","如何验证正确性和效率"]},
+  {"id":"direction","label":"研究方向","required":false,"values":["AI 与高性能计算的通用并行处理器","图形与通用计算融合的 GPU"]},
+  {"id":"depth","label":"学习深度","required":true,"single":true,"values":["理论与应用","工程实现","创新研究"]}
+]
