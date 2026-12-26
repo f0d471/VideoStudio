@@ -1,0 +1,16 @@
+[
+  {
+    "id":"GPU-001","when":{"type":"lesson","course":"gpu","subject":["architecture"]},"level":"强制约束",
+    "requirement":"在体系结构专题内贯通软件需求、执行行为、硬件机制和设计代价。",
+    "reason":"培养跨层分析与设计能力。","source":"courses/gpu/depth.md 体系结构专题的验收",
+    "boundary":"可跨集完成，独立数学推导无需逐镜追到硬件。","verify":"复查专题内的正向追踪与反向条件变化。",
+    "evidence":"已有四种视角的验收设计，正式专题待验证。","review":"更换工程或任务边界时重查映射。"
+  },
+  {
+    "id":"GPU-ZH-001","when":{"course":"gpu","type":"lesson","capability":["zh-narration"]},"level":"强制约束",
+    "requirement":"自写中文技术旁白禁用“算账”。",
+    "reason":"创作者明确要求去除这种惯用措辞。","source":"第 35 问方案与旧版第一集用户反馈",
+    "boundary":"保留真实引文、标识符与源码原貌，不外推到其他课程。","verify":"审阅原创旁白，命中时先区分引文和作者表达。",
+    "evidence":"来自创作偏好，尚无自动语言检查。","review":"创作者调整要求或引文产生误报时复查。"
+  }
+]

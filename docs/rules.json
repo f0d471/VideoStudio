@@ -1,0 +1,51 @@
+[
+  {
+    "id":"FEEDBACK-001","when":{},"level":"强制约束",
+    "requirement":"评估重要反馈的复发风险，优先检查接口、默认值和示例。",
+    "reason":"后续制作会复用已有实现。","source":"docs/quality.md，第 34 问",
+    "boundary":"局部问题可只做局部修复并说明理由。","verify":"复查原因、处理范围和回归证据。",
+    "evidence":"《水榭》发行文件正反例。","review":"出现误报或跨作品复用时复查。"
+  },
+  {
+    "id":"LESSON-001","when":{"type":"lesson"},"level":"强制约束",
+    "requirement":"连续观看即可获得核心推导、实验条件与结论，独立实践可选。",
+    "reason":"观众可能没有实验环境。","source":"docs/assessment.md，第 33 问",
+    "boundary":"独立实验记录和美术试片按各自目标审阅。","verify":"跳过配套练习连续审片，另记试学。",
+    "evidence":"已有设计规范，学习效果待试学。","review":"发现必需的外部操作时复查。"
+  },
+  {
+    "id":"MATH-001","when":{"capability":["derivation"]},"level":"强制约束",
+    "requirement":"交代数学推导的条件和关键步骤。",
+    "reason":"条件改变可能使结论失效。","source":"docs/teaching.md 数学教学",
+    "boundary":"仅展示计算结果时按相应任务复核。","verify":"重建推导并检查变化后的条件。",
+    "evidence":"已有数学教学设计。","review":"发现隐含条件或反例时复查。"
+  },
+  {
+    "id":"TITLE-001","when":{"type":"lesson"},"level":"默认方案",
+    "requirement":"正式教学标题直接标明学习对象。",
+    "reason":"便于识别和回查知识点。","source":"docs/agenda.md 《水榭》反馈",
+    "boundary":"不规定片头结构或镜头内必须出现标题。","verify":"对照标题和单集目标审稿。",
+    "evidence":"叙事式标题曾干扰辨认。","review":"试学反馈无法定位主题时复查。"
+  },
+  {
+    "id":"ART-001","when":{"capability":["miniature"]},"level":"艺术偏好",
+    "requirement":"微缩模型可参考第一轮的暖光与材质。",
+    "reason":"该样片的空间表现获得认可。","source":"courses/gpu/research/art-review.md，docs/agenda.md",
+    "boundary":"不限定色调、题材或其他作品。","verify":"对照实际样片和教学对象审阅。",
+    "evidence":"《水榭》与计算需求结合有限。","review":"更换题材或画面重复时重评。"
+  },
+  {
+    "id":"VOXEL-001","when":{"type":"lesson","capability":["voxel"]},"level":"研究假设",
+    "requirement":"检验体素世界能否让观众更容易追踪程序与画面的关系。",
+    "reason":"水榭案例的工程动机较弱。","source":"docs/agenda.md 第 42–52 问",
+    "boundary":"仅作为待研究的问题。","verify":"同一问题比较体素演示与工程图。",
+    "evidence":"待实验。","review":"取得试学和样片证据后重新判断。"
+  },
+  {
+    "id":"SDR-001","when":{"profile":"sdr-001"},"level":"强制约束",
+    "requirement":"发行文件符合选定的 H.264 SDR 配置。",
+    "reason":"降低已观察到的播放偏色风险。","source":"docs/quality.md SDR-001",
+    "boundary":"仅对选用此配置的最终交付文件生效。","verify":"tools/sdr709.py 与目标播放器复查。",
+    "evidence":"旧片拒绝、修复片通过，已做短片编码回读。","review":"平台或发行规格变化时复测。"
+  }
+]

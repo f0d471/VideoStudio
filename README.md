@@ -2,6 +2,8 @@
 
 面向不同学科的通用视频创作工作流。首个应用是 GPU 体系结构课程。
 
+**[统一规范入口](docs/rules.md)**　接手前按作品类型、学科和表达能力选取要求，核对适用边界、依据与验证方式。新课程独立维护专属条目。
+
 ## 第二轮研究 · 水榭
 
 [观看完整实验片](out/round2/WaterPavilion-709.mp4) · [按章节审阅](out/round2/index.html) · [成片图版](out/round2/film.jpg) · [研究报告与证据](courses/gpu/research/round2.md) · [制作与复现](courses/gpu/research/film02/README.md)
