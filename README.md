@@ -10,7 +10,7 @@
 
 [课程体系与单元成果](courses/gpu/curriculum/README.md) · [本机交互地图](out/atlas.html) · [第一单元教学设计与评分](courses/gpu/curriculum/unit1.md) · [原始资料索引](courses/gpu/references/README.md) · [环境检查](docs/operations.md)
 
-第 59 项决策采用 GPU 体系结构主线，游戏和 AI 提供实际工程任务。第一版为 13 个单元、7 条学科路线、98 项学习目标。第一单元八集已登记 planned，尚未制作正式成片。下一步制作 EP01《计算任务与处理器》。以下三轮均为前期研究。
+第 59 项决策采用 GPU 体系结构主线，游戏和 AI 提供实际工程任务。第一版为 13 个单元、7 条学科路线、98 项学习目标。第一单元八集已登记 planned。[EP01《计算任务与处理器》](courses/gpu/lessons/ep01/README.md) 已制作完成，等待独立审片。[打开本机审片页](out/ep01/index.html)。以下三轮均为前期研究。
 
 ## 第三轮专项研究 · 作品审阅
 

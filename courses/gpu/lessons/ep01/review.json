@@ -1,0 +1,124 @@
+{
+  "mode": "release",
+  "context": {
+    "type": "lesson",
+    "course": "gpu",
+    "subject": [
+      "architecture"
+    ],
+    "capability": [
+      "zh-narration"
+    ],
+    "profile": "sdr-001"
+  },
+  "tasks": [
+    {
+      "id": "film",
+      "tool": "EP01 送审",
+      "revision": "d8a9dfa89fe6",
+      "requires": []
+    },
+    {
+      "id": "audience",
+      "tool": "独立审片",
+      "revision": "rc1",
+      "requires": [
+        "film"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "FEEDBACK-001",
+      "rule": "FEEDBACK-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "渲染分镜复查",
+      "limit": "抽帧与全字幕区检查不判断审美偏好",
+      "fix": "调整 stone.py 与 compute.py 的投影和标签",
+      "result": {
+        "status": "pass",
+        "revision": "d8a9dfa89fe6",
+        "evidence": "将重叠编号更换为三个切片，05:58 抽帧可独立读出中心 13。09:22 计数在报数前达到 12。"
+      }
+    },
+    {
+      "id": "LESSON-001",
+      "rule": "LESSON-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "旁白和画面给出题设、推导与解答",
+      "limit": "学习者实际迁移待试学",
+      "fix": "逐段复查 design.md 与 script.txt",
+      "result": {
+        "status": "pass",
+        "revision": "d8a9dfa89fe6",
+        "evidence": "01:13 空格再挖，01:54 保留旧清单，08:04 新规则，09:22 完整结果。"
+      }
+    },
+    {
+      "id": "GPU-001",
+      "rule": "GPU-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "地图输入、设备结果和工程取舍可追溯",
+      "limit": "不声称速度优势或固定芯片内部组织",
+      "fix": "复查 experiment.py、verify.py 和原件",
+      "result": {
+        "status": "pass",
+        "revision": "d8a9dfa89fe6",
+        "evidence": "GPU 实测及独立枚举相符，81 项标记和 100 个亮度值通过。07:43 交接成本。"
+      }
+    },
+    {
+      "id": "GPU-ZH-001",
+      "rule": "GPU-ZH-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "GPU 中文讲稿扫描",
+      "limit": "不能自动鉴定口语自然度",
+      "fix": "核对 tools/language.mjs 的 lesson 上下文",
+      "result": {
+        "status": "pass",
+        "revision": "d8a9dfa89fe6",
+        "evidence": "script.txt 按场景解析，无命中。"
+      }
+    },
+    {
+      "id": "CAPTION-001",
+      "rule": "CAPTION-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "字幕区间、内容、录音绑定和解码对照",
+      "limit": "抽听无法证明所有多音字读音正确",
+      "fix": "复查 score.py 与 film.py",
+      "result": {
+        "status": "pass",
+        "revision": "d8a9dfa89fe6",
+        "evidence": "146 句字幕和 14648 帧。除开头 53 帧封面，逐帧字幕区域缩小后最大 RMS 0.942 以内，逐句音频最低相关系数 0.99945 以上。"
+      }
+    },
+    {
+      "id": "SDR-001",
+      "rule": "SDR-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "SDR 交付格式",
+      "limit": "显示器及播放器的本机色彩策略仍影响观看",
+      "fix": "复查 tools/sdr709.py",
+      "result": {
+        "status": "pass",
+        "revision": "d8a9dfa89fe6",
+        "evidence": "delivery.json 记录 H.264 limited range、BT.709、yuv420p，实际解码 6 幅抽帧。"
+      }
+    },
+    {
+      "id": "EP01-independent",
+      "task": "audience",
+      "risk": "high",
+      "proves": "独立复核技术解释、初学者理解与画面质量",
+      "limit": "自动测试仅覆盖可验证项目",
+      "fix": "交由创作者审片，记录具体意见和复核范围。"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "video": {
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709"
+  },
+  "frames": 14648,
+  "seconds": 610.3333333333334,
+  "audio_seconds": 610.333,
+  "chapters": 13,
+  "sentences": 146,
+  "sha256": "d8a9dfa89fe6103ea7a04b3748de1ed18344389fc26ba797102e0a055985027e",
+  "min_audio_correlation": 0.999455091187272,
+  "worst_caption_rms": [
+    0.9414884295427973,
+    7195
+  ],
+  "min_picture_std": [
+    12.869316544731921,
+    8292
+  ]
+}
