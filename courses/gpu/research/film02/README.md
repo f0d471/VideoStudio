@@ -49,4 +49,6 @@ lab.ps1 引用上一级 gemm.ps1 的驱动接口和循环源码，按固定代�
 
 ## 本机成片检查
 
+本片采用 [SDR-001](../../../../docs/quality.md#sdr-001)。finish.py 在合成后自动探测发行文件，check.py 复用同一检查。从仓库根目录运行 `uv run --offline --no-project --python 3.12 tools/test_sdr709.py` 可单独回归，需 FFmpeg 含 libx264 和 ffprobe。
+
 12 分 27.167 秒，1920×1080，24 fps，17,932 帧。H.264 和 AAC，10 章、55 段、166 个字幕区间。完整解码无错误，未检出持续 0.04 秒以上的黑帧。积分响度 −17.7 LUFS，真峰值约 −0.9 dBFS。媒体文件摘要见 [qc.json](../../../../out/round2/qc.json)。检查包含实际成片抽帧，不等同于逐句听审、逐帧人工审查或学习者测评。

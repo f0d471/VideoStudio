@@ -1,5 +1,7 @@
 from pathlib import Path
 import json,subprocess,os,sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools'))
+import sdr709
 os.chdir('../../../../out/round2')
 tl=json.loads(Path('timeline.json').read_text(encoding='utf8'))
 def run(*args):subprocess.run(['ffmpeg','-hide_banner','-nostdin','-loglevel','error','-y',*args],check=True)
@@ -50,5 +52,6 @@ if 'sample' in sys.argv:
 for key,z in tl.items():
  probe=subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',key+'.mp4'])
  assert int(probe)==z['n'],(key,probe,z['n'])
-run('-f','concat','-safe','0','-i','concat.txt','-i','mix.wav','-i','chapters.txt','-map','0:v','-map','1:a','-map_metadata','2','-map_chapters','2','-vf',f"setpts=N/(24*TB),ass=captions.ass,fade=t=in:d=0.42:color=0xfbf6e9,fade=t=out:st={(total-15)/24}:d=0.6:color=0xfbf6e9,format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-r','24','-c:v','h264_nvenc','-preset','p4','-cq','17','-b:v','0','-c:a','aac','-b:a','160k','-movflags','+faststart','WaterPavilion-709.mp4')
+run('-f','concat','-safe','0','-i','concat.txt','-i','mix.wav','-i','chapters.txt','-map','0:v','-map','1:a','-map_metadata','2','-map_chapters','2',*sdr709.output_args(f"setpts=N/(24*TB),ass=captions.ass,fade=t=in:d=0.42:color=0xfbf6e9,fade=t=out:st={(total-15)/24}:d=0.6:color=0xfbf6e9"),'-r','24','-c:v','h264_nvenc','-preset','p4','-cq','17','-b:v','0','-c:a','aac','-b:a','160k','-movflags','+faststart','WaterPavilion-709.mp4')
+print(sdr709.probe('WaterPavilion-709.mp4'))
 print('frames',total)

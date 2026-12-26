@@ -1,13 +1,14 @@
 import subprocess as sp,json,os,pathlib,math,hashlib,sys
 from PIL import Image,ImageDraw
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / 'tools'))
+import sdr709
 R=pathlib.Path('../../../../out/round2')
 os.chdir(R)
 movie='WaterPavilion-709.mp4'
 timeline=json.loads(pathlib.Path('timeline.json').read_text(encoding='utf8'))
 meta=json.loads(sp.check_output(['ffprobe','-v','error','-of','json','-show_streams','-show_chapters',movie]))
 v,a=meta['streams'][:2]
-delivery={k:v.get(k) for k in ('codec_name','pix_fmt','color_range','color_space','color_transfer','color_primaries')}
-assert tuple(delivery.values())==('h264','yuv420p','tv','bt709','bt709','bt709'),delivery
+delivery=sdr709.validate(v)
 total=sum(t['n'] for t in timeline.values())
 assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(1920,1080,'24/1',total)
 assert abs(float(a['duration'])-total/24)<1/24 and len(meta['chapters'])==10
