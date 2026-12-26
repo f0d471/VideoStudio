@@ -28,14 +28,14 @@
     "evidence":"叙事式标题曾干扰辨认。","review":"试学反馈无法定位主题时复查。"
   },
   {
-    "id":"ART-001","when":{"capability":["miniature"]},"level":"艺术偏好",
+    "id":"ART-001","when":{"capability":["miniature"]},"level":"艺术偏好","state":"候选",
     "requirement":"微缩模型可参考第一轮的暖光与材质。",
     "reason":"该样片的空间表现获得认可。","source":"courses/gpu/research/art-review.md，docs/agenda.md",
     "boundary":"不限定色调、题材或其他作品。","verify":"对照实际样片和教学对象审阅。",
     "evidence":"《水榭》与计算需求结合有限。","review":"更换题材或画面重复时重评。"
   },
   {
-    "id":"VOXEL-001","when":{"type":"lesson","capability":["voxel"]},"level":"研究假设",
+    "id":"VOXEL-001","when":{"type":"lesson","capability":["voxel"]},"level":"研究假设","state":"试验",
     "requirement":"检验体素世界能否让观众更容易追踪程序与画面的关系。",
     "reason":"水榭案例的工程动机较弱。","source":"docs/agenda.md 第 42–52 问",
     "boundary":"仅作为待研究的问题。","verify":"同一问题比较体素演示与工程图。",

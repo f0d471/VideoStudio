@@ -23,9 +23,15 @@ export function selectRules(rules, context) {
   return rules.filter(r => {
     validateScope(r.when,r.id);
     check(levels.includes(r.level),r.id + ' 无效强度');
+    const state = Object.hasOwn(r,'state') ? r.state : '采用';
+    check(['试验','候选','采用','暂停','归档'].includes(state),r.id + ' 无效状态');
+    if (state==='试验'||state==='候选')
+      check(r.level!=='强制约束',r.id+' 实验经验不能强制执行');
+    if (state==='暂停'||state==='归档')
+      check(text(r.history),r.id+' 缺少退出原因与历史依据');
     for (const key of ['requirement','reason','source','boundary','verify','review','evidence'])
       check(text(r[key]),r.id + ' 缺少 ' + key);
-    return Object.entries(r.when).every(([axis,value]) => Array.isArray(value)
+    return state!=='暂停' && state!=='归档' && Object.entries(r.when).every(([axis,value]) => Array.isArray(value)
       ? value.every(v => context[axis]?.includes(v)) : context[axis] === value);
   });
 }
@@ -56,7 +62,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   console.log('本次选取条件',JSON.stringify(context));
   for (const r of applicable(context)) {
-    console.log(r.id,r.level,r.requirement);
+    console.log(r.id,r.level,r.state ?? '采用',r.requirement);
     console.log('  核验',r.verify,'| 边界',r.boundary,'| 依据',r.source);
   }
 }

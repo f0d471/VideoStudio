@@ -1,9 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {applicable,selectRules} from './rules.mjs';
+import {changes} from './rule-changes.mjs';
 
 const math = {type:'lesson',subject:['math'],capability:['derivation','zh-narration']};
 const ids = context => applicable(context).map(r=>r.id);
+
+test('试验与候选可供比较，暂停与归档保留历史并退出选取',()=>{
+  const rule=applicable(math).find(r=>r.id==='TITLE-001');
+  for(const state of ['暂停','归档']){
+    assert.throws(()=>selectRules([{...rule,state}],math),/历史/);
+    assert.deepEqual(selectRules([{...rule,state,history:'样片对照后收回'}],math),[]);
+  }
+  for(const state of ['试验','候选']){
+    assert.equal(selectRules([{...rule,state}],math).length,1);
+    assert.throws(()=>selectRules([{...rule,state,level:'强制约束'}],math),/强制/);
+  }
+});
+test('独立比较默认方案不改变正式要求，检查跨范围撤销和新增强制项',()=>{
+  const rule=applicable(math).find(r=>r.id==='LESSON-001');
+  const proposal={...rule,level:'默认方案'};
+  assert.equal(changes([proposal],[{...proposal,requirement:'试用其他讲法'}])[0].review,false);
+  assert.equal(changes([rule],[])[0].review,true);
+  assert.equal(changes([],[rule])[0].review,true);
+  for(const patch of [proposal,{when:{type:'other'}},{state:'归档',history:'样例'},{verify:'略'}])
+    assert.equal(changes([rule],[{...rule,...patch}])[0].review,true);
+  assert.equal(changes([rule],[{...rule,evidence:'补充复验记录'}])[0].review,false);
+});
 
 test('作品类型、课程、学科与表达能力独立组合',()=>{
   const gpu = {...math,course:'gpu',subject:['architecture','math']};
