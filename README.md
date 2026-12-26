@@ -6,9 +6,9 @@
 
 [制作验证与交付报告](docs/review.md)按任务依赖和风险安排复验。工程动画优先让程序、仿真或可复核模型驱动画面，分别核对技术状态与实际渲染结果。
 
-## 第三轮专项研究 · 待启动
+## 第三轮专项研究 · 作品审阅
 
-[执行计划与验收方法](courses/gpu/research/round3-plan.md)　从机械工厂、体素世界和并行计算开展同题对照，保留独立数学与艺术创作，以完整作品验证研究成果。第 58 问已确认研究方向，尚未开始制作。
+[执行计划与验收方法](courses/gpu/research/round3-plan.md)　从机械工厂、体素世界和并行计算开展同题对照，保留独立数学与艺术创作，以完整作品验证研究成果。[研究结论](courses/gpu/research/round3.md) · [本机审阅](out/round3/index.html) · [制作工程](courses/gpu/research/film03/README.md)。
 
 ## 第二轮研究 · 水榭
 

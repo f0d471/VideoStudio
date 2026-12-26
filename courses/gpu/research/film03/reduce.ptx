@@ -1,0 +1,25 @@
+.version 7.8
+.target sm_89
+.address_size 64
+.visible .entry sum32(.param .u64 A,.param .u64 B){
+ .reg .b32 i,x,y,d;
+ .reg .b64 a,b,k;
+ .reg .pred p;
+ ld.param.u64 a,[A];
+ ld.param.u64 b,[B];
+ mov.u32 i,%tid.x;
+ mul.wide.u32 k,i,4;
+ add.u64 a,a,k;
+ add.u64 b,b,k;
+ ld.global.u32 x,[a];
+ mov.u32 d,16;
+ loop:
+ shfl.sync.down.b32 y,x,d,31,0xffffffff;
+ add.u32 x,x,y;
+ st.global.u32 [b],x;
+ add.u64 b,b,128;
+ shr.u32 d,d,1;
+ setp.ne.u32 p,d,0;
+ @p bra loop;
+ ret;
+}
