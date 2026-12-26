@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[4]/"tools"))
+from voice_asset import asset_path
 from common import *
 import subprocess as sp,numpy as np,hashlib,wave
 scripts=dict(line.split('|') for line in Path('script.txt').read_text(encoding='utf8').splitlines())
@@ -10,7 +14,7 @@ for j in between('definition','predict'):films[j]=[j,'reveal']
 for j in ['flight','cut']:films[j]=['outside']
 @cache()
 def get(k,i,s):
- f=out/'voice'/(k+str(i)+'-'+hashlib.sha1(s.encode()).hexdigest()[:8]+'.mp3')
+ f=asset_path('../../../../assets/voice/round3',k,i,s)
  a=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(f),'-f','s16le','-ar','24000','-ac','1','-']),dtype='<i2').astype(float)
  idx=np.where(abs(a)>100)[0];a=a[max(0,idx[0]-1600):idx[-1]+1900]
  return a

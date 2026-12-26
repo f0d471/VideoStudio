@@ -1,1 +1,615 @@
-[]
+[
+  {
+    "id": "gpu-01",
+    "status": "planned",
+    "design": {
+      "title": "计算任务与处理器",
+      "topic": "计算任务与处理器",
+      "question": "一帧画面中，CPU 和 GPU 分别处理哪些工作？",
+      "mechanism": "玩家挖去顶面的一个方块。并排重放按键、地图修改、面标记更新、绘制。把同一个修改交给两份实际代码，找出启动方和接收方。",
+      "boundary": "只建立一次异构分工。GPU 可以承担不同任务，是否更快留到实测。",
+      "main": "host",
+      "targets": [
+        {
+          "id": "job",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "用旧地图和操作记录解释新地图以及显示结果的来源",
+          "source": "mesh 输入 hole 与输出 mask",
+          "task": "把同一按键作用在空格和实心格，输出会一样吗？",
+          "pass": "旧状态不同，只有实心格能被移除。"
+        },
+        {
+          "id": "host",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "说清程序如何把一批独立结果交给设备并使用结果",
+          "source": "intro.html §1.1 CPU 与 GPU 的设计目标",
+          "task": "CPU 准备 100 个亮度值，GPU 逐项调亮，CPU 再统计。画出分工。",
+          "pass": "标出输入可用、提交、设备计算、完成后读结果四处，允许 CPU 同时做无关工作。"
+        }
+      ],
+      "transfer": "换成在屏幕上拖动窗口，哪项信息还不足以判断哪颗处理器更快？"
+    },
+    "steps": [
+      {
+        "id": "job",
+        "chapterTitle": "输入、状态与输出",
+        "teach": [
+          "job"
+        ],
+        "use": [],
+        "objects": [
+          "mesh"
+        ]
+      },
+      {
+        "id": "host",
+        "chapterTitle": "CPU 与 GPU",
+        "teach": [
+          "host"
+        ],
+        "use": [
+          "job"
+        ],
+        "objects": [
+          "intro.html"
+        ],
+        "reading": {
+          "object": "intro.html",
+          "excerpt": "§1.1 CPU 与 GPU 的设计目标",
+          "guide": "先读串行执行和总吞吐这两个比较对象，分别指回按键处理和成批更新。",
+          "inference": "程序可以把一批相似计算交给 GPU，分工由程序决定。"
+        }
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "处理器分工",
+        "teach": [],
+        "use": [
+          "job",
+          "host"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-02",
+    "status": "planned",
+    "design": {
+      "title": "体素与表面",
+      "topic": "体素与表面",
+      "question": "移除一块，哪些面的状态会变化？",
+      "mechanism": "从游戏摄像机切到剖面，编号一排格子，再给三轴编号。将每个实心格与共享面的邻居配对，用透明切片露出内腔。",
+      "boundary": "只计与空气相邻的单位面。相机可见性、材质和光照另讲。",
+      "main": "face",
+      "targets": [
+        {
+          "id": "index",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "从零编号一排元素，读写给定位置",
+          "source": "python.html §3.1.3 Lists",
+          "task": "[9,4,8] 的下标 1 改为 6 后，原来的 8 在哪里？",
+          "pass": "第二项变为 6，8 仍在下标 2。"
+        },
+        {
+          "id": "face",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "由格子和六邻居推算表面变化并列出受影响位置",
+          "source": "mesh mesh.py 的 solid、dirs 与 mask 写入",
+          "task": "3×3×3 实心块挖掉顶面中央，重算几格？",
+          "pass": "自身及五个邻格共六格。去掉一面，露出五面，54 变 58。"
+        }
+      ],
+      "transfer": "若光照也参与计算，为什么相邻关系可能不够？"
+    },
+    "steps": [
+      {
+        "id": "index",
+        "chapterTitle": "位置与下标",
+        "teach": [
+          "index"
+        ],
+        "use": [],
+        "objects": [
+          "python.html"
+        ]
+      },
+      {
+        "id": "face",
+        "chapterTitle": "共享面与空格",
+        "teach": [
+          "face"
+        ],
+        "use": [
+          "job",
+          "index"
+        ],
+        "objects": [
+          "mesh"
+        ],
+        "reading": {
+          "object": "mesh",
+          "excerpt": "mesh.py 的 solid、dirs 与 mask 写入",
+          "guide": "逐个读正负三个方向，取出其中一个方向，检查相邻位置。",
+          "inference": "只沿共享面判断时，单格变化只会影响本格和面邻居。"
+        }
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "表面变化",
+        "teach": [],
+        "use": [
+          "index",
+          "face"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-03",
+    "status": "planned",
+    "design": {
+      "title": "数据依赖",
+      "topic": "数据依赖",
+      "question": "两项工作交换先后会改变结果吗？",
+      "mechanism": "冻结同一份地图，把两处读取连到共同输入。再演示边读边改造成两种结果。转入连续求和，逐次记录旧值。",
+      "boundary": "本集分析读写顺序，硬件如何保证顺序留给同步专题。",
+      "main": "snapshot",
+      "targets": [
+        {
+          "id": "depend",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "用读写集合识别真依赖、覆盖冲突和可共享的只读输入",
+          "source": "threads.pdf OSTEP 26，Uncontrolled Scheduling",
+          "task": "先写 x=3，再算 y=x+1，若 x 原值 8，调换后怎样？",
+          "pass": "y 从 4 变成 9。两次只读同一个旧 x 可以共享。"
+        },
+        {
+          "id": "snapshot",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "把旧输入和新输出分开，给出并行更新的正确条件",
+          "source": "threads.pdf OSTEP 26，Uncontrolled Scheduling",
+          "task": "对 [1,2,3] 同时用左邻旧值替换后两项，原地从左写会怎样？",
+          "pass": "快照得 [1,1,2]，原地得 [1,1,1]。不同输出位置仍可能读到已改输入。"
+        }
+      ],
+      "transfer": "两个程序写入不同位置，就一定可以同时算吗？"
+    },
+    "steps": [
+      {
+        "id": "depend",
+        "chapterTitle": "读写关系",
+        "teach": [
+          "depend"
+        ],
+        "use": [
+          "job",
+          "index"
+        ],
+        "objects": [
+          "threads.pdf"
+        ],
+        "reading": {
+          "object": "threads.pdf",
+          "excerpt": "OSTEP 26，Uncontrolled Scheduling",
+          "guide": "把两次自增拆为读取、增加、写回，对照交错次序。",
+          "inference": "即使两次都成功写入，也可能丢失一次增量。"
+        }
+      },
+      {
+        "id": "snapshot",
+        "chapterTitle": "状态快照",
+        "teach": [
+          "snapshot"
+        ],
+        "use": [
+          "depend",
+          "face"
+        ],
+        "objects": [
+          "threads.pdf"
+        ]
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "更新顺序",
+        "teach": [],
+        "use": [
+          "depend",
+          "snapshot"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-04",
+    "status": "planned",
+    "design": {
+      "title": "数据并行与归约",
+      "topic": "数据并行与归约",
+      "question": "八个输入各自更新和合成一个总数，分工有什么区别？",
+      "mechanism": "把八格面数的汇总换成八个带符号的特征值。先逐项把负数变成零，再让两两求和的结果组成下一层。",
+      "boundary": "用无溢出小整数。仅展示神经网络中的逐项操作与独立汇总实验，训练与浮点误差另讲。",
+      "main": "reduce",
+      "targets": [
+        {
+          "id": "map",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "把同一规则应用到互不覆盖的位置，写出一项需要的输入",
+          "source": "relu.html ReLU 定义及输入输出形状",
+          "task": "对 [-2,5,0,3] 分别取与 0 的较大值，能否颠倒求值顺序？",
+          "pass": "得到 [0,5,0,3]。读固定输入、各写一处，顺序可变。"
+        },
+        {
+          "id": "reduce",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "为任意个小整数画出不漏项的求和树并数操作",
+          "source": "span.pdf Chapter 2",
+          "task": "[1,2,3,4,5] 两两合并，写出各轮结果。",
+          "pass": "[3,7,5]、[10,5]、[15]。四次加法三轮，单项直接保留。"
+        }
+      ],
+      "transfer": "五个数怎样分组才不会漏掉最后一个？"
+    },
+    "steps": [
+      {
+        "id": "map",
+        "chapterTitle": "逐项计算",
+        "teach": [
+          "map"
+        ],
+        "use": [
+          "depend"
+        ],
+        "objects": [
+          "relu.html"
+        ],
+        "reading": {
+          "object": "relu.html",
+          "excerpt": "ReLU 定义及输入输出形状",
+          "guide": "把 max(0,x) 展开为比较后取较大值，沿同一下标核对输入和输出。",
+          "inference": "每个输出只需要对应输入，汇总额外引入跨位置依赖。"
+        }
+      },
+      {
+        "id": "reduce",
+        "chapterTitle": "树形求和",
+        "teach": [
+          "reduce"
+        ],
+        "use": [
+          "map",
+          "index",
+          "depend"
+        ],
+        "objects": [
+          "span.pdf"
+        ]
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "奇数项求和",
+        "teach": [],
+        "use": [
+          "map",
+          "reduce"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-05",
+    "status": "planned",
+    "design": {
+      "title": "工作量与并行时间",
+      "topic": "工作量与并行时间",
+      "question": "有四个加法器，为什么七次加法至少还要三轮？",
+      "mechanism": "用上一集的树，每轮只让输入已就绪的节点占用空闲加法器。再改成两个和八个加法器。",
+      "boundary": "所有加法耗时一轮，连接无额外开销，输入预先可用。",
+      "main": "bound",
+      "targets": [
+        {
+          "id": "span",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "数出总工作量和最长依赖链的操作数",
+          "source": "span.pdf Chapter 2，Work, Span, Parallel Time",
+          "task": "八个数用串连和均衡树求和，分别需要几次加法、最长链多长？",
+          "pass": "都要七次，链长分别七和三。"
+        },
+        {
+          "id": "bound",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "用工作量和最长链给出时间下界，再画合法排程检验",
+          "source": "span.pdf Chapter 2，Work, Span, Parallel Time",
+          "task": "八数均衡树改用三个加法器，三个时隙够吗？",
+          "pass": "两个下界均为三，但首轮四对不能全部完成。按 3、2、1、1 排共四轮。"
+        }
+      ],
+      "transfer": "下界能否直接当成完成时间？"
+    },
+    "steps": [
+      {
+        "id": "span",
+        "chapterTitle": "工作量与关键路径",
+        "teach": [
+          "span"
+        ],
+        "use": [
+          "reduce"
+        ],
+        "objects": [
+          "span.pdf"
+        ],
+        "reading": {
+          "object": "span.pdf",
+          "excerpt": "Chapter 2，Work, Span, Parallel Time",
+          "guide": "圈出总操作数和最长依赖链，将每个界分别标回同一张图。",
+          "inference": "工作量限制所有资源合起来的速度，依赖链限制单个结果最早出现的时刻。"
+        }
+      },
+      {
+        "id": "bound",
+        "chapterTitle": "资源下界与实际排程",
+        "teach": [
+          "bound"
+        ],
+        "use": [
+          "span"
+        ],
+        "objects": [
+          "span.pdf"
+        ]
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "排程",
+        "teach": [],
+        "use": [
+          "span",
+          "bound"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-06",
+    "status": "planned",
+    "design": {
+      "title": "延迟与吞吐率",
+      "topic": "延迟与吞吐率",
+      "question": "为什么第一项更晚完成，整批结果却能更早交付？",
+      "mechanism": "一批位置编号的面记录依次经过读取、判定和写回。先量首项，再量多项。用不同宽度的刻度表示启动间隔。",
+      "boundary": "固定间隔、无停顿的服务模型。实际电路时钟与流水线实现由后续单元承担。",
+      "main": "rate",
+      "targets": [
+        {
+          "id": "latency",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "确定同一项开始和完成的时刻并换算时间",
+          "source": "performance.html Latency、Throughput",
+          "task": "第 2 毫秒进入，至第 7 毫秒完成，下一项第 8 毫秒完成。首项等多久？",
+          "pass": "5 毫秒。相邻输出间隔是 1 毫秒。"
+        },
+        {
+          "id": "rate",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "推导首项延迟加其余间隔的批量时间并比较方案",
+          "source": "performance.html Latency、Throughput",
+          "task": "甲延迟 2 间隔 2，乙延迟 5 间隔 1，单位毫秒。几项时一样？",
+          "pass": "甲 2N，乙 N+4，四项相等，第五项起乙更快。"
+        }
+      ],
+      "transfer": "若下游每隔五拍才收一项，上游还能一直每拍交付吗？"
+    },
+    "steps": [
+      {
+        "id": "latency",
+        "chapterTitle": "单项延迟",
+        "teach": [
+          "latency"
+        ],
+        "use": [
+          "job"
+        ],
+        "objects": [
+          "performance.html"
+        ],
+        "reading": {
+          "object": "performance.html",
+          "excerpt": "Latency、Throughput",
+          "guide": "对准首项开始与完成，再对准相邻两次完成。",
+          "inference": "首项的等待时间和相邻输出的间隔决定不同规模任务的选择。"
+        }
+      },
+      {
+        "id": "rate",
+        "chapterTitle": "稳定吞吐率与批量时间",
+        "teach": [
+          "rate"
+        ],
+        "use": [
+          "latency"
+        ],
+        "objects": [
+          "performance.html"
+        ]
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "下游停顿",
+        "teach": [],
+        "use": [
+          "latency",
+          "rate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-07",
+    "status": "planned",
+    "design": {
+      "title": "CPU 与 GPU 的设计取舍",
+      "topic": "CPU 与 GPU 的设计取舍",
+      "question": "硬件面积有限时，增加哪些资源才有用？",
+      "mechanism": "在相同预算的示意模型上分别缩短下一步等待、增加同时处理的位置。用一条依赖链和八个独立位置对照，再带读官方对比图。",
+      "boundary": "只推导设计倾向。芯片型号、时钟、功耗和实测速度要单独核查。",
+      "main": "supply",
+      "targets": [
+        {
+          "id": "resource",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "从工作负载解释为何给不同资源分配预算",
+          "source": "intro.html §1.1 CPU、GPU 的资源分配示意",
+          "task": "下一地址取决于本次读取，增加八个加法器能解决什么？",
+          "pass": "不能提前获知下个地址。可研究降低读取延迟或同时追踪多条独立链。"
+        },
+        {
+          "id": "supply",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "从每项需要的输入量估计供数能支持的速度",
+          "source": "intro.html §1.1 CPU、GPU 的资源分配示意",
+          "task": "每轮最多供 12 个新数，每项读两个新数，八路计算能每轮完成几项？",
+          "pass": "最多六项，假定无需复用且写出无限制。缓存命中或复用改变条件。"
+        }
+      ],
+      "transfer": "CPU 可以并行，GPU 也可以做依赖计算。具体程序为什么可能选错设备？"
+    },
+    "steps": [
+      {
+        "id": "resource",
+        "chapterTitle": "计算、控制与存储",
+        "teach": [
+          "resource"
+        ],
+        "use": [
+          "host",
+          "bound",
+          "rate"
+        ],
+        "objects": [
+          "intro.html"
+        ],
+        "reading": {
+          "object": "intro.html",
+          "excerpt": "§1.1 CPU、GPU 的资源分配示意",
+          "guide": "辨认控制、缓存与算术资源的功能，将三者分别对应到选择操作、保存可复用数据、求值。",
+          "inference": "独立工作足够且能供数时，更多计算资源才有机会转化为吞吐率。"
+        }
+      },
+      {
+        "id": "supply",
+        "chapterTitle": "数据供应",
+        "teach": [
+          "supply"
+        ],
+        "use": [
+          "resource"
+        ],
+        "objects": [
+          "intro.html"
+        ]
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "资源约束",
+        "teach": [],
+        "use": [
+          "resource",
+          "supply"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu-08",
+    "status": "planned",
+    "design": {
+      "title": "并行加速与测量",
+      "topic": "并行加速与测量",
+      "question": "局部更新快了二十多倍，为什么完整读回仍要近三毫秒？",
+      "mechanism": "把变更前后两套面记录逐格对齐。再分开显示设备计时、提交到读回的主机计时。更换方块位置并核对候选数。",
+      "boundary": "本机 Intel OpenGL 历史样本，完整读回路径不含呈现。不可外推整帧、其他设备或全部输入。",
+      "main": "measure",
+      "targets": [
+        {
+          "id": "portion",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "固定其余阶段时算出总时间与加速上限",
+          "source": "Hill_Marty_2008_Amdahls_Law_Multicore.pdf Amdahl’s Law",
+          "task": "总共 10 毫秒，计算 8 毫秒提速四倍，其余不变，结果如何？",
+          "pass": "新用时 4 毫秒，整体 2.5 倍，计算耗时趋零时上限 5 倍。"
+        },
+        {
+          "id": "measure",
+          "scope": "full",
+          "depth": "理论与应用",
+          "outcome": "核对结果，再从成组记录中计算两个口径的收益并提出对照",
+          "source": "mesh mesh.py 的 run、timer、buf.read 与 mesh.json",
+          "task": "若两组外露面数量相等，能否直接宣布优化成功？",
+          "pass": "先逐格逐方向核对，再比较同输入同范围的时间分布。新增保持数据驻留的对照，单独测呈现。"
+        }
+      ],
+      "transfer": "要知道用户看到的帧率是否提高，还要测哪段？"
+    },
+    "steps": [
+      {
+        "id": "portion",
+        "chapterTitle": "局部与整体加速",
+        "teach": [
+          "portion"
+        ],
+        "use": [
+          "rate"
+        ],
+        "objects": [
+          "Hill_Marty_2008_Amdahls_Law_Multicore.pdf"
+        ]
+      },
+      {
+        "id": "measure",
+        "chapterTitle": "计时范围与正确性",
+        "teach": [
+          "measure"
+        ],
+        "use": [
+          "supply",
+          "snapshot",
+          "portion"
+        ],
+        "objects": [
+          "mesh"
+        ],
+        "reading": {
+          "object": "mesh",
+          "excerpt": "mesh.py 的 run、timer、buf.read 与 mesh.json",
+          "guide": "沿源代码圈出计时起止，按 mode 分组，从每组 11 个记录取中位数。",
+          "inference": "改变重新计算的范围仍保留完整读回，两项计时反映的收益不同。"
+        }
+      },
+      {
+        "id": "apply",
+        "chapterTitle": "帧时间",
+        "teach": [],
+        "use": [
+          "portion",
+          "measure"
+        ]
+      }
+    ]
+  }
+]

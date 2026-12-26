@@ -159,5 +159,481 @@
     "source": "FlashAttention-3 Abstract 与 §3 https://arxiv.org/abs/2407.08608",
     "claim": "通过异步执行与低精度重组注意力计算",
     "scope": "Hopper 研究，未在本机复现"
+  },
+  {
+    "id": "surface",
+    "kind": "implementation",
+    "source": "research/film03/mesh.py solid、dirs、run，curriculum/unit1.py",
+    "claim": "移除单格只改变自己与面邻居的局部面记录",
+    "scope": "实心立方体，六邻域，不考虑遮挡与光照"
+  },
+  {
+    "id": "device-time",
+    "kind": "implementation",
+    "source": "research/film03/mesh.json，64³ 顶面中心，mesh.py case",
+    "claim": "两种算法都完整读回，设备计时与含读回时间收益不同",
+    "scope": "本机 Intel GL，11 组配对，不含显示"
+  },
+  {
+    "id": "cpu-gpu",
+    "kind": "spec",
+    "source": "intro.html §1.1",
+    "claim": "串行响应与总吞吐影响控制、缓存和算术资源的取舍",
+    "scope": "设计倾向，需结合实际任务和供数"
+  },
+  {
+    "id": "array",
+    "kind": "spec",
+    "source": "python.html §3.1.3",
+    "claim": "列表能通过位置读取和修改元素",
+    "scope": "只使用非负且不越界的下标"
+  },
+  {
+    "id": "race",
+    "kind": "book",
+    "source": "threads.pdf §26.3–26.4",
+    "claim": "交错的读改写可能丢失更新",
+    "scope": "普通非原子操作的执行示意"
+  },
+  {
+    "id": "active",
+    "kind": "spec",
+    "source": "relu.html ReLU",
+    "claim": "输出为输入与零的逐项最大值",
+    "scope": "互不重叠的输出与固定输入"
+  },
+  {
+    "id": "work",
+    "kind": "course",
+    "source": "span.pdf Ch.2 §3 Definition 2.1",
+    "claim": "总工作量和最长依赖链分别制约并行时间",
+    "scope": "片中约定每次二元加法耗时一轮"
+  },
+  {
+    "id": "service",
+    "kind": "book",
+    "source": "performance.html §11.1 与流水线示例",
+    "claim": "单项时间与稳定速率可随实现作不同方向的变化",
+    "scope": "等间隔接收，无停顿"
+  },
+  {
+    "id": "fraction",
+    "kind": "history",
+    "source": "Hill_Marty_2008_Amdahls_Law_Multicore.pdf Amdahl’s Law",
+    "claim": "保持其余时间不变时，可加速部分的占比限制整体收益",
+    "scope": "同一任务，串行相加的两个时间段"
+  },
+  {
+    "id": "basis-signed",
+    "kind": "spec",
+    "source": "rv.pdf RV32I",
+    "claim": "RV32I 加法保留低位，整数比较有有符号和无符号形式",
+    "scope": "规划选材，待制作核验。题设为比较 8 位 FF 与 01 的两种大小关系"
+  },
+  {
+    "id": "basis-pointer",
+    "kind": "spec",
+    "source": "c.pdf §6.5.6",
+    "claim": "C 数组内指针加一跨过一个元素",
+    "scope": "规划选材，待制作核验。题设为换成 4 字节元素，从地址 100 走两项"
+  },
+  {
+    "id": "basis-function",
+    "kind": "spec",
+    "source": "c.pdf §6.5.2.2",
+    "claim": "传入指针值可以通过解引用改变调用方对象",
+    "scope": "规划选材，待制作核验。题设为对照修改形参与修改指向位置"
+  },
+  {
+    "id": "basis-isa",
+    "kind": "spec",
+    "source": "rv.pdf RV32I Base Integer Instruction Set",
+    "claim": "RV32I 指令用字段选择操作与寄存器",
+    "scope": "规划选材，待制作核验。题设为交换减法的两个源寄存器"
+  },
+  {
+    "id": "basis-stack",
+    "kind": "course",
+    "source": "stack.html 栈帧",
+    "claim": "嵌套调用必须保留仍需使用的返回信息",
+    "scope": "规划选材，待制作核验。题设为追踪两层嵌套后第一次返回"
+  },
+  {
+    "id": "basis-build",
+    "kind": "spec",
+    "source": "c.pdf §5.1.1.2",
+    "claim": "C 的翻译阶段允许分别处理翻译单元再解析外部引用",
+    "scope": "规划选材，待制作核验。题设为删除外部函数定义，保留声明"
+  },
+  {
+    "id": "basis-virtual",
+    "kind": "book",
+    "source": "address.pdf 第13章",
+    "claim": "进程地址空间提供代码、栈与堆的地址视图",
+    "scope": "规划选材，待制作核验。题设为两个进程里出现相同数值地址"
+  },
+  {
+    "id": "basis-vector",
+    "kind": "book",
+    "source": "math.pdf §2",
+    "claim": "向量加法和标量乘法逐分量定义",
+    "scope": "规划选材，待制作核验。题设为算两次不同方向位移"
+  },
+  {
+    "id": "basis-angle",
+    "kind": "book",
+    "source": "math.pdf §3",
+    "claim": "内积诱导长度和非零向量夹角",
+    "scope": "规划选材，待制作核验。题设为换成垂直的两个非零向量"
+  },
+  {
+    "id": "basis-camera",
+    "kind": "spec",
+    "source": "geo.html 透视矩阵与 w",
+    "claim": "透视除法使固定尺寸在距离增加时缩小",
+    "scope": "规划选材，待制作核验。题设为把相机前方平行物体的深度加倍"
+  },
+  {
+    "id": "basis-raster",
+    "kind": "spec",
+    "source": "raster.html Polygon",
+    "claim": "图元覆盖取决于采样位置与覆盖规则",
+    "scope": "规划选材，待制作核验。题设为移动三角形至像素边缘"
+  },
+  {
+    "id": "basis-sample",
+    "kind": "spec",
+    "source": "shaders.html Fragment",
+    "claim": "片元着色阶段能计算颜色，深度与混合另有规则",
+    "scope": "规划选材，待制作核验。题设为两个不透明片元投向同一采样点"
+  },
+  {
+    "id": "basis-evolve",
+    "kind": "spec",
+    "source": "NVIDIA_Fermi_GF100_Whitepaper.pdf 架构背景",
+    "claim": "统一着色架构可为不同着色阶段分配可编程资源",
+    "scope": "规划选材，待制作核验。题设为把场景由大量小物体换成一面大墙"
+  },
+  {
+    "id": "basis-device",
+    "kind": "spec",
+    "source": "dev.html 执行空间限定符",
+    "claim": "执行空间限定符约束代码在哪执行",
+    "scope": "规划选材，待制作核验。题设为标注主机调用设备入口的程序"
+  },
+  {
+    "id": "basis-copy",
+    "kind": "implementation",
+    "source": "vector.cu 124–159行",
+    "claim": "vectorAdd 分开准备输入、执行、读回输出",
+    "scope": "规划选材，待制作核验。题设为取消输出传输，保留普通独立缓冲区"
+  },
+  {
+    "id": "basis-launch",
+    "kind": "implementation",
+    "source": "vector.cu vectorAdd",
+    "claim": "样例用全局编号和上界条件处理尾块",
+    "scope": "规划选材，待制作核验。题设为1003 项每块 128 线程"
+  },
+  {
+    "id": "basis-stream",
+    "kind": "spec",
+    "source": "CUDA_Async.html.txt Streams",
+    "claim": "流规定顺序，跨流依赖可用事件建立",
+    "scope": "规划选材，待制作核验。题设为两条流共享一个生产结果"
+  },
+  {
+    "id": "basis-mask",
+    "kind": "spec",
+    "source": "mem.html SIMT 分支",
+    "claim": "分支可改变当前参与操作的线程集合",
+    "scope": "规划选材，待制作核验。题设为偶数编号走一侧"
+  },
+  {
+    "id": "basis-issue",
+    "kind": "spec",
+    "source": "NVIDIA_Volta_GV100_Whitepaper.pdf SM",
+    "claim": "Volta SM 由调度器从可用线程组发射操作",
+    "scope": "规划选材，待制作核验。题设为一个组正在等数据"
+  },
+  {
+    "id": "basis-occupancy",
+    "kind": "spec",
+    "source": "CUDA_C_Best_Practices_Guide.pdf Occupancy",
+    "claim": "每块资源需求限制同时驻留的块数",
+    "scope": "规划选材，待制作核验。题设为每块 48 KiB、每单元 100 KiB 可用"
+  },
+  {
+    "id": "basis-barrier",
+    "kind": "spec",
+    "source": "CUDA_Memory_Model.html.txt Synchronization",
+    "claim": "同步关系决定何时其他执行者可观察到写入",
+    "scope": "规划选材，待制作核验。题设为一半线程跳过块级屏障"
+  },
+  {
+    "id": "basis-cache",
+    "kind": "course",
+    "source": "cache.html Cache",
+    "claim": "缓存组与标记决定候选命中位置",
+    "scope": "规划选材，待制作核验。题设为同组两块在直接映射缓存交替读取"
+  },
+  {
+    "id": "basis-bank",
+    "kind": "spec",
+    "source": "CUDA_C_Best_Practices_Guide.pdf Shared",
+    "claim": "共享存储不同地址落到同一组可能产生冲突",
+    "scope": "规划选材，待制作核验。题设为比较同址广播与跨步访问"
+  },
+  {
+    "id": "basis-dram",
+    "kind": "spec",
+    "source": "Ramulator2.html.txt Controller",
+    "claim": "Ramulator 分离行策略与请求调度",
+    "scope": "规划选材，待制作核验。题设为交换同一存储体两行的访问顺序"
+  },
+  {
+    "id": "basis-paging",
+    "kind": "book",
+    "source": "vm.pdf 第18章",
+    "claim": "分页以页号查找并保留页内偏移",
+    "scope": "规划选材，待制作核验。题设为4 KiB 页、地址 4099"
+  },
+  {
+    "id": "basis-dma",
+    "kind": "book",
+    "source": "io.pdf 第36章",
+    "claim": "设备可以通过 DMA 搬运数据",
+    "scope": "规划选材，待制作核验。题设为比较处理器逐字复制和提交描述符"
+  },
+  {
+    "id": "basis-unified",
+    "kind": "spec",
+    "source": "CUDA_Unified.html.txt Migration",
+    "claim": "统一地址视图下数据驻留与迁移仍影响性能",
+    "scope": "规划选材，待制作核验。题设为交替从两个处理器访问同页"
+  },
+  {
+    "id": "basis-cost",
+    "kind": "book",
+    "source": "alg.pdf Recursion",
+    "claim": "递推式能分开子问题数量和合并代价",
+    "scope": "规划选材，待制作核验。题设为每层总工作 N，共 log₂N 层"
+  },
+  {
+    "id": "basis-scan",
+    "kind": "history",
+    "source": "scan.pdf Prefix Sums",
+    "claim": "包含式与排除式扫描对当前元素处理不同",
+    "scope": "规划选材，待制作核验。题设为对 [2,1,3] 做排除式加法扫描"
+  },
+  {
+    "id": "basis-sparse",
+    "kind": "spec",
+    "source": "cuSPARSE.html.txt Compressed Sparse Row",
+    "claim": "按行压缩可由前缀偏移定位非零元素范围",
+    "scope": "规划选材，待制作核验。题设为行长度为 2、0、3"
+  },
+  {
+    "id": "basis-gate",
+    "kind": "course",
+    "source": "gates.html Boolean",
+    "claim": "组合逻辑输出取决于当前输入",
+    "scope": "规划选材，待制作核验。题设为构造一位全加器"
+  },
+  {
+    "id": "basis-edge",
+    "kind": "course",
+    "source": "seq.html Timing",
+    "claim": "采样边沿具有建立和保持条件",
+    "scope": "规划选材，待制作核验。题设为输入在采样窗口内变化"
+  },
+  {
+    "id": "basis-fsm",
+    "kind": "course",
+    "source": "fsm.html State",
+    "claim": "下一状态由当前状态和输入决定",
+    "scope": "规划选材，待制作核验。题设为把模四计数改为模三"
+  },
+  {
+    "id": "basis-fifo",
+    "kind": "implementation",
+    "source": "VX_fifo_queue.sv push",
+    "claim": "队列接收与输出依赖握手和占用",
+    "scope": "规划选材，待制作核验。题设为满时同时申请读写"
+  },
+  {
+    "id": "basis-arb",
+    "kind": "course",
+    "source": "arb.html Arbitration",
+    "claim": "异步竞争需要仲裁，公平性须另行检查",
+    "scope": "规划选材，待制作核验。题设为固定高优先请求持续有效"
+  },
+  {
+    "id": "basis-front",
+    "kind": "history",
+    "source": "vortex.pdf Microarchitecture",
+    "claim": "Vortex 论文图 5 在取指阶段选择执行组",
+    "scope": "规划选材，待制作核验。题设为设置屏障等待条件"
+  },
+  {
+    "id": "basis-score",
+    "kind": "implementation",
+    "source": "VX_scoreboard.sv 109–170",
+    "claim": "Vortex 记分牌同时考虑数据风险和功能单元阻塞",
+    "scope": "规划选材，待制作核验。题设为两条指令依次写后读同一寄存器"
+  },
+  {
+    "id": "basis-ports",
+    "kind": "implementation",
+    "source": "VX_operands.sv 操作数读取接口",
+    "claim": "Vortex 操作数路径考虑分组冲突造成的停顿",
+    "scope": "规划选材，待制作核验。题设为让两个输入竞争一个读端口"
+  },
+  {
+    "id": "basis-fabric",
+    "kind": "history",
+    "source": "vortex.pdf Memory",
+    "claim": "共享存储请求需路由到相应处理位置",
+    "scope": "规划选材，待制作核验。题设为两次读取逆序返回"
+  },
+  {
+    "id": "basis-verify",
+    "kind": "history",
+    "source": "vortex.pdf Evaluation",
+    "claim": "论文的基准结果与本地配置存在独立验证需求",
+    "scope": "规划选材，待制作核验。题设为注入一处写回错误"
+  },
+  {
+    "id": "basis-ir",
+    "kind": "spec",
+    "source": "llvm.html SSA",
+    "claim": "LLVM 的 phi 根据前驱选择传入值",
+    "scope": "规划选材，待制作核验。题设为给循环增加一个出口"
+  },
+  {
+    "id": "basis-lower",
+    "kind": "spec",
+    "source": "mlir.html Lowering",
+    "claim": "Toy 教程将部分高层操作降低到循环和存储访问",
+    "scope": "规划选材，待制作核验。题设为交换两个非方阵维度"
+  },
+  {
+    "id": "basis-opt",
+    "kind": "spec",
+    "source": "llvm.html Alias",
+    "claim": "可能别名限制读写重排",
+    "scope": "规划选材，待制作核验。题设为令输入输出指向重叠区域"
+  },
+  {
+    "id": "basis-alloc",
+    "kind": "spec",
+    "source": "CUDA_C_Best_Practices_Guide.pdf Registers",
+    "claim": "每线程寄存器需求与驻留资源有关",
+    "scope": "规划选材，待制作核验。题设为比较两种展开因子"
+  },
+  {
+    "id": "basis-dsl",
+    "kind": "implementation",
+    "source": "triton.py matmul_kernel",
+    "claim": "Triton 示例以程序块编号确定矩阵区域",
+    "scope": "规划选材，待制作核验。题设为更换分组尺寸"
+  },
+  {
+    "id": "basis-prob",
+    "kind": "book",
+    "source": "math.pdf §6",
+    "claim": "离散分布的期望按概率加权",
+    "scope": "规划选材，待制作核验。题设为0 和 4 各半"
+  },
+  {
+    "id": "basis-softmax",
+    "kind": "spec",
+    "source": "transformer.pdf §3.2",
+    "claim": "注意力使用按行归一化的指数权重",
+    "scope": "规划选材，待制作核验。题设为给每项同时加 100"
+  },
+  {
+    "id": "basis-grad",
+    "kind": "book",
+    "source": "math.pdf §5",
+    "claim": "多元微分通过链式法则组合",
+    "scope": "规划选材，待制作核验。题设为对 (2x+1)² 在 x=1 求导"
+  },
+  {
+    "id": "basis-backward",
+    "kind": "history",
+    "source": "grad.pdf Reverse",
+    "claim": "反向模式沿计算图累积贡献",
+    "scope": "规划选材，待制作核验。题设为同一输入用于平方并相加"
+  },
+  {
+    "id": "basis-async",
+    "kind": "frontier",
+    "source": "fa3.pdf Warp",
+    "claim": "FlashAttention 3 利用 Hopper 异步执行重叠部分工作",
+    "scope": "规划选材，待制作核验。题设为撤掉一层缓冲"
+  },
+  {
+    "id": "basis-quant",
+    "kind": "frontier",
+    "source": "quant.pdf §2",
+    "claim": "量化以整数、尺度和零点近似实数",
+    "scope": "规划选材，待制作核验。题设为尺度 0.25、零点 10、整数 14"
+  },
+  {
+    "id": "basis-dispatch",
+    "kind": "spec",
+    "source": "PyTorch_CUDA.html.txt Streams",
+    "claim": "PyTorch CUDA 操作的发起与设备完成可以分离",
+    "scope": "规划选材，待制作核验。题设为分别测调用与等待完成"
+  },
+  {
+    "id": "basis-kv",
+    "kind": "frontier",
+    "source": "paged.pdf PagedAttention",
+    "claim": "PagedAttention 把逻辑序列分成块并维护映射",
+    "scope": "规划选材，待制作核验。题设为17 个位置每块 8 个槽且不共享"
+  },
+  {
+    "id": "basis-collective",
+    "kind": "spec",
+    "source": "NCCL_Collectives.html.txt AllReduce",
+    "claim": "AllReduce 让参与者取得相同的归约结果",
+    "scope": "规划选材，待制作核验。题设为两个设备分别持有 [1,2] 和 [3,4]"
+  },
+  {
+    "id": "basis-distributed",
+    "kind": "spec",
+    "source": "PT_DDP.html.txt Gradient",
+    "claim": "DDP 按桶组织梯度归约",
+    "scope": "规划选材，待制作核验。题设为最后一个梯度延迟就绪"
+  },
+  {
+    "id": "basis-profile",
+    "kind": "spec",
+    "source": "ProfilingGuide.pdf Sections",
+    "claim": "指标采集范围与重放会影响观察结果",
+    "scope": "规划选材，待制作核验。题设为比较开启和关闭采样的运行"
+  },
+  {
+    "id": "basis-paper",
+    "kind": "history",
+    "source": "roof.pdf Bounds",
+    "claim": "Roofline 的上界依赖于所选存储边界",
+    "scope": "规划选材，待制作核验。题设为换用不同流量口径重画点"
+  },
+  {
+    "id": "basis-experiment",
+    "kind": "spec",
+    "source": "ProfilingGuide.pdf Metrics",
+    "claim": "性能指标需要绑定实验条件才可比较",
+    "scope": "规划选材，待制作核验。题设为把分组数翻倍"
+  },
+  {
+    "id": "basis-codesign",
+    "kind": "history",
+    "source": "vortex.pdf Evaluation",
+    "claim": "开放实现使软件分工和硬件配置可以共同研究",
+    "scope": "规划选材，待制作核验。题设为联合改变分块与存储容量"
   }
 ]

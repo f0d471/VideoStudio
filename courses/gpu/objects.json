@@ -26,5 +26,325 @@
   {
     "id": "tcu",
     "source": "05_open_rtl/vortex/tests/regression/sgemm_tcu/kernel.cpp k_tiles"
+  },
+  {
+    "id": "mesh",
+    "source": "research/film03/mesh.py + mesh.json，另见 curriculum/unit1.py"
+  },
+  {
+    "id": "intro.html",
+    "source": "references/library.json → 07_studio/intro.html"
+  },
+  {
+    "id": "python.html",
+    "source": "references/library.json → 07_studio/python.html"
+  },
+  {
+    "id": "threads.pdf",
+    "source": "references/library.json → 07_studio/threads.pdf"
+  },
+  {
+    "id": "relu.html",
+    "source": "references/library.json → 07_studio/relu.html"
+  },
+  {
+    "id": "span.pdf",
+    "source": "references/library.json → 07_studio/span.pdf"
+  },
+  {
+    "id": "performance.html",
+    "source": "references/library.json → 07_studio/performance.html"
+  },
+  {
+    "id": "Hill_Marty_2008_Amdahls_Law_Multicore.pdf",
+    "source": "references/library.json → 03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf"
+  },
+  {
+    "id": "bits.html",
+    "source": "references/library.json → 07_studio/bits.html"
+  },
+  {
+    "id": "rv.pdf",
+    "source": "references/library.json → 07_studio/rv.pdf"
+  },
+  {
+    "id": "c.pdf",
+    "source": "references/library.json → 07_studio/c.pdf"
+  },
+  {
+    "id": "stack.html",
+    "source": "references/library.json → 07_studio/stack.html"
+  },
+  {
+    "id": "address.pdf",
+    "source": "references/library.json → 07_studio/address.pdf"
+  },
+  {
+    "id": "math.pdf",
+    "source": "references/library.json → 07_studio/math.pdf"
+  },
+  {
+    "id": "matrix.pdf",
+    "source": "references/library.json → 07_studio/matrix.pdf"
+  },
+  {
+    "id": "raster.html",
+    "source": "references/library.json → 07_studio/raster.html"
+  },
+  {
+    "id": "shaders.html",
+    "source": "references/library.json → 07_studio/shaders.html"
+  },
+  {
+    "id": "NVIDIA_Fermi_GF100_Whitepaper.pdf",
+    "source": "references/library.json → 01_nvidia_whitepapers/NVIDIA_Fermi_GF100_Whitepaper.pdf"
+  },
+  {
+    "id": "vector.cu",
+    "source": "references/library.json → 07_studio/vector.cu"
+  },
+  {
+    "id": "cuda.html",
+    "source": "references/library.json → 07_studio/cuda.html"
+  },
+  {
+    "id": "CUDA_Async.html.txt",
+    "source": "references/library.json → 06_course_references/CUDA_Async.html.txt"
+  },
+  {
+    "id": "ptx.html",
+    "source": "references/library.json → 07_studio/ptx.html"
+  },
+  {
+    "id": "NVIDIA_Volta_GV100_Whitepaper.pdf",
+    "source": "references/library.json → 01_nvidia_whitepapers/NVIDIA_Volta_GV100_Whitepaper.pdf"
+  },
+  {
+    "id": "CUDA_C_Best_Practices_Guide.pdf",
+    "source": "references/library.json → 02_nvidia_cuda_docs/CUDA_C_Best_Practices_Guide.pdf"
+  },
+  {
+    "id": "CUDA_Memory_Model.html.txt",
+    "source": "references/library.json → 06_course_references/CUDA_Memory_Model.html.txt"
+  },
+  {
+    "id": "cache.html",
+    "source": "references/library.json → 07_studio/cache.html"
+  },
+  {
+    "id": "Ramulator2.html.txt",
+    "source": "references/library.json → 06_course_references/Ramulator2.html.txt"
+  },
+  {
+    "id": "vm.pdf",
+    "source": "references/library.json → 07_studio/vm.pdf"
+  },
+  {
+    "id": "io.pdf",
+    "source": "references/library.json → 07_studio/io.pdf"
+  },
+  {
+    "id": "CUDA_Unified.html.txt",
+    "source": "references/library.json → 06_course_references/CUDA_Unified.html.txt"
+  },
+  {
+    "id": "alg.pdf",
+    "source": "references/library.json → 07_studio/alg.pdf"
+  },
+  {
+    "id": "scan.pdf",
+    "source": "references/library.json → 07_studio/scan.pdf"
+  },
+  {
+    "id": "cutlass.html",
+    "source": "references/library.json → 07_studio/cutlass.html"
+  },
+  {
+    "id": "CUDA_Binary_Utilities.pdf",
+    "source": "references/library.json → 06_course_references/CUDA_Binary_Utilities.pdf"
+  },
+  {
+    "id": "ProfilingGuide.pdf",
+    "source": "references/library.json → 06_course_references/ProfilingGuide.pdf"
+  },
+  {
+    "id": "triton.py",
+    "source": "references/library.json → 07_studio/triton.py"
+  },
+  {
+    "id": "roof.pdf",
+    "source": "references/library.json → 07_studio/roof.pdf"
+  },
+  {
+    "id": "rdna4-instruction-set-architecture.pdf",
+    "source": "references/library.json → 06_course_references/rdna4-instruction-set-architecture.pdf"
+  },
+  {
+    "id": "gates.html",
+    "source": "references/library.json → 07_studio/gates.html"
+  },
+  {
+    "id": "seq.html",
+    "source": "references/library.json → 07_studio/seq.html"
+  },
+  {
+    "id": "fsm.html",
+    "source": "references/library.json → 07_studio/fsm.html"
+  },
+  {
+    "id": "pipeline.pdf",
+    "source": "references/library.json → 07_studio/pipeline.pdf"
+  },
+  {
+    "id": "VX_fifo_queue.sv",
+    "source": "references/library.json → 05_open_rtl/vortex/hw/rtl/libs/VX_fifo_queue.sv"
+  },
+  {
+    "id": "arb.html",
+    "source": "references/library.json → 07_studio/arb.html"
+  },
+  {
+    "id": "Floating_Point_on_NVIDIA_GPU.pdf",
+    "source": "references/library.json → 06_course_references/Floating_Point_on_NVIDIA_GPU.pdf"
+  },
+  {
+    "id": "VX_fma_unit_rtl.sv",
+    "source": "references/library.json → 05_open_rtl/vortex/hw/rtl/fpu/VX_fma_unit_rtl.sv"
+  },
+  {
+    "id": "vortex.pdf",
+    "source": "references/library.json → 07_studio/vortex.pdf"
+  },
+  {
+    "id": "VX_scoreboard.sv",
+    "source": "references/library.json → 05_open_rtl/vortex/hw/rtl/core/VX_scoreboard.sv"
+  },
+  {
+    "id": "VX_operands.sv",
+    "source": "references/library.json → 05_open_rtl/vortex/hw/rtl/core/VX_operands.sv"
+  },
+  {
+    "id": "VX_tcu_pe.sv",
+    "source": "references/library.json → 05_open_rtl/vortex/hw/rtl/tcu/VX_tcu_pe.sv"
+  },
+  {
+    "id": "llvm.html",
+    "source": "references/library.json → 07_studio/llvm.html"
+  },
+  {
+    "id": "mlir.html",
+    "source": "references/library.json → 07_studio/mlir.html"
+  },
+  {
+    "id": "gemm.py",
+    "source": "references/library.json → 07_studio/gemm.py"
+  },
+  {
+    "id": "transformer.pdf",
+    "source": "references/library.json → 07_studio/transformer.pdf"
+  },
+  {
+    "id": "grad.pdf",
+    "source": "references/library.json → 07_studio/grad.pdf"
+  },
+  {
+    "id": "FlashAttention-2205.14135.pdf",
+    "source": "references/library.json → 06_course_references/FlashAttention-2205.14135.pdf"
+  },
+  {
+    "id": "fa3.pdf",
+    "source": "references/library.json → 07_studio/fa3.pdf"
+  },
+  {
+    "id": "quant.pdf",
+    "source": "references/library.json → 07_studio/quant.pdf"
+  },
+  {
+    "id": "PyTorch_CUDA.html.txt",
+    "source": "references/library.json → 06_course_references/PyTorch_CUDA.html.txt"
+  },
+  {
+    "id": "paged.pdf",
+    "source": "references/library.json → 07_studio/paged.pdf"
+  },
+  {
+    "id": "NCCL_Collectives.html.txt",
+    "source": "references/library.json → 06_course_references/NCCL_Collectives.html.txt"
+  },
+  {
+    "id": "PT_DDP.html.txt",
+    "source": "references/library.json → 06_course_references/PT_DDP.html.txt"
+  },
+  {
+    "id": "cpu.html",
+    "source": "references/library.json → 07_studio/cpu.html"
+  },
+  {
+    "id": "os.pdf",
+    "source": "references/library.json → 07_studio/os.pdf"
+  },
+  {
+    "id": "geo.html",
+    "source": "references/library.json → 07_studio/geo.html"
+  },
+  {
+    "id": "Vulkan_Fragments.html.txt",
+    "source": "references/library.json → 06_course_references/Vulkan_Fragments.html.txt"
+  },
+  {
+    "id": "Vulkan_Blend.html.txt",
+    "source": "references/library.json → 06_course_references/Vulkan_Blend.html.txt"
+  },
+  {
+    "id": "dev.html",
+    "source": "references/library.json → 07_studio/dev.html"
+  },
+  {
+    "id": "mem.html",
+    "source": "references/library.json → 07_studio/mem.html"
+  },
+  {
+    "id": "NVIDIA_Ampere_GA100_Whitepaper.pdf",
+    "source": "references/library.json → 01_nvidia_whitepapers/NVIDIA_Ampere_GA100_Whitepaper.pdf"
+  },
+  {
+    "id": "US8108625B1_NVIDIA_Shared_Memory_Bank.pdf",
+    "source": "references/library.json → 03_papers_and_patents/US8108625B1_NVIDIA_Shared_Memory_Bank.pdf"
+  },
+  {
+    "id": "scan.cu",
+    "source": "references/library.json → 07_studio/scan.cu"
+  },
+  {
+    "id": "cuSPARSE.html.txt",
+    "source": "references/library.json → 06_course_references/cuSPARSE.html.txt"
+  },
+  {
+    "id": "sgemm.cpp",
+    "source": "references/library.json → 05_open_rtl/vortex/tests/regression/sgemm/kernel.cpp"
+  },
+  {
+    "id": "ComputeSanitizer.html.txt",
+    "source": "references/library.json → 06_course_references/ComputeSanitizer.html.txt"
+  },
+  {
+    "id": "ll.pdf",
+    "source": "references/library.json → 07_studio/ll.pdf"
+  },
+  {
+    "id": "float.html",
+    "source": "references/library.json → 07_studio/float.html"
+  },
+  {
+    "id": "sgemm_tcu.cpp",
+    "source": "references/library.json → 05_open_rtl/vortex/tests/regression/sgemm_tcu/kernel.cpp"
+  },
+  {
+    "id": "sdpa.py",
+    "source": "references/library.json → 07_studio/sdpa.py"
+  },
+  {
+    "id": "vllm.py",
+    "source": "references/library.json → 07_studio/vllm.py"
   }
 ]

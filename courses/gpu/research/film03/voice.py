@@ -1,11 +1,15 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[4]/"tools"))
+from voice_asset import asset_path
 import asyncio, edge_tts, pathlib, hashlib
-root=pathlib.Path('../../../../out/round3/voice')
-root.mkdir(exist_ok=True)
+root=pathlib.Path('../../../../assets/voice/round3')
+root.mkdir(parents=True,exist_ok=True)
 async def run():
  for line in pathlib.Path('script.txt').read_text(encoding='utf8').splitlines():
   key,words=line.split('|')
   for i,s in enumerate(words.split('/')):
-   p=root/(key+str(i)+'-'+hashlib.sha1(s.encode()).hexdigest()[:8]+'.mp3')
+   p=asset_path(root,key,i,s)
    if p.exists() and p.stat().st_size>800:continue
    for attempt in range(5):
     try:

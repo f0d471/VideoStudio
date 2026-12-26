@@ -50,6 +50,6 @@ test('不同学科共用已审讲解，未排课仍有缺口，失效引用报�
   v.steps.forEach((s,i)=>Object.assign(s,{second:i,evidence:Object.fromEntries(s.teach.map(id=>[id,'逐项演算']))}));
   const result=auditTracks({...data,videos:[v]},[track,{...track,id:'other'}].map(t=>({...t,videos:[v.id]})));
   for(const r of result) assert.deepEqual([...r.errors,...r.pending,...r.unplanned,...r.unreviewed],[]);
-  for(const r of auditTracks({...data,videos:[]},tracks)) assert.ok(r.unplanned.length);
+  for(const r of auditTracks({...data,videos:[]},tracks.map(t=>({...t,videos:[]})))) assert.ok(r.unplanned.length);
   for(const key of ['goals','videos']) assert.throws(()=>auditTracks(data,[{...track,[key]:['unknown']}]),/未定义/);
 });

@@ -10,14 +10,14 @@
 node --test tools/*.test.mjs courses/gpu/research/film02/film.test.mjs
 New-Item -ItemType Directory -Force out/round2 | Out-Null
 npm ci --prefix courses/gpu/research/art01 --ignore-scripts --no-audit --no-fund
-$env:UV_CACHE_DIR="$pwd/out/round2/cache"
-uv pip install --target out/round2/lib --python 3.12 moderngl==5.12.0 glcontext==3.3.0 numpy==2.2.6 pillow==11.3.0
-$env:PYTHONPATH="$pwd/out/round2/lib"
+$env:UV_CACHE_DIR="$pwd/.runtime/uv"
+uv pip install --target .runtime/lib --python 3.12 moderngl==5.12.0 glcontext==3.3.0 numpy==2.2.6 pillow==11.3.0
+$env:PYTHONPATH="$pwd/.runtime/lib"
 $py=uv python find 3.12
 Set-Location courses/gpu/research/film02
 ~~~
 
-[script.txt](script.txt) 每行一个场景，竖线前是稳定标识，斜线分隔配音。原版语音缓存在本地 out/round2/voice，未提交。已有缓存可直接使用 sound.py。重建缺失配音前应确认讲稿获得在线合成许可。voice.py 使用 WSL 中的 edge-tts 7.3.1 云扬，逐句提交中文文本。下列命令从 film02 执行。
+[script.txt](script.txt) 每行一个场景，竖线前是稳定标识，斜线分隔配音。原版语音缓存在本地 assets/voice/round2，未提交。已有缓存可直接使用 sound.py。重建缺失配音前应确认讲稿获得在线合成许可。voice.py 使用 WSL 中的 edge-tts 7.3.1 云扬，逐句提交中文文本。下列命令从 film02 执行。
 
 ~~~powershell
 # 仅在需要重新生成已授权配音时使用

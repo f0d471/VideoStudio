@@ -1,30 +1,476 @@
 [
-  {"id":"product","name":"点积与矩阵","stages":[
-    {"id":"value","question":"怎样从两排输入算出一个结果？","goals":["index","pair"]},
-    {"id":"shape","question":"把许多结果排在一起，怎样找到每个结果的输入？","goals":["matrix"]},
-    {"id":"meaning","question":"建筑顶点和模型特征怎样用同一种运算变换？","goals":["geom","projection"]},
-    {"id":"proof","question":"点积为什么能描述方向？","goals":[],"gap":"补齐从有向投影到分量公式的独立证明和编程验收。"},
-    {"id":"number","question":"数学上相等的算式在机器上何时产生不同结果？","goals":["precision"]}
-  ]},
-  {"id":"execution","name":"执行与分工","stages":[
-    {"id":"work","question":"哪些乘积可以同时算，哪些结果需要等待？","goals":["parallel"]},
-    {"id":"group","question":"怎样把输出分给线程，怎样读出一组线程的请求？","goals":["thread","warp"]},
-    {"id":"run","question":"怎样从程序追到实际执行的计算并核对结果？","goals":["codegen","kernel"]},
-    {"id":"port","question":"换一种架构，哪些分工假设仍然成立？","goals":["compare"]}
-  ]},
-  {"id":"movement","name":"数据移动","stages":[
-    {"id":"location","question":"一个元素放在哪里，占多少字节？","goals":["layout","binary"]},
-    {"id":"request","question":"同一时刻的读取跨过几个地址区段？","goals":["coalesce"]},
-    {"id":"reuse","question":"哪些输入可以共享，何时可以覆盖？","goals":["tile","schedule"]},
-    {"id":"measure","question":"怎样判断改变布局有没有实际收益？","goals":["timing","roofline"]},
-    {"id":"transfer","question":"注意力计算怎样减少中间数据的保存？","goals":["attention"]}
-  ]},
-  {"id":"state","name":"寄存器与计算状态","stages":[
-    {"id":"hold","question":"累加器什么时候保留新值？","goals":["logic"]},
-    {"id":"circuit","question":"怎样实现带使能的寄存器并验证边沿行为？","goals":[],"gap":"研究触发器实现、时序条件和 RTL 验证。"},
-    {"id":"flow","question":"多组输入连续到来时，怎样追踪每个结果？","goals":["pipeline","fma","tensor"]},
-    {"id":"ports","question":"多个操作数同时读取时怎样组织存储？","goals":[],"gap":"比较寄存器文件的端口、分组与读写冲突。"},
-    {"id":"allocation","question":"每线程占用的寄存器如何限制驻留和影响程序？","goals":[],"gap":"联合核查编译器分配、溢出、资源上限与真实性能。"},
-    {"id":"research","question":"能否降低操作数搬运成本？","goals":[],"gap":"对读论文和开源实现，提出可复现的对照实验。"}
-  ]}
+  {
+    "id": "product",
+    "name": "点积与矩阵",
+    "stages": [
+      {
+        "id": "value",
+        "question": "怎样从两排输入算出一个结果？",
+        "goals": [
+          "index",
+          "pair"
+        ]
+      },
+      {
+        "id": "shape",
+        "question": "把许多结果排在一起，怎样找到每个结果的输入？",
+        "goals": [
+          "matrix"
+        ]
+      },
+      {
+        "id": "meaning",
+        "question": "建筑顶点和模型特征怎样用同一种运算变换？",
+        "goals": [
+          "geom",
+          "projection"
+        ]
+      },
+      {
+        "id": "proof",
+        "question": "点积为什么能描述方向？",
+        "goals": [
+          "angle"
+        ],
+        "followup": "补齐从有向投影到分量公式的独立证明和编程验收。"
+      },
+      {
+        "id": "number",
+        "question": "数学上相等的算式在机器上何时产生不同结果？",
+        "goals": [
+          "precision"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "execution",
+    "name": "执行与分工",
+    "stages": [
+      {
+        "id": "work",
+        "question": "哪些乘积可以同时算，哪些结果需要等待？",
+        "goals": [
+          "parallel"
+        ]
+      },
+      {
+        "id": "group",
+        "question": "怎样把输出分给线程，怎样读出一组线程的请求？",
+        "goals": [
+          "thread",
+          "warp"
+        ]
+      },
+      {
+        "id": "run",
+        "question": "怎样从程序追到实际执行的计算并核对结果？",
+        "goals": [
+          "codegen",
+          "kernel"
+        ]
+      },
+      {
+        "id": "port",
+        "question": "换一种架构，哪些分工假设仍然成立？",
+        "goals": [
+          "compare"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "movement",
+    "name": "数据移动",
+    "stages": [
+      {
+        "id": "location",
+        "question": "一个元素放在哪里，占多少字节？",
+        "goals": [
+          "layout",
+          "binary"
+        ]
+      },
+      {
+        "id": "request",
+        "question": "同一时刻的读取跨过几个地址区段？",
+        "goals": [
+          "coalesce"
+        ]
+      },
+      {
+        "id": "reuse",
+        "question": "哪些输入可以共享，何时可以覆盖？",
+        "goals": [
+          "tile",
+          "schedule"
+        ]
+      },
+      {
+        "id": "measure",
+        "question": "怎样判断改变布局有没有实际收益？",
+        "goals": [
+          "timing",
+          "roofline"
+        ]
+      },
+      {
+        "id": "transfer",
+        "question": "注意力计算怎样减少中间数据的保存？",
+        "goals": [
+          "attention"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "state",
+    "name": "寄存器与计算状态",
+    "stages": [
+      {
+        "id": "hold",
+        "question": "累加器什么时候保留新值？",
+        "goals": [
+          "logic"
+        ]
+      },
+      {
+        "id": "circuit",
+        "question": "怎样实现带使能的寄存器并验证边沿行为？",
+        "goals": [
+          "edge"
+        ],
+        "followup": "研究触发器实现、时序条件和 RTL 验证。"
+      },
+      {
+        "id": "flow",
+        "question": "多组输入连续到来时，怎样追踪每个结果？",
+        "goals": [
+          "pipeline",
+          "fma",
+          "tensor"
+        ]
+      },
+      {
+        "id": "ports",
+        "question": "多个操作数同时读取时怎样组织存储？",
+        "goals": [
+          "ports"
+        ],
+        "followup": "比较寄存器文件的端口、分组与读写冲突。"
+      },
+      {
+        "id": "allocation",
+        "question": "每线程占用的寄存器如何限制驻留和影响程序？",
+        "goals": [
+          "alloc"
+        ],
+        "followup": "联合核查编译器分配、溢出、资源上限与真实性能。"
+      },
+      {
+        "id": "research",
+        "question": "能否降低操作数搬运成本？",
+        "goals": [
+          "experiment"
+        ],
+        "followup": "对读论文和开源实现，提出可复现的对照实验。"
+      }
+    ]
+  },
+  {
+    "id": "route-math",
+    "name": "数学与数值计算",
+    "stages": [
+      {
+        "id": "u02",
+        "question": "一条赋值怎样改动存储器？",
+        "goals": [
+          "binary",
+          "signed"
+        ]
+      },
+      {
+        "id": "u03",
+        "question": "移动相机时，屏幕上每个像素的颜色如何确定？",
+        "goals": [
+          "vector",
+          "pair",
+          "angle",
+          "matrix",
+          "geom"
+        ]
+      },
+      {
+        "id": "u08",
+        "question": "一次加法怎样变成有时序约束的状态更新？",
+        "goals": [
+          "precision"
+        ]
+      },
+      {
+        "id": "u11",
+        "question": "为什么模型会反复调用矩阵与归约？",
+        "goals": [
+          "prob",
+          "softmax",
+          "grad"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "route-algorithms",
+    "name": "算法与并行分解",
+    "stages": [
+      {
+        "id": "u01",
+        "question": "移走一个方块，哪些工作值得交给 GPU？",
+        "goals": [
+          "index",
+          "depend",
+          "snapshot",
+          "map",
+          "reduce",
+          "span"
+        ]
+      },
+      {
+        "id": "u02",
+        "question": "一条赋值怎样改动存储器？",
+        "goals": [
+          "layout"
+        ]
+      },
+      {
+        "id": "u03",
+        "question": "移动相机时，屏幕上每个像素的颜色如何确定？",
+        "goals": [
+          "parallel"
+        ]
+      },
+      {
+        "id": "u07",
+        "question": "怎样改变算法和布局来减少等待？",
+        "goals": [
+          "cost",
+          "scan",
+          "sparse",
+          "tile",
+          "schedule"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "route-arch",
+    "name": "计算机体系结构",
+    "stages": [
+      {
+        "id": "u01",
+        "question": "移走一个方块，哪些工作值得交给 GPU？",
+        "goals": [
+          "job",
+          "host",
+          "bound",
+          "latency",
+          "rate",
+          "resource",
+          "supply",
+          "portion",
+          "measure"
+        ]
+      },
+      {
+        "id": "u02",
+        "question": "一条赋值怎样改动存储器？",
+        "goals": [
+          "isa",
+          "virtual"
+        ]
+      },
+      {
+        "id": "u04",
+        "question": "怎样让每个位置只被处理一次？",
+        "goals": [
+          "thread"
+        ]
+      },
+      {
+        "id": "u05",
+        "question": "等待数据时，处理器还能做什么？",
+        "goals": [
+          "warp",
+          "mask",
+          "issue",
+          "occupancy",
+          "barrier"
+        ]
+      },
+      {
+        "id": "u06",
+        "question": "同样多的元素为何产生不同流量？",
+        "goals": [
+          "cache",
+          "coalesce",
+          "bank",
+          "dram",
+          "paging",
+          "dma",
+          "unified"
+        ]
+      },
+      {
+        "id": "u07",
+        "question": "怎样改变算法和布局来减少等待？",
+        "goals": [
+          "timing",
+          "roofline",
+          "compare"
+        ]
+      },
+      {
+        "id": "u09",
+        "question": "怎样沿真实工程找到一条指令的硬件路径？",
+        "goals": [
+          "front",
+          "score",
+          "fabric"
+        ]
+      },
+      {
+        "id": "u13",
+        "question": "如何证明一项改动值得采用？",
+        "goals": [
+          "paper",
+          "experiment",
+          "codesign"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "route-compiler",
+    "name": "编译器与代码生成",
+    "stages": [
+      {
+        "id": "u02",
+        "question": "一条赋值怎样改动存储器？",
+        "goals": [
+          "pointer",
+          "function",
+          "stack",
+          "build"
+        ]
+      },
+      {
+        "id": "u04",
+        "question": "怎样让每个位置只被处理一次？",
+        "goals": [
+          "device",
+          "copy",
+          "launch",
+          "stream"
+        ]
+      },
+      {
+        "id": "u07",
+        "question": "怎样改变算法和布局来减少等待？",
+        "goals": [
+          "codegen",
+          "kernel"
+        ]
+      },
+      {
+        "id": "u10",
+        "question": "源码中的选择如何影响指令和硬件资源？",
+        "goals": [
+          "ir",
+          "lower",
+          "opt",
+          "alloc",
+          "dsl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "route-rtl",
+    "name": "数字 IC 前端设计",
+    "stages": [
+      {
+        "id": "u08",
+        "question": "一次加法怎样变成有时序约束的状态更新？",
+        "goals": [
+          "gate",
+          "logic",
+          "edge",
+          "fsm",
+          "pipeline",
+          "fifo",
+          "arb",
+          "fma"
+        ]
+      },
+      {
+        "id": "u09",
+        "question": "怎样沿真实工程找到一条指令的硬件路径？",
+        "goals": [
+          "ports",
+          "verify",
+          "tensor"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "route-infra",
+    "name": "AI 计算基础设施",
+    "stages": [
+      {
+        "id": "u11",
+        "question": "为什么模型会反复调用矩阵与归约？",
+        "goals": [
+          "projection",
+          "backward",
+          "attention",
+          "async",
+          "quant"
+        ]
+      },
+      {
+        "id": "u12",
+        "question": "一次模型执行的时间和空间如何分摊？",
+        "goals": [
+          "dispatch",
+          "kv",
+          "collective",
+          "distributed",
+          "profile"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "route-graphics",
+    "name": "计算机图形学",
+    "stages": [
+      {
+        "id": "u01",
+        "question": "移走一个方块，哪些工作值得交给 GPU？",
+        "goals": [
+          "face"
+        ]
+      },
+      {
+        "id": "u03",
+        "question": "移动相机时，屏幕上每个像素的颜色如何确定？",
+        "goals": [
+          "camera",
+          "raster",
+          "sample",
+          "evolve"
+        ]
+      }
+    ]
+  }
 ]

@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[4]/"tools"))
+from voice_asset import asset_path
 import numpy as np, pathlib,hashlib,subprocess,json,wave,re
 from pathlib import Path
 root=Path('../../../../out/round2')
@@ -11,7 +15,7 @@ for line in Path('script.txt').read_text(encoding='utf8').splitlines():
  key,text=line.split('|')
  first=frames;parts=[]
  for i,s in enumerate(text.split('/')):
-  f=root/'voice'/(key+str(i)+'-'+hashlib.sha1(s.encode()).hexdigest()[:8]+'.mp3')
+  f=asset_path('../../../../assets/voice/round2',key,i,s)
   a=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(f),'-f','s16le','-ar','24000','-ac','1','-']),dtype=np.int16).astype(float)
   idx=np.where(abs(a)>100)[0];a=a[max(0,idx[0]-1800):idx[-1]+2000]
   start=frames

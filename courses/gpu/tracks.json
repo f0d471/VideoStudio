@@ -1,44 +1,212 @@
 [
   {
-    "id":"math","name":"数学与数值计算",
-    "motivation":"同一组乘加怎样改变一个顶点或一组特征？",
-    "scope":"从点积推导矩阵运算，比较几何与特征变换，解释有限精度下的误差。",
-    "goals":["pair","matrix","geom","projection","binary","precision"],"videos":[]
+    "id": "math",
+    "name": "数学与数值计算",
+    "motivation": "同一组乘加怎样改变一个顶点或一组特征？",
+    "scope": "表示与误差、向量和矩阵、概率、微分与数值归一化。",
+    "goals": [
+      "binary",
+      "signed",
+      "vector",
+      "pair",
+      "angle",
+      "matrix",
+      "geom",
+      "precision",
+      "prob",
+      "softmax",
+      "grad"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04"
+    ]
   },
   {
-    "id":"algorithms","name":"算法与并行分解",
-    "motivation":"把同一计算分给多人同时做，谁需要等谁，哪些输入可以复用？",
-    "scope":"从下标、布局与依赖推导分工和分块，分析搬运量与计算量。",
-    "goals":["index","layout","parallel","thread","tile","roofline"],"videos":[]
+    "id": "algorithms",
+    "name": "算法与并行分解",
+    "motivation": "把同一计算分给多人同时做，谁需要等谁，哪些输入可以复用？",
+    "scope": "下标、依赖、工作量、扫描与稀疏分工、分块和调度。",
+    "goals": [
+      "index",
+      "depend",
+      "snapshot",
+      "map",
+      "reduce",
+      "span",
+      "layout",
+      "parallel",
+      "cost",
+      "scan",
+      "sparse",
+      "tile",
+      "schedule"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04",
+      "gpu-05"
+    ]
   },
   {
-    "id":"arch","name":"计算机体系结构",
-    "motivation":"同一段计算改用不同的数据组织，处理器承担的工作如何变化？",
-    "scope":"围绕执行、存储、调度及性能边界比较架构选择。",
-    "goals":["pipeline","warp","coalesce","compare","timing","roofline"],"videos":[]
+    "id": "arch",
+    "name": "计算机体系结构",
+    "motivation": "同一段计算改用不同的数据组织，处理器承担的工作如何变化？",
+    "scope": "从计算需求到指令、执行和存储系统，以硬件修改和可证伪假设收束。",
+    "goals": [
+      "job",
+      "host",
+      "bound",
+      "latency",
+      "rate",
+      "resource",
+      "supply",
+      "portion",
+      "measure",
+      "isa",
+      "virtual",
+      "thread",
+      "warp",
+      "mask",
+      "issue",
+      "occupancy",
+      "barrier",
+      "cache",
+      "coalesce",
+      "bank",
+      "dram",
+      "paging",
+      "dma",
+      "unified",
+      "timing",
+      "roofline",
+      "compare",
+      "front",
+      "score",
+      "fabric",
+      "paper",
+      "experiment",
+      "codesign"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04",
+      "gpu-05",
+      "gpu-06",
+      "gpu-07",
+      "gpu-08"
+    ]
   },
   {
-    "id":"compiler","name":"编译器与代码生成",
-    "motivation":"源程序中相邻的元素，编译后由哪些指令访问？",
-    "scope":"从源代码追踪到目标指令、地址计算与循环分块，核对执行结果。",
-    "goals":["codegen","kernel","schedule"],"videos":[]
+    "id": "compiler",
+    "name": "编译器与代码生成",
+    "motivation": "源程序中相邻的元素，编译后由哪些指令访问？",
+    "scope": "从 C 的翻译和调用到 GPU 设备链、IR 优化与 Triton。",
+    "goals": [
+      "pointer",
+      "function",
+      "stack",
+      "build",
+      "device",
+      "copy",
+      "launch",
+      "stream",
+      "codegen",
+      "kernel",
+      "ir",
+      "lower",
+      "opt",
+      "alloc",
+      "dsl"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04",
+      "gpu-06"
+    ]
   },
   {
-    "id":"rtl","name":"数字 IC 前端设计",
-    "motivation":"连续送入两组操作数，电路在哪个时钟边沿保留哪一个结果？",
-    "scope":"沿逻辑、状态和流水线追到乘加数据通路与矩阵计算单元。物理后端不在培养范围内。",
-    "goals":["logic","pipeline","fma","tensor"],"videos":[]
+    "id": "rtl",
+    "name": "数字 IC 前端设计",
+    "motivation": "连续送入两组操作数，电路在哪个时钟边沿保留哪一个结果？",
+    "scope": "从组合逻辑和时序约束到带反压的部件、运算单元及 RTL 对照验证。",
+    "goals": [
+      "gate",
+      "logic",
+      "edge",
+      "fsm",
+      "pipeline",
+      "fifo",
+      "arb",
+      "fma",
+      "ports",
+      "verify",
+      "tensor"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04",
+      "gpu-06"
+    ]
   },
   {
-    "id":"infra","name":"AI 计算基础设施",
-    "motivation":"计算注意力时，哪些中间数据可以省去反复写回？",
-    "scope":"从线性投影追踪算子分块、数值精度、执行与性能测量，聚焦单机计算，不展开云端服务。",
-    "goals":["projection","precision","attention","schedule","timing"],"videos":[]
+    "id": "infra",
+    "name": "AI 计算基础设施",
+    "motivation": "计算注意力时，哪些中间数据可以省去反复写回？",
+    "scope": "特征投影、自动微分、注意力、推理内存与多 GPU 通信，不展开云端服务。",
+    "goals": [
+      "projection",
+      "backward",
+      "attention",
+      "async",
+      "quant",
+      "dispatch",
+      "kv",
+      "collective",
+      "distributed",
+      "profile"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04",
+      "gpu-05",
+      "gpu-06",
+      "gpu-07",
+      "gpu-08"
+    ]
   },
   {
-    "id":"graphics","name":"计算机图形学",
-    "motivation":"移动模型时，程序怎样计算每个顶点的新位置？",
-    "scope":"当前候选目标仅覆盖几何变换及其并行分工。投影与可见性等图形知识仍待专项研究。",
-    "goals":["geom","thread"],"videos":[]
+    "id": "graphics",
+    "name": "计算机图形学",
+    "motivation": "移动模型时，程序怎样计算每个顶点的新位置？",
+    "scope": "体素表面、相机、光栅化、采样和可编程着色硬件演进。",
+    "goals": [
+      "face",
+      "camera",
+      "raster",
+      "sample",
+      "evolve"
+    ],
+    "videos": [
+      "gpu-01",
+      "gpu-02",
+      "gpu-03",
+      "gpu-04",
+      "gpu-05",
+      "gpu-06",
+      "gpu-07"
+    ]
   }
 ]

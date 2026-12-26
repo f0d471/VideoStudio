@@ -1,0 +1,51 @@
+cuda.html	https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html	编程模型
+intro.html	https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html	异构系统
+os.pdf	https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf	OSTEP 虚拟化
+address.pdf	https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf	OSTEP 地址空间
+threads.pdf	https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf	OSTEP 并发
+scan.pdf	https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf	Blelloch 前缀和
+span.pdf	https://www.cs.cmu.edu/afs/cs/academic/class/15210-f25/www/algobook/introduction/parallelism.pdf	并行算法教材
+matrix.pdf	https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/1963da71c4d96e5d14e7939780f79bcc_MIT18_06SCF11_Ses1.3sum.pdf	MIT 矩阵乘法
+pipeline.pdf	https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/db49e401bf3dff26f96252c672480569_pipelined_answers.pdf	MIT 流水线
+gates.html	https://computationstructures.org/notes/combinational_logic/notes.html	组合逻辑
+seq.html	https://computationstructures.org/notes/sequential_logic/notes.html	时序逻辑
+performance.html	https://computationstructures.org/notes/performance/notes.html	性能
+llvm.html	https://llvm.org/docs/LangRef.html	LLVM IR
+mlir.html	https://mlir.llvm.org/docs/Tutorials/Toy/Ch-5/	MLIR 降低抽象
+transformer.pdf	https://arxiv.org/pdf/1706.03762	Transformer
+paged.pdf	https://arxiv.org/pdf/2309.06180	PagedAttention
+fa3.pdf	https://arxiv.org/pdf/2407.08608	FlashAttention 3
+vortex.pdf	https://arxiv.org/pdf/2002.12151	Vortex
+ptx.html	https://docs.nvidia.com/cuda/parallel-thread-execution/	PTX 官方在线版
+vector.cu	https://raw.githubusercontent.com/NVIDIA/cuda-samples/v12.5/Samples/0_Introduction/vectorAdd/vectorAdd.cu	NVIDIA vectorAdd
+linear.html	https://docs.pytorch.org/docs/2.16/generated/torch.nn.Linear.html	线性层
+relu.html	https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html	ReLU
+python.html	https://docs.python.org/3/tutorial/introduction.html	Python 列表
+cutlass.html	https://docs.nvidia.com/cutlass/4.5.2/media/docs/cpp/efficient_gemm.html	分块矩阵乘法
+triton.py	https://raw.githubusercontent.com/triton-lang/triton/main/python/tutorials/03-matrix-multiplication.py	Triton 示例
+rv.pdf	https://docs.riscv.org/reference/isa/_attachments/riscv-unprivileged.pdf	RISC-V 非特权规范
+math.pdf	https://mml-book.github.io/book/mml-book.pdf	数学教材
+grad.pdf	https://arxiv.org/pdf/1502.05767	自动微分
+quant.pdf	https://arxiv.org/pdf/1712.05877	整数量化
+alg.pdf	https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf	Erickson 算法
+raster.html	https://docs.vulkan.org/spec/latest/chapters/primsrast.html	Vulkan 光栅化
+shaders.html	https://docs.vulkan.org/spec/latest/chapters/shaders.html	着色阶段
+cache.html	https://www.cs.cornell.edu/courses/cs3410/2024fa/notes/caches.html	缓存
+cpu.html	https://computationstructures.org/notes/isas/notes.html	Beta 指令
+io.pdf	https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf	外设与 DMA
+vm.pdf	https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf	分页
+ll.pdf	https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf	锁
+c.pdf	https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf	C11 草案
+gemm.py	https://raw.githubusercontent.com/pytorch/pytorch/v2.5.1/torch/nn/modules/linear.py	线性层源码
+fsm.html	https://computationstructures.org/notes/fsms/notes.html	状态机
+bits.html	https://computationstructures.org/notes/information/notes.html	位与信息
+stack.html	https://computationstructures.org/notes/stacks/notes.html	过程与栈
+arb.html	https://computationstructures.org/notes/arbitration/notes.html	仲裁
+roof.pdf	https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf	Roofline
+vllm.py	https://raw.githubusercontent.com/vllm-project/vllm/v0.6.4/vllm/core/block_manager.py	vLLM 块管理器
+sdpa.py	https://raw.githubusercontent.com/Dao-AILab/flash-attention/v2.7.4.post1/flash_attn/flash_attn_interface.py	FlashAttention 接口
+geo.html	https://webgl2fundamentals.org/webgl/lessons/webgl-3d-perspective.html	透视与齐次坐标
+scan.cu	https://raw.githubusercontent.com/NVIDIA/cuda-samples/v12.5/Samples/2_Concepts_and_Techniques/scan/scan.cu	扫描源码
+mem.html	https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html	核函数与执行组
+dev.html	https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html	CUDA C++ 基础
+float.html	https://docs.nvidia.com/cuda/floating-point/index.html	浮点运算

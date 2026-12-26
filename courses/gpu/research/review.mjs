@@ -6,7 +6,7 @@ const base=dirname(fileURLToPath(import.meta.url))
 const output=resolve(base,'../../../out/round1')
 fs.mkdirSync(output,{recursive:true})
 const read=f=>JSON.parse(fs.readFileSync(resolve(base,f+'.json'),'utf8'))
-const goals=read('../knowledge'), needs=read('needs'),sources=read('findings'),decisions=read('reviews')
+const goals=read('round1-knowledge'), needs=read('needs'),sources=read('findings'),decisions=read('reviews')
 const cards=['CUDA · 图 3｜对齐的相邻读取','CUDA · 图 6｜跨步读取','CUDA · 图 11｜块与矩阵','Caltech CS179｜合并访问','GA100 · 图 6｜全芯片与产品','RDNA4 · 图 2｜共享层次','FlashAttention · 图 1｜分块','FlashAttention · 图 2｜运行对照','Roofline · 图 3｜算力与带宽']
 const movies=['print','clay','plan','access']
 for(const [i,key] of movies.entries()){

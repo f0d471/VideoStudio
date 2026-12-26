@@ -1,7 +1,69 @@
 [
   {
+    "id": "job",
+    "outcome": "用旧地图和操作记录解释新地图以及显示结果的来源",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "mesh",
+      "location": "输入 hole 与输出 mask"
+    },
+    "assessment": "把同一按键作用在空格和实心格，输出会一样吗？",
+    "pass": "旧状态不同，只有实心格能被移除。",
+    "objects": [
+      "mesh"
+    ]
+  },
+  {
+    "id": "host",
+    "outcome": "说清程序如何把一批独立结果交给设备并使用结果",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "job"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "intro.html",
+      "location": "§1.1 CPU 与 GPU 的设计目标"
+    },
+    "assessment": "CPU 准备 100 个亮度值，GPU 逐项调亮，CPU 再统计。画出分工。",
+    "pass": "标出输入可用、提交、设备计算、完成后读结果四处，允许 CPU 同时做无关工作。",
+    "objects": [
+      "intro.html"
+    ]
+  },
+  {
     "id": "index",
-    "outcome": "读出一排数中给定位置的值并从零编号",
+    "outcome": "从零编号一排元素，读写给定位置",
     "requires": [],
     "dimensions": {
       "field": [
@@ -22,157 +84,57 @@
       ]
     },
     "objects": [
-      "vx"
-    ]
-  },
-  {
-    "id": "pair",
-    "outcome": "将两组等长数据按位置相乘求和，区分部分和与新输入",
-    "requires": [
-      "index"
-    ],
-    "dimensions": {
-      "field": [
-        "数学",
-        "算法"
-      ],
-      "layer": [
-        "算法"
-      ],
-      "problem": [
-        "如何表示和处理信息"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
-    "objects": []
-  },
-  {
-    "id": "matrix",
-    "outcome": "由点积推出矩阵形状和每个输出所用的行列",
-    "requires": [
-      "pair"
-    ],
-    "dimensions": {
-      "field": [
-        "数学",
-        "算法"
-      ],
-      "layer": [
-        "算法"
-      ],
-      "problem": [
-        "如何表示和处理信息"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
-    "objects": []
-  },
-  {
-    "id": "geom",
-    "outcome": "用两根单位方向的像构造二维线性变换，预测顶点位置",
-    "requires": [
-      "matrix"
-    ],
-    "dimensions": {
-      "field": [
-        "数学"
-      ],
-      "layer": [
-        "应用需求",
-        "算法"
-      ],
-      "problem": [
-        "如何表示和处理信息"
-      ],
-      "direction": [
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
-    "objects": []
-  },
-  {
-    "id": "projection",
-    "outcome": "区分输入位置和特征维，算无偏置的线性投影",
-    "requires": [
-      "matrix"
-    ],
-    "dimensions": {
-      "field": [
-        "数学",
-        "AI 计算基础设施"
-      ],
-      "layer": [
-        "应用需求",
-        "计算框架"
-      ],
-      "problem": [
-        "如何表示和处理信息"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
-    "objects": []
-  },
-  {
-    "id": "layout",
-    "outcome": "从行列号推出行优先偏移，区分换索引和重新排布",
-    "requires": [
-      "index"
-    ],
-    "dimensions": {
-      "field": [
-        "算法",
-        "计算机体系结构"
-      ],
-      "layer": [
-        "算法",
-        "编程模型"
-      ],
-      "problem": [
-        "如何及时提供数据"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
-    "objects": [
       "vx",
-      "driver"
+      "python.html"
+    ],
+    "track": "algorithms",
+    "unit": 1,
+    "reading": {
+      "object": "python.html",
+      "location": "§3.1.3 Lists"
+    },
+    "assessment": "[9,4,8] 的下标 1 改为 6 后，原来的 8 在哪里？",
+    "pass": "第二项变为 6，8 仍在下标 2。"
+  },
+  {
+    "id": "face",
+    "outcome": "由格子和六邻居推算表面变化并列出受影响位置",
+    "dimensions": {
+      "field": [
+        "计算机图形学"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "job",
+      "index"
+    ],
+    "track": "graphics",
+    "unit": 1,
+    "reading": {
+      "object": "mesh",
+      "location": "mesh.py 的 solid、dirs 与 mask 写入"
+    },
+    "assessment": "3×3×3 实心块挖掉顶面中央，重算几格？",
+    "pass": "自身及五个邻格共六格。去掉一面，露出五面，54 变 58。",
+    "objects": [
+      "mesh"
     ]
   },
   {
-    "id": "parallel",
-    "outcome": "按读写依赖区分可同时计算的乘积和等待累加的步骤",
-    "requires": [
-      "pair"
-    ],
+    "id": "depend",
+    "outcome": "用读写集合识别真依赖、覆盖冲突和可共享的只读输入",
     "dimensions": {
       "field": [
-        "算法",
-        "计算机体系结构"
+        "算法"
       ],
       "layer": [
         "算法"
@@ -180,73 +142,379 @@
       "problem": [
         "哪些计算可以同时进行"
       ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
       "depth": [
         "理论与应用"
       ]
     },
-    "objects": []
+    "requires": [
+      "job"
+    ],
+    "track": "algorithms",
+    "unit": 1,
+    "reading": {
+      "object": "threads.pdf",
+      "location": "OSTEP 26，Uncontrolled Scheduling"
+    },
+    "assessment": "先写 x=3，再算 y=x+1，若 x 原值 8，调换后怎样？",
+    "pass": "y 从 4 变成 9。两次只读同一个旧 x 可以共享。",
+    "objects": [
+      "threads.pdf"
+    ]
   },
   {
-    "id": "thread",
-    "outcome": "从重复执行同一程序的独立索引推出线程与线程块分工",
-    "requires": [
-      "parallel",
-      "layout",
-      "matrix"
-    ],
+    "id": "snapshot",
+    "outcome": "把旧输入和新输出分开，给出并行更新的正确条件",
     "dimensions": {
       "field": [
-        "计算机体系结构"
+        "算法"
       ],
       "layer": [
-        "编程模型"
+        "算法"
       ],
       "problem": [
         "哪些计算可以同时进行"
       ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "depend"
+    ],
+    "track": "algorithms",
+    "unit": 1,
+    "reading": {
+      "object": "threads.pdf",
+      "location": "OSTEP 26，Uncontrolled Scheduling"
+    },
+    "assessment": "对 [1,2,3] 同时用左邻旧值替换后两项，原地从左写会怎样？",
+    "pass": "快照得 [1,1,2]，原地得 [1,1,1]。不同输出位置仍可能读到已改输入。",
+    "objects": [
+      "threads.pdf"
+    ]
+  },
+  {
+    "id": "map",
+    "outcome": "把同一规则应用到互不覆盖的位置，写出一项需要的输入",
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
       ],
       "depth": [
         "理论与应用"
       ]
     },
+    "requires": [
+      "depend"
+    ],
+    "track": "algorithms",
+    "unit": 1,
+    "reading": {
+      "object": "relu.html",
+      "location": "ReLU 的逐项定义"
+    },
+    "assessment": "对 [-2,5,0,3] 分别取与 0 的较大值，能否颠倒求值顺序？",
+    "pass": "得到 [0,5,0,3]。读固定输入、各写一处，顺序可变。",
     "objects": [
-      "vx"
+      "relu.html"
     ]
   },
   {
-    "id": "warp",
-    "outcome": "说明一组线程执行同一加载操作时如何列出地址集合",
+    "id": "reduce",
+    "outcome": "为任意个小整数画出不漏项的求和树并数操作",
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
     "requires": [
-      "thread"
+      "index",
+      "depend"
     ],
+    "track": "algorithms",
+    "unit": 1,
+    "reading": {
+      "object": "span.pdf",
+      "location": "Chapter 2"
+    },
+    "assessment": "[1,2,3,4,5] 两两合并，写出各轮结果。",
+    "pass": "[3,7,5]、[10,5]、[15]。四次加法三轮，单项直接保留。",
+    "objects": [
+      "span.pdf"
+    ]
+  },
+  {
+    "id": "span",
+    "outcome": "数出总工作量和最长依赖链的操作数",
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "reduce"
+    ],
+    "track": "algorithms",
+    "unit": 1,
+    "reading": {
+      "object": "span.pdf",
+      "location": "Chapter 2，Work, Span, Parallel Time"
+    },
+    "assessment": "八个数用串连和均衡树求和，分别需要几次加法、最长链多长？",
+    "pass": "都要七次，链长分别七和三。",
+    "objects": [
+      "span.pdf"
+    ]
+  },
+  {
+    "id": "bound",
+    "outcome": "用工作量和最长链给出时间下界，再画合法排程检验",
     "dimensions": {
       "field": [
         "计算机体系结构"
       ],
       "layer": [
-        "编程模型",
+        "微体系结构"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "span"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "span.pdf",
+      "location": "Chapter 2，Work, Span, Parallel Time"
+    },
+    "assessment": "八数均衡树改用三个加法器，三个时隙够吗？",
+    "pass": "两个下界均为三，但首轮四对不能全部完成。按 3、2、1、1 排共四轮。",
+    "objects": [
+      "span.pdf"
+    ]
+  },
+  {
+    "id": "latency",
+    "outcome": "确定同一项开始和完成的时刻并换算时间",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "job"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "performance.html",
+      "location": "Latency、Throughput"
+    },
+    "assessment": "第 2 毫秒进入，至第 7 毫秒完成，下一项第 8 毫秒完成。首项等多久？",
+    "pass": "5 毫秒。相邻输出间隔是 1 毫秒。",
+    "objects": [
+      "performance.html"
+    ]
+  },
+  {
+    "id": "rate",
+    "outcome": "推导首项延迟加其余间隔的批量时间并比较方案",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "latency"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "performance.html",
+      "location": "Latency、Throughput"
+    },
+    "assessment": "甲延迟 2 间隔 2，乙延迟 5 间隔 1，单位毫秒。几项时一样？",
+    "pass": "甲 2N，乙 N+4，四项相等，第五项起乙更快。",
+    "objects": [
+      "performance.html"
+    ]
+  },
+  {
+    "id": "resource",
+    "outcome": "从工作负载解释为何给不同资源分配预算",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "host",
+      "bound",
+      "rate"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "intro.html",
+      "location": "§1.1 CPU、GPU 的资源分配示意"
+    },
+    "assessment": "下一地址取决于本次读取，增加八个加法器能解决什么？",
+    "pass": "不能提前获知下个地址。可研究降低读取延迟或同时追踪多条独立链。",
+    "objects": [
+      "intro.html"
+    ]
+  },
+  {
+    "id": "supply",
+    "outcome": "从每项需要的输入量估计供数能支持的速度",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
         "微体系结构"
       ],
       "problem": [
         "如何及时提供数据"
       ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "resource"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "intro.html",
+      "location": "§1.1 CPU、GPU 的资源分配示意"
+    },
+    "assessment": "每轮最多供 12 个新数，每项读两个新数，八路计算能每轮完成几项？",
+    "pass": "最多六项，假定无需复用且写出无限制。缓存命中或复用改变条件。",
+    "objects": [
+      "intro.html"
+    ]
+  },
+  {
+    "id": "portion",
+    "outcome": "固定其余阶段时算出总时间与加速上限",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
       ],
       "depth": [
         "理论与应用"
       ]
     },
+    "requires": [
+      "rate"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "Hill_Marty_2008_Amdahls_Law_Multicore.pdf",
+      "location": "Amdahl’s Law"
+    },
+    "assessment": "总共 10 毫秒，计算 8 毫秒提速四倍，其余不变，结果如何？",
+    "pass": "新用时 4 毫秒，整体 2.5 倍，计算耗时趋零时上限 5 倍。",
     "objects": [
-      "driver"
+      "Hill_Marty_2008_Amdahls_Law_Multicore.pdf"
+    ]
+  },
+  {
+    "id": "measure",
+    "outcome": "核对结果，再从成组记录中计算两个口径的收益并提出对照",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "portion",
+      "supply"
+    ],
+    "track": "arch",
+    "unit": 1,
+    "reading": {
+      "object": "mesh",
+      "location": "mesh.py 的 run、timer、buf.read 与 mesh.json"
+    },
+    "assessment": "若两组外露面数量相等，能否直接宣布优化成功？",
+    "pass": "先逐格逐方向核对，再比较同输入同范围的时间分布。新增保持数据驻留的对照，单独测呈现。",
+    "objects": [
+      "mesh"
     ]
   },
   {
@@ -275,14 +543,1028 @@
         "理论与应用"
       ]
     },
-    "objects": []
+    "objects": [
+      "bits.html"
+    ],
+    "track": "math",
+    "unit": 2,
+    "reading": {
+      "object": "bits.html",
+      "location": "位与信息"
+    }
+  },
+  {
+    "id": "signed",
+    "outcome": "用补码解释加法溢出，区分有符号比较与无符号比较",
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "binary"
+    ],
+    "track": "math",
+    "unit": 2,
+    "reading": {
+      "object": "rv.pdf",
+      "location": "RV32I"
+    },
+    "objects": [
+      "rv.pdf"
+    ],
+    "assessment": "比较 8 位 FF 与 01 的两种大小关系",
+    "pass": "无符号 255 大于 1，补码负一小于 1"
+  },
+  {
+    "id": "layout",
+    "outcome": "从行列号推出行优先偏移，区分换索引和重新排布",
+    "requires": [
+      "index",
+      "binary"
+    ],
+    "dimensions": {
+      "field": [
+        "算法",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "算法",
+        "编程模型"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "vx",
+      "driver",
+      "c.pdf"
+    ],
+    "track": "algorithms",
+    "unit": 2,
+    "reading": {
+      "object": "c.pdf",
+      "location": "§6.5.2.1"
+    }
+  },
+  {
+    "id": "pointer",
+    "outcome": "从数组起始地址推导指针递增量，辨认越界",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "layout"
+    ],
+    "track": "compiler",
+    "unit": 2,
+    "reading": {
+      "object": "c.pdf",
+      "location": "§6.5.6"
+    },
+    "objects": [
+      "c.pdf"
+    ],
+    "assessment": "换成 4 字节元素，从地址 100 走两项",
+    "pass": "到 108，需仍在合法范围内才能解引用"
+  },
+  {
+    "id": "function",
+    "outcome": "追踪函数实参、局部值、返回值与修改对象",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "job"
+    ],
+    "track": "compiler",
+    "unit": 2,
+    "reading": {
+      "object": "c.pdf",
+      "location": "§6.5.2.2"
+    },
+    "objects": [
+      "c.pdf"
+    ],
+    "assessment": "对照修改形参与修改指向位置",
+    "pass": "只有后者影响原对象"
+  },
+  {
+    "id": "isa",
+    "outcome": "逐字段解读整数指令，追踪寄存器、程序计数器和分支",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "指令集"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "binary",
+      "depend"
+    ],
+    "track": "arch",
+    "unit": 2,
+    "reading": {
+      "object": "rv.pdf",
+      "location": "RV32I Base Integer Instruction Set"
+    },
+    "supplement": [
+      "cpu.html"
+    ],
+    "objects": [
+      "rv.pdf",
+      "cpu.html"
+    ],
+    "assessment": "交换减法的两个源寄存器",
+    "pass": "解释结果方向并核对低 32 位"
+  },
+  {
+    "id": "stack",
+    "outcome": "追踪嵌套调用中保存的返回地址与局部量",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "isa",
+      "function"
+    ],
+    "track": "compiler",
+    "unit": 2,
+    "reading": {
+      "object": "stack.html",
+      "location": "栈帧"
+    },
+    "objects": [
+      "stack.html"
+    ],
+    "assessment": "追踪两层嵌套后第一次返回",
+    "pass": "回到直接调用者，区分调用约定与指令语义"
+  },
+  {
+    "id": "build",
+    "outcome": "区分翻译、汇编与链接，定位外部符号如何被解析",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "function",
+      "isa"
+    ],
+    "track": "compiler",
+    "unit": 2,
+    "reading": {
+      "object": "c.pdf",
+      "location": "§5.1.1.2"
+    },
+    "objects": [
+      "c.pdf"
+    ],
+    "assessment": "删除外部函数定义，保留声明",
+    "pass": "区分编译单元成功和最终链接失败的原因"
+  },
+  {
+    "id": "virtual",
+    "outcome": "解释进程地址空间与物理存储之间的间接关系",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "pointer"
+    ],
+    "track": "arch",
+    "unit": 2,
+    "reading": {
+      "object": "address.pdf",
+      "location": "第13章"
+    },
+    "supplement": [
+      "os.pdf"
+    ],
+    "objects": [
+      "address.pdf",
+      "os.pdf"
+    ],
+    "assessment": "两个进程里出现相同数值地址",
+    "pass": "不能仅据数值判定共享物理页"
+  },
+  {
+    "id": "vector",
+    "outcome": "从分量构造向量，用缩放和加法表示位移",
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "index"
+    ],
+    "track": "math",
+    "unit": 3,
+    "reading": {
+      "object": "math.pdf",
+      "location": "§2"
+    },
+    "objects": [
+      "math.pdf"
+    ],
+    "assessment": "算两次不同方向位移",
+    "pass": "写出各轴位移和终点"
+  },
+  {
+    "id": "pair",
+    "outcome": "将两组等长数据按位置相乘求和，区分部分和与新输入",
+    "requires": [
+      "index"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "matrix.pdf"
+    ],
+    "track": "math",
+    "unit": 3,
+    "reading": {
+      "object": "matrix.pdf",
+      "location": "行列配对"
+    }
+  },
+  {
+    "id": "parallel",
+    "outcome": "按读写依赖区分可同时计算的乘积和等待累加的步骤",
+    "requires": [
+      "pair",
+      "depend"
+    ],
+    "dimensions": {
+      "field": [
+        "算法",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "span.pdf"
+    ],
+    "track": "algorithms",
+    "unit": 3,
+    "reading": {
+      "object": "span.pdf",
+      "location": "Work"
+    },
+    "assessment": "在三个乘积之间标出可并行项，再指出哪些部分和需要等待。"
+  },
+  {
+    "id": "angle",
+    "outcome": "从正交分解推导有向投影与分量点积，处理零向量",
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "vector",
+      "pair"
+    ],
+    "track": "math",
+    "unit": 3,
+    "reading": {
+      "object": "math.pdf",
+      "location": "§3"
+    },
+    "objects": [
+      "math.pdf"
+    ],
+    "assessment": "换成垂直的两个非零向量",
+    "pass": "投影和点积都为零，能说明使用的基"
+  },
+  {
+    "id": "matrix",
+    "outcome": "由点积推出矩阵形状和每个输出所用的行列",
+    "requires": [
+      "pair"
+    ],
+    "dimensions": {
+      "field": [
+        "数学",
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "matrix.pdf"
+    ],
+    "track": "math",
+    "unit": 3,
+    "reading": {
+      "object": "matrix.pdf",
+      "location": "乘法"
+    }
+  },
+  {
+    "id": "geom",
+    "outcome": "用两根单位方向的像构造二维线性变换，预测顶点位置",
+    "requires": [
+      "matrix",
+      "vector"
+    ],
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "应用需求",
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "direction": [
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "math.pdf"
+    ],
+    "track": "math",
+    "unit": 3,
+    "reading": {
+      "object": "math.pdf",
+      "location": "§2.7"
+    }
+  },
+  {
+    "id": "camera",
+    "outcome": "由位置差与相机基得到相机坐标，用相似三角形推导透视除法",
+    "dimensions": {
+      "field": [
+        "计算机图形学"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "angle",
+      "geom"
+    ],
+    "track": "graphics",
+    "unit": 3,
+    "reading": {
+      "object": "geo.html",
+      "location": "透视矩阵与 w"
+    },
+    "objects": [
+      "geo.html"
+    ],
+    "assessment": "把相机前方平行物体的深度加倍",
+    "pass": "固定焦距，像长减半"
+  },
+  {
+    "id": "raster",
+    "outcome": "从裁剪到覆盖，计算像素中心与重心插值",
+    "dimensions": {
+      "field": [
+        "计算机图形学"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "camera"
+    ],
+    "track": "graphics",
+    "unit": 3,
+    "reading": {
+      "object": "raster.html",
+      "location": "Polygon"
+    },
+    "objects": [
+      "raster.html"
+    ],
+    "assessment": "移动三角形至像素边缘",
+    "pass": "指明采样点和边界归属规则"
+  },
+  {
+    "id": "sample",
+    "outcome": "比较深度测试、纹理采样、过滤和混合产生的不同结果",
+    "dimensions": {
+      "field": [
+        "计算机图形学"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "raster"
+    ],
+    "track": "graphics",
+    "unit": 3,
+    "reading": {
+      "object": "shaders.html",
+      "location": "Fragment"
+    },
+    "supplement": [
+      "Vulkan_Fragments.html.txt",
+      "Vulkan_Blend.html.txt"
+    ],
+    "objects": [
+      "shaders.html",
+      "Vulkan_Fragments.html.txt",
+      "Vulkan_Blend.html.txt"
+    ],
+    "assessment": "两个不透明片元投向同一采样点",
+    "pass": "给出深度比较、写使能与先后假设再判断结果"
+  },
+  {
+    "id": "evolve",
+    "outcome": "对比固定功能、分离着色器和统一着色执行，区分仍保留的专用单元",
+    "dimensions": {
+      "field": [
+        "计算机图形学"
+      ],
+      "layer": [
+        "应用需求"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "sample",
+      "resource"
+    ],
+    "track": "graphics",
+    "unit": 3,
+    "reading": {
+      "object": "NVIDIA_Fermi_GF100_Whitepaper.pdf",
+      "location": "架构背景"
+    },
+    "objects": [
+      "NVIDIA_Fermi_GF100_Whitepaper.pdf"
+    ],
+    "assessment": "把场景由大量小物体换成一面大墙",
+    "pass": "比较顶点与片元工作量，另列光栅化功能"
+  },
+  {
+    "id": "thread",
+    "outcome": "从独立编号推导线程、线程块与网格的分工，判断尾部越界",
+    "requires": [
+      "map",
+      "index"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构",
+        "算法"
+      ],
+      "layer": [
+        "编程模型"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "vx",
+      "vector.cu",
+      "cuda.html"
+    ],
+    "track": "arch",
+    "unit": 4,
+    "reading": {
+      "object": "vector.cu",
+      "location": "50–53行"
+    },
+    "supplement": [
+      "cuda.html"
+    ]
+  },
+  {
+    "id": "device",
+    "outcome": "区分主机函数、设备函数与核函数的调用和执行位置",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编程模型"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "function",
+      "host"
+    ],
+    "track": "compiler",
+    "unit": 4,
+    "reading": {
+      "object": "dev.html",
+      "location": "执行空间限定符"
+    },
+    "objects": [
+      "dev.html"
+    ],
+    "assessment": "标注主机调用设备入口的程序",
+    "pass": "区分谁发起调用和谁运行函数体"
+  },
+  {
+    "id": "copy",
+    "outcome": "规划显存生命周期、传输方向与释放时机",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "运行时"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "pointer",
+      "device"
+    ],
+    "track": "compiler",
+    "unit": 4,
+    "reading": {
+      "object": "vector.cu",
+      "location": "124–159行"
+    },
+    "supplement": [
+      "dev.html"
+    ],
+    "objects": [
+      "vector.cu",
+      "dev.html"
+    ],
+    "assessment": "取消输出传输，保留普通独立缓冲区",
+    "pass": "主机原缓冲区没有自动取得新结果"
+  },
+  {
+    "id": "launch",
+    "outcome": "设计非整除网格、核对输出并定位启动和异步错误",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编程模型"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "thread",
+      "copy"
+    ],
+    "track": "compiler",
+    "unit": 4,
+    "reading": {
+      "object": "vector.cu",
+      "location": "vectorAdd"
+    },
+    "objects": [
+      "vector.cu"
+    ],
+    "assessment": "1003 项每块 128 线程",
+    "pass": "8 块，21 个多余编号受保护"
+  },
+  {
+    "id": "stream",
+    "outcome": "画出流内顺序与跨流事件依赖，列出允许重叠的条件",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "运行时"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "launch",
+      "depend"
+    ],
+    "track": "compiler",
+    "unit": 4,
+    "reading": {
+      "object": "CUDA_Async.html.txt",
+      "location": "Streams"
+    },
+    "objects": [
+      "CUDA_Async.html.txt"
+    ],
+    "assessment": "两条流共享一个生产结果",
+    "pass": "在生产后记录事件，消费前等待并说明重叠条件"
+  },
+  {
+    "id": "warp",
+    "outcome": "说明一组线程执行同一加载操作时如何列出地址集合",
+    "requires": [
+      "thread"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "driver",
+      "cuda.html"
+    ],
+    "track": "arch",
+    "unit": 5,
+    "reading": {
+      "object": "cuda.html",
+      "location": "Warps"
+    }
+  },
+  {
+    "id": "mask",
+    "outcome": "按分支条件绘制活动掩码，解释独立线程调度的同步要求",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "warp",
+      "isa"
+    ],
+    "track": "arch",
+    "unit": 5,
+    "reading": {
+      "object": "mem.html",
+      "location": "SIMT 分支"
+    },
+    "objects": [
+      "mem.html"
+    ],
+    "assessment": "偶数编号走一侧",
+    "pass": "逐分支列参与线程，不假定隐式锁步同步"
+  },
+  {
+    "id": "issue",
+    "outcome": "根据就绪操作数区分驻留、可发射、发射和完成",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "mask",
+      "latency"
+    ],
+    "track": "arch",
+    "unit": 5,
+    "reading": {
+      "object": "NVIDIA_Volta_GV100_Whitepaper.pdf",
+      "location": "SM"
+    },
+    "supplement": [
+      "NVIDIA_Ampere_GA100_Whitepaper.pdf"
+    ],
+    "objects": [
+      "NVIDIA_Volta_GV100_Whitepaper.pdf",
+      "NVIDIA_Ampere_GA100_Whitepaper.pdf"
+    ],
+    "assessment": "一个组正在等数据",
+    "pass": "指出另一个组还需操作数就绪与资源可用"
+  },
+  {
+    "id": "occupancy",
+    "outcome": "由线程、块、寄存器与共享存储限制取整求驻留上界",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "issue",
+      "binary"
+    ],
+    "track": "arch",
+    "unit": 5,
+    "reading": {
+      "object": "CUDA_C_Best_Practices_Guide.pdf",
+      "location": "Occupancy"
+    },
+    "supplement": [
+      "mem.html"
+    ],
+    "objects": [
+      "CUDA_C_Best_Practices_Guide.pdf",
+      "mem.html"
+    ],
+    "assessment": "每块 48 KiB、每单元 100 KiB 可用",
+    "pass": "只看这一项上界为两块，再核查其他约束"
+  },
+  {
+    "id": "barrier",
+    "outcome": "区分屏障、可见性和原子更新，构造错误的条件屏障",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "warp",
+      "snapshot"
+    ],
+    "track": "arch",
+    "unit": 5,
+    "reading": {
+      "object": "CUDA_Memory_Model.html.txt",
+      "location": "Synchronization"
+    },
+    "supplement": [
+      "mem.html"
+    ],
+    "objects": [
+      "CUDA_Memory_Model.html.txt",
+      "mem.html"
+    ],
+    "assessment": "一半线程跳过块级屏障",
+    "pass": "说明不一致参与的问题并把屏障移至共同路径"
+  },
+  {
+    "id": "cache",
+    "outcome": "按块号、组号和标记追踪命中与替换",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何及时提供数据"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "layout"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "cache.html",
+      "location": "Cache"
+    },
+    "objects": [
+      "cache.html"
+    ],
+    "assessment": "同组两块在直接映射缓存交替读取",
+    "pass": "列出逐次替换及命中情况"
   },
   {
     "id": "coalesce",
     "outcome": "计算对齐时一次标量读取覆盖的 32 字节区段，区别地址跨度和有效数据量",
     "requires": [
       "warp",
-      "binary"
+      "binary",
+      "layout"
     ],
     "dimensions": {
       "field": [
@@ -304,108 +1586,294 @@
       ]
     },
     "objects": [
-      "driver"
-    ]
+      "driver",
+      "CUDA_C_Best_Practices_Guide.pdf"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "CUDA_C_Best_Practices_Guide.pdf",
+      "location": "Coalesced"
+    }
   },
   {
-    "id": "codegen",
-    "outcome": "辨别源程序、虚拟指令、目标机器码和驱动加载的职责",
-    "requires": [
-      "thread",
-      "binary"
-    ],
+    "id": "bank",
+    "outcome": "计算共享存储分组与冲突，解释广播和填充",
     "dimensions": {
       "field": [
-        "编译器",
         "计算机体系结构"
       ],
       "layer": [
-        "编译器",
-        "运行时",
-        "指令集"
+        "微体系结构"
       ],
       "problem": [
-        "软件如何利用硬件"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
-    "objects": [
-      "driver"
-    ]
-  },
-  {
-    "id": "kernel",
-    "outcome": "从 PTX 地址增量反推分工，核对 CPU 与 GPU 输出",
-    "requires": [
-      "coalesce",
-      "codegen"
-    ],
-    "dimensions": {
-      "field": [
-        "编译器",
-        "计算机体系结构"
-      ],
-      "layer": [
-        "运行时",
-        "指令集"
-      ],
-      "problem": [
-        "如何验证正确性和效率"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
+        "如何及时提供数据"
       ],
       "depth": [
         "工程实现"
       ]
     },
+    "requires": [
+      "coalesce",
+      "barrier"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "CUDA_C_Best_Practices_Guide.pdf",
+      "location": "Shared"
+    },
+    "supplement": [
+      "US8108625B1_NVIDIA_Shared_Memory_Bank.pdf"
+    ],
     "objects": [
-      "driver",
-      "vx"
-    ]
+      "CUDA_C_Best_Practices_Guide.pdf",
+      "US8108625B1_NVIDIA_Shared_Memory_Bank.pdf"
+    ],
+    "assessment": "比较同址广播与跨步访问",
+    "pass": "注明字宽、组数和映射条件"
   },
   {
-    "id": "timing",
-    "outcome": "区分核函数计时、启动成本和端到端时间，设计检验替代解释的实验",
-    "requires": [
-      "kernel"
-    ],
+    "id": "dram",
+    "outcome": "用行缓冲与队列模型分析通道、银行及访问顺序",
     "dimensions": {
       "field": [
         "计算机体系结构"
       ],
       "layer": [
-        "运行时",
         "微体系结构"
       ],
       "problem": [
-        "如何验证正确性和效率"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
+        "如何及时提供数据"
       ],
       "depth": [
-        "创新研究"
+        "工程实现"
       ]
     },
+    "requires": [
+      "cache",
+      "coalesce"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "Ramulator2.html.txt",
+      "location": "Controller"
+    },
     "objects": [
-      "driver"
-    ]
+      "Ramulator2.html.txt"
+    ],
+    "assessment": "交换同一存储体两行的访问顺序",
+    "pass": "跟踪开放行和命中，说明控制器可能重排"
+  },
+  {
+    "id": "paging",
+    "outcome": "按页号和偏移追踪页表、TLB与缺页",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "virtual",
+      "cache"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "vm.pdf",
+      "location": "第18章"
+    },
+    "objects": [
+      "vm.pdf"
+    ],
+    "assessment": "4 KiB 页、地址 4099",
+    "pass": "虚页 1 偏移 3，物理页仍待映射"
+  },
+  {
+    "id": "dma",
+    "outcome": "区分处理器复制和设备直接访问，说明页锁定与传输边界",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "运行时"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "paging",
+      "copy"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "io.pdf",
+      "location": "第36章"
+    },
+    "objects": [
+      "io.pdf"
+    ],
+    "assessment": "比较处理器逐字复制和提交描述符",
+    "pass": "区分设置、搬运、完成通知及缓冲区寿命"
+  },
+  {
+    "id": "unified",
+    "outcome": "追踪访问引发的迁移并与显式复制对照",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "dma"
+    ],
+    "track": "arch",
+    "unit": 6,
+    "reading": {
+      "object": "CUDA_Unified.html.txt",
+      "location": "Migration"
+    },
+    "objects": [
+      "CUDA_Unified.html.txt"
+    ],
+    "assessment": "交替从两个处理器访问同页",
+    "pass": "提出记录迁移与预取对照，限定平台"
+  },
+  {
+    "id": "cost",
+    "outcome": "分析递推、渐近工作量和存储量，比较顺序基线",
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "span"
+    ],
+    "track": "algorithms",
+    "unit": 7,
+    "reading": {
+      "object": "alg.pdf",
+      "location": "Recursion"
+    },
+    "objects": [
+      "alg.pdf"
+    ],
+    "assessment": "每层总工作 N，共 log₂N 层",
+    "pass": "导出 N log N 并解释小输入常数"
+  },
+  {
+    "id": "scan",
+    "outcome": "构造并行前缀和，区分包含与排除当前元素",
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "reduce",
+      "cost"
+    ],
+    "track": "algorithms",
+    "unit": 7,
+    "reading": {
+      "object": "scan.pdf",
+      "location": "Prefix Sums"
+    },
+    "supplement": [
+      "scan.cu"
+    ],
+    "objects": [
+      "scan.pdf",
+      "scan.cu"
+    ],
+    "assessment": "对 [2,1,3] 做排除式加法扫描",
+    "pass": "结果 [0,2,3]，说明单位元"
+  },
+  {
+    "id": "sparse",
+    "outcome": "从前缀偏移构造压缩数组，量化不均衡与间接访问",
+    "dimensions": {
+      "field": [
+        "算法"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "哪些计算可以同时进行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "scan",
+      "layout"
+    ],
+    "track": "algorithms",
+    "unit": 7,
+    "reading": {
+      "object": "cuSPARSE.html.txt",
+      "location": "Compressed Sparse Row"
+    },
+    "objects": [
+      "cuSPARSE.html.txt"
+    ],
+    "assessment": "行长度为 2、0、3",
+    "pass": "偏移 [0,2,2,5]，标出空行"
   },
   {
     "id": "tile",
     "outcome": "构造输出分块，计算共享输入的复用次数和读写屏障",
     "requires": [
       "thread",
-      "binary"
+      "binary",
+      "matrix",
+      "barrier"
     ],
     "dimensions": {
       "field": [
@@ -428,7 +1896,135 @@
       ]
     },
     "objects": [
-      "cutlass"
+      "cutlass",
+      "cutlass.html",
+      "sgemm.cpp"
+    ],
+    "track": "algorithms",
+    "unit": 7,
+    "reading": {
+      "object": "cutlass.html",
+      "location": "Loop"
+    },
+    "supplement": [
+      "sgemm.cpp"
+    ]
+  },
+  {
+    "id": "codegen",
+    "outcome": "辨别源程序、虚拟指令、目标机器码和驱动加载的职责",
+    "requires": [
+      "build",
+      "device"
+    ],
+    "dimensions": {
+      "field": [
+        "编译器",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "指令集"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "driver",
+      "ptx.html"
+    ],
+    "track": "compiler",
+    "unit": 7,
+    "reading": {
+      "object": "ptx.html",
+      "location": "Introduction"
+    }
+  },
+  {
+    "id": "kernel",
+    "outcome": "从 PTX 地址增量反推分工，核对 CPU 与 GPU 输出",
+    "requires": [
+      "coalesce",
+      "codegen",
+      "launch"
+    ],
+    "dimensions": {
+      "field": [
+        "编译器",
+        "计算机体系结构"
+      ],
+      "layer": [
+        "指令集"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "objects": [
+      "driver",
+      "vx",
+      "CUDA_Binary_Utilities.pdf"
+    ],
+    "track": "compiler",
+    "unit": 7,
+    "reading": {
+      "object": "CUDA_Binary_Utilities.pdf",
+      "location": "cuobjdump"
+    }
+  },
+  {
+    "id": "timing",
+    "outcome": "区分核函数计时、启动成本和端到端时间，设计检验替代解释的实验",
+    "requires": [
+      "kernel",
+      "measure"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "运行时",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "创新研究"
+      ]
+    },
+    "objects": [
+      "driver",
+      "ProfilingGuide.pdf",
+      "ComputeSanitizer.html.txt"
+    ],
+    "track": "arch",
+    "unit": 7,
+    "reading": {
+      "object": "ProfilingGuide.pdf",
+      "location": "Metrics"
+    },
+    "supplement": [
+      "ComputeSanitizer.html.txt"
     ]
   },
   {
@@ -441,7 +2037,8 @@
     "dimensions": {
       "field": [
         "编译器",
-        "计算机体系结构"
+        "计算机体系结构",
+        "算法"
       ],
       "layer": [
         "编译器",
@@ -459,8 +2056,15 @@
     },
     "objects": [
       "tiling",
-      "cutlass"
-    ]
+      "cutlass",
+      "triton.py"
+    ],
+    "track": "algorithms",
+    "unit": 7,
+    "reading": {
+      "object": "triton.py",
+      "location": "GROUP_SIZE_M"
+    }
   },
   {
     "id": "roofline",
@@ -487,7 +2091,291 @@
         "创新研究"
       ]
     },
-    "objects": []
+    "objects": [
+      "roof.pdf"
+    ],
+    "track": "arch",
+    "unit": 7,
+    "reading": {
+      "object": "roof.pdf",
+      "location": "Operational"
+    }
+  },
+  {
+    "id": "compare",
+    "outcome": "区分工作组共享语义与实现参数",
+    "requires": [
+      "tile",
+      "warp"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "编程模型",
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "rdna4-instruction-set-architecture.pdf"
+    ],
+    "track": "arch",
+    "unit": 7,
+    "reading": {
+      "object": "rdna4-instruction-set-architecture.pdf",
+      "location": "Wavefront"
+    }
+  },
+  {
+    "id": "gate",
+    "outcome": "由真值表组合加法器、比较器与选择器",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "binary"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "gates.html",
+      "location": "Boolean"
+    },
+    "objects": [
+      "gates.html"
+    ],
+    "assessment": "构造一位全加器",
+    "pass": "真值表覆盖八种输入及进位"
+  },
+  {
+    "id": "logic",
+    "outcome": "用真值表推导组合输出，追踪寄存器在时钟边沿保留的状态",
+    "requires": [
+      "binary",
+      "gate"
+    ],
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "pe",
+      "seq.html"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "seq.html",
+      "location": "Register"
+    }
+  },
+  {
+    "id": "edge",
+    "outcome": "检查建立保持窗口和时钟约束，编写使能寄存器测试",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "logic"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "seq.html",
+      "location": "Timing"
+    },
+    "objects": [
+      "seq.html"
+    ],
+    "assessment": "输入在采样窗口内变化",
+    "pass": "指出时序违例，不能指定可靠结果"
+  },
+  {
+    "id": "fsm",
+    "outcome": "为计数、请求与响应写状态转移和复位条件",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "edge"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "fsm.html",
+      "location": "State"
+    },
+    "objects": [
+      "fsm.html"
+    ],
+    "assessment": "把模四计数改为模三",
+    "pass": "列出三条正常转移与非法态恢复"
+  },
+  {
+    "id": "pipeline",
+    "outcome": "区分流水线延迟与连续输入的完成间隔",
+    "requires": [
+      "logic",
+      "parallel",
+      "edge"
+    ],
+    "dimensions": {
+      "field": [
+        "计算机体系结构",
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "微体系结构",
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何权衡设计成本与性能"
+      ],
+      "direction": [
+        "AI 与高性能计算的通用并行处理器",
+        "图形与通用计算融合的 GPU"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "objects": [
+      "fpunit",
+      "pipeline.pdf"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "pipeline.pdf",
+      "location": "Latency"
+    }
+  },
+  {
+    "id": "fifo",
+    "outcome": "用满空、握手和同时出入验证 FIFO 顺序，构造背压反例",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "pipeline",
+      "fsm"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "VX_fifo_queue.sv",
+      "location": "push"
+    },
+    "supplement": [
+      "ll.pdf"
+    ],
+    "objects": [
+      "VX_fifo_queue.sv",
+      "ll.pdf"
+    ],
+    "assessment": "满时同时申请读写",
+    "pass": "对照两种接收策略，逐拍核查顺序"
+  },
+  {
+    "id": "arb",
+    "outcome": "比较固定优先与轮询等待，识别饥饿和跨时钟采样风险",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "fifo"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "arb.html",
+      "location": "Arbitration"
+    },
+    "objects": [
+      "arb.html"
+    ],
+    "assessment": "固定高优先请求持续有效",
+    "pass": "举出低优先饥饿并比较轮询"
   },
   {
     "id": "precision",
@@ -516,65 +2404,18 @@
         "理论与应用"
       ]
     },
-    "objects": []
-  },
-  {
-    "id": "logic",
-    "outcome": "用真值表推导组合输出，追踪寄存器在时钟边沿保留的状态",
-    "requires": [
-      "binary"
-    ],
-    "dimensions": {
-      "field": [
-        "数字 IC 设计"
-      ],
-      "layer": [
-        "数字逻辑"
-      ],
-      "problem": [
-        "如何协调执行"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
-    },
     "objects": [
-      "pe"
-    ]
-  },
-  {
-    "id": "pipeline",
-    "outcome": "区分流水线延迟与连续输入的完成间隔",
-    "requires": [
-      "logic",
-      "parallel"
+      "Floating_Point_on_NVIDIA_GPU.pdf",
+      "float.html"
     ],
-    "dimensions": {
-      "field": [
-        "计算机体系结构",
-        "数字 IC 设计"
-      ],
-      "layer": [
-        "微体系结构",
-        "数字逻辑"
-      ],
-      "problem": [
-        "如何权衡设计成本与性能"
-      ],
-      "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
-      ],
-      "depth": [
-        "理论与应用"
-      ]
+    "track": "math",
+    "unit": 8,
+    "reading": {
+      "object": "Floating_Point_on_NVIDIA_GPU.pdf",
+      "location": "Rounding"
     },
-    "objects": [
-      "fpunit"
+    "supplement": [
+      "float.html"
     ]
   },
   {
@@ -603,8 +2444,183 @@
       ]
     },
     "objects": [
-      "fpunit"
-    ]
+      "fpunit",
+      "VX_fma_unit_rtl.sv"
+    ],
+    "track": "rtl",
+    "unit": 8,
+    "reading": {
+      "object": "VX_fma_unit_rtl.sv",
+      "location": "LATENCY"
+    }
+  },
+  {
+    "id": "front",
+    "outcome": "追踪取指、分支和线程状态更新",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "issue",
+      "pipeline"
+    ],
+    "track": "arch",
+    "unit": 9,
+    "reading": {
+      "object": "vortex.pdf",
+      "location": "Microarchitecture"
+    },
+    "objects": [
+      "vortex.pdf"
+    ],
+    "assessment": "设置屏障等待条件",
+    "pass": "区分论文描述与当前配置的实现"
+  },
+  {
+    "id": "score",
+    "outcome": "用记分牌识别先写后读的依赖和等待，区分就绪与发射",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "front",
+      "depend"
+    ],
+    "track": "arch",
+    "unit": 9,
+    "reading": {
+      "object": "VX_scoreboard.sv",
+      "location": "109–170"
+    },
+    "objects": [
+      "VX_scoreboard.sv"
+    ],
+    "assessment": "两条指令依次写后读同一寄存器",
+    "pass": "指出不可发射区间和解除条件"
+  },
+  {
+    "id": "ports",
+    "outcome": "推导寄存器文件端口、分组与收集冲突",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "score",
+      "bank"
+    ],
+    "track": "rtl",
+    "unit": 9,
+    "reading": {
+      "object": "VX_operands.sv",
+      "location": "操作数读取接口"
+    },
+    "objects": [
+      "VX_operands.sv"
+    ],
+    "assessment": "让两个输入竞争一个读端口",
+    "pass": "列出所需读取拍数并核对实际分组"
+  },
+  {
+    "id": "fabric",
+    "outcome": "跟踪合并、请求标识与返回路由，分析阻塞",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何协调执行"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "arb",
+      "dram"
+    ],
+    "track": "arch",
+    "unit": 9,
+    "reading": {
+      "object": "vortex.pdf",
+      "location": "Memory"
+    },
+    "supplement": [
+      "vortex.pdf"
+    ],
+    "objects": [
+      "vortex.pdf"
+    ],
+    "assessment": "两次读取逆序返回",
+    "pass": "追踪请求标识或顺序保障机制"
+  },
+  {
+    "id": "verify",
+    "outcome": "比较参考输出、提交轨迹与波形，定位首次分歧",
+    "dimensions": {
+      "field": [
+        "数字 IC 设计"
+      ],
+      "layer": [
+        "数字逻辑"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "ports",
+      "fabric"
+    ],
+    "track": "rtl",
+    "unit": 9,
+    "reading": {
+      "object": "vortex.pdf",
+      "location": "Evaluation"
+    },
+    "objects": [
+      "vortex.pdf"
+    ],
+    "assessment": "注入一处写回错误",
+    "pass": "找出第一条偏离参考结果的指令"
   },
   {
     "id": "tensor",
@@ -612,7 +2628,8 @@
     "requires": [
       "tile",
       "pipeline",
-      "precision"
+      "precision",
+      "ports"
     ],
     "dimensions": {
       "field": [
@@ -637,36 +2654,347 @@
     },
     "objects": [
       "tcu",
-      "pe"
+      "pe",
+      "VX_tcu_pe.sv",
+      "sgemm_tcu.cpp"
+    ],
+    "track": "rtl",
+    "unit": 9,
+    "reading": {
+      "object": "VX_tcu_pe.sv",
+      "location": "pipe_fedp"
+    },
+    "supplement": [
+      "sgemm_tcu.cpp"
     ]
   },
   {
-    "id": "compare",
-    "outcome": "区分工作组共享语义与实现参数",
+    "id": "ir",
+    "outcome": "由基本块、控制流和 SSA 还原循环及汇合值",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
     "requires": [
-      "tile",
-      "warp"
+      "codegen"
+    ],
+    "track": "compiler",
+    "unit": 10,
+    "reading": {
+      "object": "llvm.html",
+      "location": "SSA"
+    },
+    "objects": [
+      "llvm.html"
+    ],
+    "assessment": "给循环增加一个出口",
+    "pass": "写出汇合值和对应前驱"
+  },
+  {
+    "id": "lower",
+    "outcome": "用循环和缓冲区逐层替换高层算子并检查形状",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "ir"
+    ],
+    "track": "compiler",
+    "unit": 10,
+    "reading": {
+      "object": "mlir.html",
+      "location": "Lowering"
+    },
+    "objects": [
+      "mlir.html"
+    ],
+    "assessment": "交换两个非方阵维度",
+    "pass": "核对循环界和转置后的地址"
+  },
+  {
+    "id": "opt",
+    "outcome": "用别名和依赖判断展开、向量化或融合是否合法",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "lower",
+      "depend"
+    ],
+    "track": "compiler",
+    "unit": 10,
+    "reading": {
+      "object": "llvm.html",
+      "location": "Alias"
+    },
+    "objects": [
+      "llvm.html"
+    ],
+    "assessment": "令输入输出指向重叠区域",
+    "pass": "构造一个重排后结果改变的例子"
+  },
+  {
+    "id": "alloc",
+    "outcome": "对照活跃区间、寄存器分配、溢出和驻留",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "opt",
+      "occupancy"
+    ],
+    "track": "compiler",
+    "unit": 10,
+    "reading": {
+      "object": "CUDA_C_Best_Practices_Guide.pdf",
+      "location": "Registers"
+    },
+    "objects": [
+      "CUDA_C_Best_Practices_Guide.pdf"
+    ],
+    "assessment": "比较两种展开因子",
+    "pass": "同时收集溢出、寄存器、驻留和时间"
+  },
+  {
+    "id": "dsl",
+    "outcome": "对照 Triton 程序块与生成代码，改变布局检查代价",
+    "dimensions": {
+      "field": [
+        "编译器"
+      ],
+      "layer": [
+        "编译器"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "alloc",
+      "schedule"
+    ],
+    "track": "compiler",
+    "unit": 10,
+    "reading": {
+      "object": "triton.py",
+      "location": "matmul_kernel"
+    },
+    "objects": [
+      "triton.py"
+    ],
+    "assessment": "更换分组尺寸",
+    "pass": "重画输出块次序并检查尾块"
+  },
+  {
+    "id": "projection",
+    "outcome": "区分输入位置和特征维，算无偏置的线性投影",
+    "requires": [
+      "matrix"
     ],
     "dimensions": {
       "field": [
-        "计算机体系结构"
+        "数学",
+        "AI 计算基础设施"
       ],
       "layer": [
-        "编程模型",
-        "微体系结构"
+        "应用需求",
+        "计算框架"
       ],
       "problem": [
-        "如何协调执行"
+        "如何表示和处理信息"
       ],
       "direction": [
-        "AI 与高性能计算的通用并行处理器",
-        "图形与通用计算融合的 GPU"
+        "AI 与高性能计算的通用并行处理器"
       ],
       "depth": [
         "理论与应用"
       ]
     },
-    "objects": []
+    "objects": [
+      "gemm.py"
+    ],
+    "track": "infra",
+    "unit": 11,
+    "reading": {
+      "object": "gemm.py",
+      "location": "Linear"
+    }
+  },
+  {
+    "id": "prob",
+    "outcome": "用离散概率、期望和方差解释归一化与误差",
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "vector"
+    ],
+    "track": "math",
+    "unit": 11,
+    "reading": {
+      "object": "math.pdf",
+      "location": "§6"
+    },
+    "objects": [
+      "math.pdf"
+    ],
+    "assessment": "0 和 4 各半",
+    "pass": "均值 2，方差 4"
+  },
+  {
+    "id": "softmax",
+    "outcome": "推导指数归一化与减最大值的等价性和边界",
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "prob",
+      "reduce"
+    ],
+    "track": "math",
+    "unit": 11,
+    "reading": {
+      "object": "transformer.pdf",
+      "location": "§3.2"
+    },
+    "objects": [
+      "transformer.pdf"
+    ],
+    "assessment": "给每项同时加 100",
+    "pass": "约去公共指数因子，说明有限精度风险"
+  },
+  {
+    "id": "grad",
+    "outcome": "从差商到偏导和链式法则，核对复合函数梯度",
+    "dimensions": {
+      "field": [
+        "数学"
+      ],
+      "layer": [
+        "算法"
+      ],
+      "problem": [
+        "如何表示和处理信息"
+      ],
+      "depth": [
+        "理论与应用"
+      ]
+    },
+    "requires": [
+      "vector"
+    ],
+    "track": "math",
+    "unit": 11,
+    "reading": {
+      "object": "math.pdf",
+      "location": "§5"
+    },
+    "objects": [
+      "math.pdf"
+    ],
+    "assessment": "对 (2x+1)² 在 x=1 求导",
+    "pass": "结果 12 并用差商复核"
+  },
+  {
+    "id": "backward",
+    "outcome": "沿计算图反向累积梯度，解释激活保存与重算",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "计算框架"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "grad",
+      "projection"
+    ],
+    "track": "infra",
+    "unit": 11,
+    "reading": {
+      "object": "grad.pdf",
+      "location": "Reverse"
+    },
+    "objects": [
+      "grad.pdf"
+    ],
+    "assessment": "同一输入用于平方并相加",
+    "pass": "把不同路径贡献相加，写出保存值"
   },
   {
     "id": "attention",
@@ -674,7 +3002,8 @@
     "requires": [
       "projection",
       "tile",
-      "precision"
+      "precision",
+      "softmax"
     ],
     "dimensions": {
       "field": [
@@ -695,6 +3024,359 @@
         "理论与应用"
       ]
     },
-    "objects": []
+    "objects": [
+      "FlashAttention-2205.14135.pdf",
+      "transformer.pdf"
+    ],
+    "track": "infra",
+    "unit": 11,
+    "reading": {
+      "object": "FlashAttention-2205.14135.pdf",
+      "location": "Algorithm1"
+    },
+    "supplement": [
+      "transformer.pdf"
+    ]
+  },
+  {
+    "id": "async",
+    "outcome": "对比异步搬运与矩阵计算的重叠及精度代价",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "计算框架"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "attention",
+      "tensor"
+    ],
+    "track": "infra",
+    "unit": 11,
+    "reading": {
+      "object": "fa3.pdf",
+      "location": "Warp"
+    },
+    "supplement": [
+      "sdpa.py"
+    ],
+    "objects": [
+      "fa3.pdf",
+      "sdpa.py"
+    ],
+    "assessment": "撤掉一层缓冲",
+    "pass": "指出生产者覆盖仍在消费的数据的条件"
+  },
+  {
+    "id": "quant",
+    "outcome": "从尺度与零点还原量化值并分析饱和误差",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "计算框架"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "precision",
+      "projection"
+    ],
+    "track": "infra",
+    "unit": 11,
+    "reading": {
+      "object": "quant.pdf",
+      "location": "§2"
+    },
+    "objects": [
+      "quant.pdf"
+    ],
+    "assessment": "尺度 0.25、零点 10、整数 14",
+    "pass": "重建值 1，说明截断边界"
+  },
+  {
+    "id": "dispatch",
+    "outcome": "追踪张量存储、算子调用和设备流，确认同步点",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "运行时"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "projection",
+      "stream"
+    ],
+    "track": "infra",
+    "unit": 12,
+    "reading": {
+      "object": "PyTorch_CUDA.html.txt",
+      "location": "Streams"
+    },
+    "objects": [
+      "PyTorch_CUDA.html.txt"
+    ],
+    "assessment": "分别测调用与等待完成",
+    "pass": "解释差异并标出同步位置"
+  },
+  {
+    "id": "kv",
+    "outcome": "计算每层 KV 字节量与尾块浪费，阅读 vLLM 块表",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "计算框架"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "attention",
+      "paging"
+    ],
+    "track": "infra",
+    "unit": 12,
+    "reading": {
+      "object": "paged.pdf",
+      "location": "PagedAttention"
+    },
+    "supplement": [
+      "vllm.py"
+    ],
+    "objects": [
+      "paged.pdf",
+      "vllm.py"
+    ],
+    "assessment": "17 个位置每块 8 个槽且不共享",
+    "pass": "三块，尾部七槽空闲"
+  },
+  {
+    "id": "collective",
+    "outcome": "画出集合通信的数据归属，比较拓扑与消息量",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "运行时"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "dma",
+      "reduce"
+    ],
+    "track": "infra",
+    "unit": 12,
+    "reading": {
+      "object": "NCCL_Collectives.html.txt",
+      "location": "AllReduce"
+    },
+    "objects": [
+      "NCCL_Collectives.html.txt"
+    ],
+    "assessment": "两个设备分别持有 [1,2] 和 [3,4]",
+    "pass": "求和后两边都是 [4,6]"
+  },
+  {
+    "id": "distributed",
+    "outcome": "追踪梯度桶就绪和归约重叠，检查跨设备一致性",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "计算框架"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "backward",
+      "collective"
+    ],
+    "track": "infra",
+    "unit": 12,
+    "reading": {
+      "object": "PT_DDP.html.txt",
+      "location": "Gradient"
+    },
+    "objects": [
+      "PT_DDP.html.txt"
+    ],
+    "assessment": "最后一个梯度延迟就绪",
+    "pass": "标出对应桶的等待与其他桶可能重叠的区间"
+  },
+  {
+    "id": "profile",
+    "outcome": "分离启动、传输、计算和等待，比较不同瓶颈假设",
+    "dimensions": {
+      "field": [
+        "AI 计算基础设施"
+      ],
+      "layer": [
+        "计算框架"
+      ],
+      "problem": [
+        "软件如何利用硬件"
+      ],
+      "depth": [
+        "工程实现"
+      ]
+    },
+    "requires": [
+      "dispatch",
+      "kv",
+      "roofline"
+    ],
+    "track": "infra",
+    "unit": 12,
+    "reading": {
+      "object": "ProfilingGuide.pdf",
+      "location": "Sections"
+    },
+    "objects": [
+      "ProfilingGuide.pdf"
+    ],
+    "assessment": "比较开启和关闭采样的运行",
+    "pass": "记录基线、输入和测量开销"
+  },
+  {
+    "id": "paper",
+    "outcome": "重建论文图表并检查输入、基线与反例",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "depth": [
+        "创新研究"
+      ]
+    },
+    "requires": [
+      "compare",
+      "roofline"
+    ],
+    "track": "arch",
+    "unit": 13,
+    "reading": {
+      "object": "roof.pdf",
+      "location": "Bounds"
+    },
+    "objects": [
+      "roof.pdf"
+    ],
+    "assessment": "换用不同流量口径重画点",
+    "pass": "同时改变强度和对应带宽，保留单位"
+  },
+  {
+    "id": "experiment",
+    "outcome": "固定配置对比调度或存储设计，量化吞吐、延迟和代价",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "depth": [
+        "创新研究"
+      ]
+    },
+    "requires": [
+      "paper",
+      "verify",
+      "alloc"
+    ],
+    "track": "arch",
+    "unit": 13,
+    "reading": {
+      "object": "ProfilingGuide.pdf",
+      "location": "Metrics"
+    },
+    "objects": [
+      "ProfilingGuide.pdf"
+    ],
+    "assessment": "把分组数翻倍",
+    "pass": "控制其余因素，给出归因失败的条件"
+  },
+  {
+    "id": "codesign",
+    "outcome": "联合修改程序与开源硬件，做消融实验，提出可证伪的新问题",
+    "dimensions": {
+      "field": [
+        "计算机体系结构"
+      ],
+      "layer": [
+        "微体系结构"
+      ],
+      "problem": [
+        "如何验证正确性和效率"
+      ],
+      "depth": [
+        "创新研究"
+      ]
+    },
+    "requires": [
+      "experiment",
+      "profile",
+      "dsl"
+    ],
+    "track": "arch",
+    "unit": 13,
+    "reading": {
+      "object": "vortex.pdf",
+      "location": "Evaluation"
+    },
+    "objects": [
+      "vortex.pdf"
+    ],
+    "assessment": "联合改变分块与存储容量",
+    "pass": "对照原始、仅软件、仅硬件和联合四组"
   }
 ]

@@ -414,5 +414,1130 @@
     "decision": "investigate",
     "reason": "尚未从软件片段逐拍追踪到指定 RTL 配置。",
     "next": "固定配置、生成指令和波形，核对 fragment 到 PE 的映射。"
+  },
+  {
+    "id": "check-job",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "job"
+    ],
+    "findings": [
+      "surface"
+    ],
+    "needs": [
+      "task-job"
+    ],
+    "reason": "一帧画面中，CPU 和 GPU 分别处理哪些工作？ 验收时要求用旧地图和操作记录解释新地图以及显示结果的来源。"
+  },
+  {
+    "id": "check-host",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "host"
+    ],
+    "findings": [
+      "cpu-gpu"
+    ],
+    "needs": [
+      "task-host"
+    ],
+    "reason": "一帧画面中，CPU 和 GPU 分别处理哪些工作？ 验收时要求说清程序如何把一批独立结果交给设备并使用结果。"
+  },
+  {
+    "id": "read-index",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "index"
+    ],
+    "findings": [
+      "array"
+    ],
+    "needs": [
+      "task-index"
+    ],
+    "reason": "编号用于定位同一格及邻居，先从列表取值再进入空间。"
+  },
+  {
+    "id": "check-face",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "face"
+    ],
+    "findings": [
+      "surface"
+    ],
+    "needs": [
+      "task-face"
+    ],
+    "reason": "移除一块，哪些面的状态会变化？ 验收时要求由格子和六邻居推算表面变化并列出受影响位置。"
+  },
+  {
+    "id": "check-depend",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "depend"
+    ],
+    "findings": [
+      "race"
+    ],
+    "needs": [
+      "task-depend"
+    ],
+    "reason": "两项工作交换先后会改变结果吗？ 验收时要求用读写集合识别真依赖、覆盖冲突和可共享的只读输入。"
+  },
+  {
+    "id": "check-snapshot",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "snapshot"
+    ],
+    "findings": [
+      "surface"
+    ],
+    "needs": [
+      "task-snapshot"
+    ],
+    "reason": "两项工作交换先后会改变结果吗？ 验收时要求把旧输入和新输出分开，给出并行更新的正确条件。"
+  },
+  {
+    "id": "check-map",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "map"
+    ],
+    "findings": [
+      "active"
+    ],
+    "needs": [
+      "task-map"
+    ],
+    "reason": "八个输入各自更新和合成一个总数，分工有什么区别？ 验收时要求把同一规则应用到互不覆盖的位置，写出一项需要的输入。"
+  },
+  {
+    "id": "check-reduce",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "reduce"
+    ],
+    "findings": [
+      "work"
+    ],
+    "needs": [
+      "task-reduce"
+    ],
+    "reason": "八个输入各自更新和合成一个总数，分工有什么区别？ 验收时要求为任意个小整数画出不漏项的求和树并数操作。"
+  },
+  {
+    "id": "check-span",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "span"
+    ],
+    "findings": [
+      "work"
+    ],
+    "needs": [
+      "task-span"
+    ],
+    "reason": "有四个加法器，为什么七次加法至少还要三轮？ 验收时要求数出总工作量和最长依赖链的操作数。"
+  },
+  {
+    "id": "check-bound",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "bound"
+    ],
+    "findings": [
+      "work"
+    ],
+    "needs": [
+      "task-bound"
+    ],
+    "reason": "有四个加法器，为什么七次加法至少还要三轮？ 验收时要求用工作量和最长链给出时间下界，再画合法排程检验。"
+  },
+  {
+    "id": "check-latency",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "latency"
+    ],
+    "findings": [
+      "service"
+    ],
+    "needs": [
+      "task-latency"
+    ],
+    "reason": "为什么第一项更晚完成，整批结果却能更早交付？ 验收时要求确定同一项开始和完成的时刻并换算时间。"
+  },
+  {
+    "id": "check-rate",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "rate"
+    ],
+    "findings": [
+      "service"
+    ],
+    "needs": [
+      "task-rate"
+    ],
+    "reason": "为什么第一项更晚完成，整批结果却能更早交付？ 验收时要求推导首项延迟加其余间隔的批量时间并比较方案。"
+  },
+  {
+    "id": "check-resource",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "resource"
+    ],
+    "findings": [
+      "cpu-gpu"
+    ],
+    "needs": [
+      "task-resource"
+    ],
+    "reason": "硬件面积有限时，增加哪些资源才有用？ 验收时要求从工作负载解释为何给不同资源分配预算。"
+  },
+  {
+    "id": "check-supply",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "supply"
+    ],
+    "findings": [
+      "roof"
+    ],
+    "needs": [
+      "task-supply"
+    ],
+    "reason": "硬件面积有限时，增加哪些资源才有用？ 验收时要求从每项需要的输入量估计供数能支持的速度。"
+  },
+  {
+    "id": "check-portion",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "portion"
+    ],
+    "findings": [
+      "fraction"
+    ],
+    "needs": [
+      "task-portion"
+    ],
+    "reason": "局部更新快了二十多倍，为什么完整读回仍要近三毫秒？ 验收时要求固定其余阶段时算出总时间与加速上限。"
+  },
+  {
+    "id": "check-measure",
+    "topic": "workload",
+    "decision": "include",
+    "goals": [
+      "measure"
+    ],
+    "findings": [
+      "device-time"
+    ],
+    "needs": [
+      "task-measure"
+    ],
+    "reason": "局部更新快了二十多倍，为什么完整读回仍要近三毫秒？ 验收时要求核对结果，再从成组记录中计算两个口径的收益并提出对照。"
+  },
+  {
+    "id": "check-signed",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-signed"
+    ],
+    "needs": [
+      "task-signed"
+    ],
+    "decision": "include",
+    "goals": [
+      "signed"
+    ],
+    "reason": "RV32I 加法保留低位，整数比较有有符号和无符号形式。据此安排迁移检查，要求无符号 255 大于 1，补码负一小于 1。"
+  },
+  {
+    "id": "check-pointer",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-pointer"
+    ],
+    "needs": [
+      "task-pointer"
+    ],
+    "decision": "include",
+    "goals": [
+      "pointer"
+    ],
+    "reason": "C 数组内指针加一跨过一个元素。据此安排迁移检查，要求到 108，需仍在合法范围内才能解引用。"
+  },
+  {
+    "id": "check-function",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-function"
+    ],
+    "needs": [
+      "task-function"
+    ],
+    "decision": "include",
+    "goals": [
+      "function"
+    ],
+    "reason": "传入指针值可以通过解引用改变调用方对象。据此安排迁移检查，要求只有后者影响原对象。"
+  },
+  {
+    "id": "check-isa",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-isa"
+    ],
+    "needs": [
+      "task-isa"
+    ],
+    "decision": "include",
+    "goals": [
+      "isa"
+    ],
+    "reason": "RV32I 指令用字段选择操作与寄存器。据此安排迁移检查，要求解释结果方向并核对低 32 位。"
+  },
+  {
+    "id": "check-stack",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-stack"
+    ],
+    "needs": [
+      "task-stack"
+    ],
+    "decision": "include",
+    "goals": [
+      "stack"
+    ],
+    "reason": "嵌套调用必须保留仍需使用的返回信息。据此安排迁移检查，要求回到直接调用者，区分调用约定与指令语义。"
+  },
+  {
+    "id": "check-build",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-build"
+    ],
+    "needs": [
+      "task-build"
+    ],
+    "decision": "include",
+    "goals": [
+      "build"
+    ],
+    "reason": "C 的翻译阶段允许分别处理翻译单元再解析外部引用。据此安排迁移检查，要求区分编译单元成功和最终链接失败的原因。"
+  },
+  {
+    "id": "check-virtual",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-virtual"
+    ],
+    "needs": [
+      "task-virtual"
+    ],
+    "decision": "include",
+    "goals": [
+      "virtual"
+    ],
+    "reason": "进程地址空间提供代码、栈与堆的地址视图。据此安排迁移检查，要求不能仅据数值判定共享物理页。"
+  },
+  {
+    "id": "check-vector",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-vector"
+    ],
+    "needs": [
+      "task-vector"
+    ],
+    "decision": "include",
+    "goals": [
+      "vector"
+    ],
+    "reason": "向量加法和标量乘法逐分量定义。据此安排迁移检查，要求写出各轴位移和终点。"
+  },
+  {
+    "id": "check-angle",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-angle"
+    ],
+    "needs": [
+      "task-angle"
+    ],
+    "decision": "include",
+    "goals": [
+      "angle"
+    ],
+    "reason": "内积诱导长度和非零向量夹角。据此安排迁移检查，要求投影和点积都为零，能说明使用的基。"
+  },
+  {
+    "id": "check-camera",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-camera"
+    ],
+    "needs": [
+      "task-camera"
+    ],
+    "decision": "include",
+    "goals": [
+      "camera"
+    ],
+    "reason": "透视除法使固定尺寸在距离增加时缩小。据此安排迁移检查，要求固定焦距，像长减半。"
+  },
+  {
+    "id": "check-raster",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-raster"
+    ],
+    "needs": [
+      "task-raster"
+    ],
+    "decision": "include",
+    "goals": [
+      "raster"
+    ],
+    "reason": "图元覆盖取决于采样位置与覆盖规则。据此安排迁移检查，要求指明采样点和边界归属规则。"
+  },
+  {
+    "id": "check-sample",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-sample"
+    ],
+    "needs": [
+      "task-sample"
+    ],
+    "decision": "include",
+    "goals": [
+      "sample"
+    ],
+    "reason": "片元着色阶段能计算颜色，深度与混合另有规则。据此安排迁移检查，要求给出深度比较、写使能与先后假设再判断结果。"
+  },
+  {
+    "id": "check-evolve",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-evolve"
+    ],
+    "needs": [
+      "task-evolve"
+    ],
+    "decision": "include",
+    "goals": [
+      "evolve"
+    ],
+    "reason": "统一着色架构可为不同着色阶段分配可编程资源。据此安排迁移检查，要求比较顶点与片元工作量，另列光栅化功能。"
+  },
+  {
+    "id": "check-device",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-device"
+    ],
+    "needs": [
+      "task-device"
+    ],
+    "decision": "include",
+    "goals": [
+      "device"
+    ],
+    "reason": "执行空间限定符约束代码在哪执行。据此安排迁移检查，要求区分谁发起调用和谁运行函数体。"
+  },
+  {
+    "id": "check-copy",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-copy"
+    ],
+    "needs": [
+      "task-copy"
+    ],
+    "decision": "include",
+    "goals": [
+      "copy"
+    ],
+    "reason": "vectorAdd 分开准备输入、执行、读回输出。据此安排迁移检查，要求主机原缓冲区没有自动取得新结果。"
+  },
+  {
+    "id": "check-launch",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-launch"
+    ],
+    "needs": [
+      "task-launch"
+    ],
+    "decision": "include",
+    "goals": [
+      "launch"
+    ],
+    "reason": "样例用全局编号和上界条件处理尾块。据此安排迁移检查，要求8 块，21 个多余编号受保护。"
+  },
+  {
+    "id": "check-stream",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-stream"
+    ],
+    "needs": [
+      "task-stream"
+    ],
+    "decision": "include",
+    "goals": [
+      "stream"
+    ],
+    "reason": "流规定顺序，跨流依赖可用事件建立。据此安排迁移检查，要求在生产后记录事件，消费前等待并说明重叠条件。"
+  },
+  {
+    "id": "check-mask",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-mask"
+    ],
+    "needs": [
+      "task-mask"
+    ],
+    "decision": "include",
+    "goals": [
+      "mask"
+    ],
+    "reason": "分支可改变当前参与操作的线程集合。据此安排迁移检查，要求逐分支列参与线程，不假定隐式锁步同步。"
+  },
+  {
+    "id": "check-issue",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-issue"
+    ],
+    "needs": [
+      "task-issue"
+    ],
+    "decision": "include",
+    "goals": [
+      "issue"
+    ],
+    "reason": "Volta SM 由调度器从可用线程组发射操作。据此安排迁移检查，要求指出另一个组还需操作数就绪与资源可用。"
+  },
+  {
+    "id": "check-occupancy",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-occupancy"
+    ],
+    "needs": [
+      "task-occupancy"
+    ],
+    "decision": "include",
+    "goals": [
+      "occupancy"
+    ],
+    "reason": "每块资源需求限制同时驻留的块数。据此安排迁移检查，要求只看这一项上界为两块，再核查其他约束。"
+  },
+  {
+    "id": "check-barrier",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-barrier"
+    ],
+    "needs": [
+      "task-barrier"
+    ],
+    "decision": "include",
+    "goals": [
+      "barrier"
+    ],
+    "reason": "同步关系决定何时其他执行者可观察到写入。据此安排迁移检查，要求说明不一致参与的问题并把屏障移至共同路径。"
+  },
+  {
+    "id": "check-cache",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-cache"
+    ],
+    "needs": [
+      "task-cache"
+    ],
+    "decision": "include",
+    "goals": [
+      "cache"
+    ],
+    "reason": "缓存组与标记决定候选命中位置。据此安排迁移检查，要求列出逐次替换及命中情况。"
+  },
+  {
+    "id": "check-bank",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-bank"
+    ],
+    "needs": [
+      "task-bank"
+    ],
+    "decision": "include",
+    "goals": [
+      "bank"
+    ],
+    "reason": "共享存储不同地址落到同一组可能产生冲突。据此安排迁移检查，要求注明字宽、组数和映射条件。"
+  },
+  {
+    "id": "check-dram",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-dram"
+    ],
+    "needs": [
+      "task-dram"
+    ],
+    "decision": "include",
+    "goals": [
+      "dram"
+    ],
+    "reason": "Ramulator 分离行策略与请求调度。据此安排迁移检查，要求跟踪开放行和命中，说明控制器可能重排。"
+  },
+  {
+    "id": "check-paging",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-paging"
+    ],
+    "needs": [
+      "task-paging"
+    ],
+    "decision": "include",
+    "goals": [
+      "paging"
+    ],
+    "reason": "分页以页号查找并保留页内偏移。据此安排迁移检查，要求虚页 1 偏移 3，物理页仍待映射。"
+  },
+  {
+    "id": "check-dma",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-dma"
+    ],
+    "needs": [
+      "task-dma"
+    ],
+    "decision": "include",
+    "goals": [
+      "dma"
+    ],
+    "reason": "设备可以通过 DMA 搬运数据。据此安排迁移检查，要求区分设置、搬运、完成通知及缓冲区寿命。"
+  },
+  {
+    "id": "check-unified",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-unified"
+    ],
+    "needs": [
+      "task-unified"
+    ],
+    "decision": "include",
+    "goals": [
+      "unified"
+    ],
+    "reason": "统一地址视图下数据驻留与迁移仍影响性能。据此安排迁移检查，要求提出记录迁移与预取对照，限定平台。"
+  },
+  {
+    "id": "check-cost",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-cost"
+    ],
+    "needs": [
+      "task-cost"
+    ],
+    "decision": "include",
+    "goals": [
+      "cost"
+    ],
+    "reason": "递推式能分开子问题数量和合并代价。据此安排迁移检查，要求导出 N log N 并解释小输入常数。"
+  },
+  {
+    "id": "check-scan",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-scan"
+    ],
+    "needs": [
+      "task-scan"
+    ],
+    "decision": "include",
+    "goals": [
+      "scan"
+    ],
+    "reason": "包含式与排除式扫描对当前元素处理不同。据此安排迁移检查，要求结果 [0,2,3]，说明单位元。"
+  },
+  {
+    "id": "check-sparse",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-sparse"
+    ],
+    "needs": [
+      "task-sparse"
+    ],
+    "decision": "include",
+    "goals": [
+      "sparse"
+    ],
+    "reason": "按行压缩可由前缀偏移定位非零元素范围。据此安排迁移检查，要求偏移 [0,2,2,5]，标出空行。"
+  },
+  {
+    "id": "check-gate",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-gate"
+    ],
+    "needs": [
+      "task-gate"
+    ],
+    "decision": "include",
+    "goals": [
+      "gate"
+    ],
+    "reason": "组合逻辑输出取决于当前输入。据此安排迁移检查，要求真值表覆盖八种输入及进位。"
+  },
+  {
+    "id": "check-edge",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-edge"
+    ],
+    "needs": [
+      "task-edge"
+    ],
+    "decision": "include",
+    "goals": [
+      "edge"
+    ],
+    "reason": "采样边沿具有建立和保持条件。据此安排迁移检查，要求指出时序违例，不能指定可靠结果。"
+  },
+  {
+    "id": "check-fsm",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-fsm"
+    ],
+    "needs": [
+      "task-fsm"
+    ],
+    "decision": "include",
+    "goals": [
+      "fsm"
+    ],
+    "reason": "下一状态由当前状态和输入决定。据此安排迁移检查，要求列出三条正常转移与非法态恢复。"
+  },
+  {
+    "id": "check-fifo",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-fifo"
+    ],
+    "needs": [
+      "task-fifo"
+    ],
+    "decision": "include",
+    "goals": [
+      "fifo"
+    ],
+    "reason": "队列接收与输出依赖握手和占用。据此安排迁移检查，要求对照两种接收策略，逐拍核查顺序。"
+  },
+  {
+    "id": "check-arb",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-arb"
+    ],
+    "needs": [
+      "task-arb"
+    ],
+    "decision": "include",
+    "goals": [
+      "arb"
+    ],
+    "reason": "异步竞争需要仲裁，公平性须另行检查。据此安排迁移检查，要求举出低优先饥饿并比较轮询。"
+  },
+  {
+    "id": "check-front",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-front"
+    ],
+    "needs": [
+      "task-front"
+    ],
+    "decision": "include",
+    "goals": [
+      "front"
+    ],
+    "reason": "Vortex 论文图 5 在取指阶段选择执行组。据此安排迁移检查，要求区分论文描述与当前配置的实现。"
+  },
+  {
+    "id": "check-score",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-score"
+    ],
+    "needs": [
+      "task-score"
+    ],
+    "decision": "include",
+    "goals": [
+      "score"
+    ],
+    "reason": "Vortex 记分牌同时考虑数据风险和功能单元阻塞。据此安排迁移检查，要求指出不可发射区间和解除条件。"
+  },
+  {
+    "id": "check-ports",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-ports"
+    ],
+    "needs": [
+      "task-ports"
+    ],
+    "decision": "include",
+    "goals": [
+      "ports"
+    ],
+    "reason": "Vortex 操作数路径考虑分组冲突造成的停顿。据此安排迁移检查，要求列出所需读取拍数并核对实际分组。"
+  },
+  {
+    "id": "check-fabric",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-fabric"
+    ],
+    "needs": [
+      "task-fabric"
+    ],
+    "decision": "include",
+    "goals": [
+      "fabric"
+    ],
+    "reason": "共享存储请求需路由到相应处理位置。据此安排迁移检查，要求追踪请求标识或顺序保障机制。"
+  },
+  {
+    "id": "check-verify",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-verify"
+    ],
+    "needs": [
+      "task-verify"
+    ],
+    "decision": "include",
+    "goals": [
+      "verify"
+    ],
+    "reason": "论文的基准结果与本地配置存在独立验证需求。据此安排迁移检查，要求找出第一条偏离参考结果的指令。"
+  },
+  {
+    "id": "check-ir",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-ir"
+    ],
+    "needs": [
+      "task-ir"
+    ],
+    "decision": "include",
+    "goals": [
+      "ir"
+    ],
+    "reason": "LLVM 的 phi 根据前驱选择传入值。据此安排迁移检查，要求写出汇合值和对应前驱。"
+  },
+  {
+    "id": "check-lower",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-lower"
+    ],
+    "needs": [
+      "task-lower"
+    ],
+    "decision": "include",
+    "goals": [
+      "lower"
+    ],
+    "reason": "Toy 教程将部分高层操作降低到循环和存储访问。据此安排迁移检查，要求核对循环界和转置后的地址。"
+  },
+  {
+    "id": "check-opt",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-opt"
+    ],
+    "needs": [
+      "task-opt"
+    ],
+    "decision": "include",
+    "goals": [
+      "opt"
+    ],
+    "reason": "可能别名限制读写重排。据此安排迁移检查，要求构造一个重排后结果改变的例子。"
+  },
+  {
+    "id": "check-alloc",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-alloc"
+    ],
+    "needs": [
+      "task-alloc"
+    ],
+    "decision": "include",
+    "goals": [
+      "alloc"
+    ],
+    "reason": "每线程寄存器需求与驻留资源有关。据此安排迁移检查，要求同时收集溢出、寄存器、驻留和时间。"
+  },
+  {
+    "id": "check-dsl",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-dsl"
+    ],
+    "needs": [
+      "task-dsl"
+    ],
+    "decision": "include",
+    "goals": [
+      "dsl"
+    ],
+    "reason": "Triton 示例以程序块编号确定矩阵区域。据此安排迁移检查，要求重画输出块次序并检查尾块。"
+  },
+  {
+    "id": "check-prob",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-prob"
+    ],
+    "needs": [
+      "task-prob"
+    ],
+    "decision": "include",
+    "goals": [
+      "prob"
+    ],
+    "reason": "离散分布的期望按概率加权。据此安排迁移检查，要求均值 2，方差 4。"
+  },
+  {
+    "id": "check-softmax",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-softmax"
+    ],
+    "needs": [
+      "task-softmax"
+    ],
+    "decision": "include",
+    "goals": [
+      "softmax"
+    ],
+    "reason": "注意力使用按行归一化的指数权重。据此安排迁移检查，要求约去公共指数因子，说明有限精度风险。"
+  },
+  {
+    "id": "check-grad",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-grad"
+    ],
+    "needs": [
+      "task-grad"
+    ],
+    "decision": "include",
+    "goals": [
+      "grad"
+    ],
+    "reason": "多元微分通过链式法则组合。据此安排迁移检查，要求结果 12 并用差商复核。"
+  },
+  {
+    "id": "check-backward",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-backward"
+    ],
+    "needs": [
+      "task-backward"
+    ],
+    "decision": "include",
+    "goals": [
+      "backward"
+    ],
+    "reason": "反向模式沿计算图累积贡献。据此安排迁移检查，要求把不同路径贡献相加，写出保存值。"
+  },
+  {
+    "id": "check-async",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-async"
+    ],
+    "needs": [
+      "task-async"
+    ],
+    "decision": "include",
+    "goals": [
+      "async"
+    ],
+    "reason": "FlashAttention 3 利用 Hopper 异步执行重叠部分工作。据此安排迁移检查，要求指出生产者覆盖仍在消费的数据的条件。"
+  },
+  {
+    "id": "check-quant",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-quant"
+    ],
+    "needs": [
+      "task-quant"
+    ],
+    "decision": "include",
+    "goals": [
+      "quant"
+    ],
+    "reason": "量化以整数、尺度和零点近似实数。据此安排迁移检查，要求重建值 1，说明截断边界。"
+  },
+  {
+    "id": "check-dispatch",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-dispatch"
+    ],
+    "needs": [
+      "task-dispatch"
+    ],
+    "decision": "include",
+    "goals": [
+      "dispatch"
+    ],
+    "reason": "PyTorch CUDA 操作的发起与设备完成可以分离。据此安排迁移检查，要求解释差异并标出同步位置。"
+  },
+  {
+    "id": "check-kv",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-kv"
+    ],
+    "needs": [
+      "task-kv"
+    ],
+    "decision": "include",
+    "goals": [
+      "kv"
+    ],
+    "reason": "PagedAttention 把逻辑序列分成块并维护映射。据此安排迁移检查，要求三块，尾部七槽空闲。"
+  },
+  {
+    "id": "check-collective",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-collective"
+    ],
+    "needs": [
+      "task-collective"
+    ],
+    "decision": "include",
+    "goals": [
+      "collective"
+    ],
+    "reason": "AllReduce 让参与者取得相同的归约结果。据此安排迁移检查，要求求和后两边都是 [4,6]。"
+  },
+  {
+    "id": "check-distributed",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-distributed"
+    ],
+    "needs": [
+      "task-distributed"
+    ],
+    "decision": "include",
+    "goals": [
+      "distributed"
+    ],
+    "reason": "DDP 按桶组织梯度归约。据此安排迁移检查，要求标出对应桶的等待与其他桶可能重叠的区间。"
+  },
+  {
+    "id": "check-profile",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-profile"
+    ],
+    "needs": [
+      "task-profile"
+    ],
+    "decision": "include",
+    "goals": [
+      "profile"
+    ],
+    "reason": "指标采集范围与重放会影响观察结果。据此安排迁移检查，要求记录基线、输入和测量开销。"
+  },
+  {
+    "id": "check-paper",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-paper"
+    ],
+    "needs": [
+      "task-paper"
+    ],
+    "decision": "include",
+    "goals": [
+      "paper"
+    ],
+    "reason": "Roofline 的上界依赖于所选存储边界。据此安排迁移检查，要求同时改变强度和对应带宽，保留单位。"
+  },
+  {
+    "id": "check-experiment",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-experiment"
+    ],
+    "needs": [
+      "task-experiment"
+    ],
+    "decision": "include",
+    "goals": [
+      "experiment"
+    ],
+    "reason": "性能指标需要绑定实验条件才可比较。据此安排迁移检查，要求控制其余因素，给出归因失败的条件。"
+  },
+  {
+    "id": "check-codesign",
+    "topic": "architecture-program",
+    "findings": [
+      "basis-codesign"
+    ],
+    "needs": [
+      "task-codesign"
+    ],
+    "decision": "include",
+    "goals": [
+      "codesign"
+    ],
+    "reason": "开放实现使软件分工和硬件配置可以共同研究。据此安排迁移检查，要求对照原始、仅软件、仅硬件和联合四组。"
   }
 ]

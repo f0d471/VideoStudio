@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {applicable} from './rules.mjs';
@@ -30,7 +31,10 @@ export function inspect(context,rows,before){
   const current=draft(rows), prior=before===undefined?null:draft(before);
   const findings=[];
   const add=(id,level,reason)=>findings.push({id,level,reason});
-  const gpu=rules.some(r=>r.id==='GPU-ZH-001'&&r.level==='强制约束');
+  const path=context.course&&new URL('../courses/'+context.course+'/terms.json',import.meta.url);
+  const terms=path&&existsSync(path)?JSON.parse(readFileSync(path,'utf8')):{};
+  const exclusions=rules.filter(r=>r.level==='强制约束').flatMap(r=>
+    (terms[r.id]??[]).map(term=>[r.id,term]));
   if(prior){
     for(const id of prior.keys()) if(!current.has(id)) add(id,'复核','段落删除或改名');
     const shared=m=>[...m.keys()].filter(k=>prior.has(k)&&current.has(k));
@@ -39,7 +43,7 @@ export function inspect(context,rows,before){
   for(const r of rows){
     const {id,kind,text:line}=r;
     if(kind==='original'){
-      if(gpu&&line.includes('算账')) add(id,'阻断','GPU-ZH-001 算账');
+      for(const [rule,term] of exclusions) if(line.includes(term)) add(id,'阻断',rule+' '+term);
       for(const [label,re] of cues) if(re.test(line)) add(id,'提示',label);
     }
     if(!prior) continue;

@@ -4,12 +4,12 @@
 
 ## 复现环境
 
-在仓库根目录的 PowerShell 7 启动。复用了第二轮 Python 3.12 的 moderngl 5.12、glcontext 3.3.0、numpy 2.2.6 和 pillow 11.3 环境，实际版本以本机导入为准。需要 Windows 微软雅黑和 Consolas、OpenGL 4.3、FFmpeg 与 ffprobe、NVENC、Node 24。图形上下文是 Intel RaptorLake-S Mobile，计算另用 GeForce RTX 4060 Laptop，驱动 616.87。保留配音缓存即可离线重建。审片目录为本机输出，Git 不收录媒体。首次配置可参照[前轮环境](../film02/README.md)。
+在仓库根目录的 PowerShell 7 启动。使用共享 Python 3.12 的 moderngl 5.12、glcontext 3.3.0、numpy 2.2.6 和 pillow 11.3 环境，实际版本以本机导入为准。需要 Windows 微软雅黑和 Consolas、OpenGL 4.3、FFmpeg 与 ffprobe、NVENC、Node 24。图形上下文是 Intel RaptorLake-S Mobile，计算另用 GeForce RTX 4060 Laptop，驱动 616.87。保留配音缓存即可离线重建。审片目录为本机输出，Git 不收录媒体。首次配置可参照[前轮环境](../film02/README.md)。
 
 ~~~powershell
-New-Item -ItemType Directory -Force out/round3/voice | Out-Null
-$env:UV_CACHE_DIR="$pwd/out/round2/cache"
-$env:PYTHONPATH="$pwd/out/round2/lib"
+New-Item -ItemType Directory -Force assets/voice/round3,out/round3 | Out-Null
+$env:UV_CACHE_DIR="$pwd/.runtime/uv"
+$env:PYTHONPATH="$pwd/.runtime/lib"
 $py=uv python find 3.12
 Set-Location courses/gpu/research/film03
 node ../../../../tools/language.mjs script.txt
@@ -30,7 +30,7 @@ cuda.py 由 CUDA Driver API 加载手写 reduce.ptx，一块 32 线程。lab.py 
 
 ## 制作
 
-script.txt 中斜线切成独立的配音句。只有本轮已获许可的旁白缺少录音时，才使用 WSL 中的 edge-tts 7.3.1 在线重建。后续新稿不沿用本次授权。voice.py 仅用讲稿片段合成，输出在 out/round3/voice。相同文本使用本地缓存，远程合成声音可能改变。
+script.txt 中斜线切成独立的配音句。只有本轮已获许可的旁白缺少录音时，才使用 WSL 中的 edge-tts 7.3.1 在线重建。后续新稿不沿用本次授权。voice.py 仅用讲稿片段合成，输出在 assets/voice/round3。相同文本使用本地缓存，远程合成声音可能改变。
 
 ~~~powershell
 wsl -e bash -c 'PYTHONPATH=~/pylibs/tts python3 voice.py'

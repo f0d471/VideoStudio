@@ -1,0 +1,10 @@
+{
+  "commit": "eec98f0783e6ee7eb25775c87fb9792439464f27",
+  "deps": {
+    "third_party/cocogfx": "b1befdb36df8af7ac9e2c96acaf81957aab5d107",
+    "third_party/cvfpu": "79e453139072df42c9ec8f697132ba485d74e23d",
+    "third_party/hardfloat": "aaf5736dffa521603b681fd5853760c671446c85",
+    "third_party/ramulator": "e62c84a6f0e06566ba6e182d308434b4532068a5",
+    "third_party/softfloat": "b51ef8f3201669b2288104c28546fc72532a1ea4"
+  }
+}

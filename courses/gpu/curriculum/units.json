@@ -1,0 +1,229 @@
+[
+  {
+    "id": "u01",
+    "name": "计算与并行处理",
+    "question": "移走一个方块，哪些工作值得交给 GPU？",
+    "evidence": "单格更新、八项归约与两个计时范围的综合判读",
+    "sequence": "从一次操作辨认分工，再由读写关系推到时间和硬件限制。",
+    "goals": [
+      "job",
+      "host",
+      "index",
+      "face",
+      "depend",
+      "snapshot",
+      "map",
+      "reduce",
+      "span",
+      "bound",
+      "latency",
+      "rate",
+      "resource",
+      "supply",
+      "portion",
+      "measure"
+    ]
+  },
+  {
+    "id": "u02",
+    "name": "程序、地址与机器指令",
+    "question": "一条赋值怎样改动存储器？",
+    "mechanism": "沿数组更新追到一个地址和 RV32I 的加载、运算、写回，解释分支和调用。",
+    "evidence": "给出带偏移的短循环，标出每次访问、分支与返回值。",
+    "sequence": "对照 C 数组和 Python 列表，单独介绍连续存放的定宽数组。只在明确的实现里计算字节偏移。",
+    "goals": [
+      "binary",
+      "signed",
+      "layout",
+      "pointer",
+      "function",
+      "isa",
+      "stack",
+      "build",
+      "virtual"
+    ]
+  },
+  {
+    "id": "u03",
+    "name": "图形计算与GPU演进",
+    "question": "移动相机时，屏幕上每个像素的颜色如何确定？",
+    "mechanism": "在同一方块上跟踪顶点、片元和深度，再比较专用处理和共享计算资源。",
+    "evidence": "手算三角形覆盖和遮挡，更换场景解释哪个阶段工作变多。",
+    "sequence": "按坐标、观察、投影、采样、着色、架构演进分专题。固定相机与第三人称切换共用坐标和同一顶点。",
+    "goals": [
+      "vector",
+      "pair",
+      "parallel",
+      "angle",
+      "matrix",
+      "geom",
+      "camera",
+      "raster",
+      "sample",
+      "evolve"
+    ]
+  },
+  {
+    "id": "u04",
+    "name": "GPU程序与执行空间",
+    "question": "怎样让每个位置只被处理一次？",
+    "mechanism": "从八项亮度扩展到非整块向量和二维图像，追踪一次主机调用。",
+    "evidence": "为 1003 个元素选择网格，解释空余线程、边界和回读时机。",
+    "sequence": "先写逐项规则，再决定编号与尾部保护。最后观察一次启动和错误报告。",
+    "goals": [
+      "thread",
+      "device",
+      "copy",
+      "launch",
+      "stream"
+    ]
+  },
+  {
+    "id": "u05",
+    "name": "GPU执行组织",
+    "question": "等待数据时，处理器还能做什么？",
+    "mechanism": "追踪一组线程分支、等待、就绪和再次发射，区分逻辑分组与物理资源。",
+    "evidence": "对一段分支程序标活动集合，推算给定资源约束下的驻留上限。",
+    "sequence": "用同一段代码比较分支分布，改变寄存器与共享存储需求。分别检查合法性和性能。",
+    "goals": [
+      "warp",
+      "mask",
+      "issue",
+      "occupancy",
+      "barrier"
+    ]
+  },
+  {
+    "id": "u06",
+    "name": "存储体系与数据移动",
+    "question": "同样多的元素为何产生不同流量？",
+    "mechanism": "沿线程请求追踪地址区段、缓存、共享存储、互连、显存与传输。",
+    "evidence": "比较连续、跨步和转置访问，给出可验证的请求数预测。",
+    "sequence": "将计算结果固定，分别改变地址排列、重用距离和工作集。只在已核实的架构上代入参数。",
+    "goals": [
+      "cache",
+      "coalesce",
+      "bank",
+      "dram",
+      "paging",
+      "dma",
+      "unified"
+    ]
+  },
+  {
+    "id": "u07",
+    "name": "并行算法与性能工程",
+    "question": "怎样改变算法和布局来减少等待？",
+    "mechanism": "从规约扩展到扫描、压缩、稀疏索引和分块，比较运算强度与测量。",
+    "evidence": "实现两种等价分工，预先写出流量预测并用重复测量解释偏差。",
+    "sequence": "先选参考答案与输入族，保留反例。每个性能结论必须说明层级和时间范围。",
+    "goals": [
+      "cost",
+      "scan",
+      "sparse",
+      "tile",
+      "codegen",
+      "kernel",
+      "timing",
+      "schedule",
+      "roofline",
+      "compare"
+    ]
+  },
+  {
+    "id": "u08",
+    "name": "数字逻辑与数据通路",
+    "question": "一次加法怎样变成有时序约束的状态更新？",
+    "mechanism": "从真值表到加法、选择、使能、时钟、流水和反压，在 RTL 中核对每拍。",
+    "evidence": "修改队列深度和流水级数，给出波形、断言和边界测试。",
+    "sequence": "先建组合逻辑，再引入状态和时钟。分别度量关键路径、延迟与启动间隔。",
+    "goals": [
+      "gate",
+      "logic",
+      "edge",
+      "fsm",
+      "pipeline",
+      "fifo",
+      "arb",
+      "precision",
+      "fma"
+    ]
+  },
+  {
+    "id": "u09",
+    "name": "GPU微体系结构与验证",
+    "question": "怎样沿真实工程找到一条指令的硬件路径？",
+    "mechanism": "以固定配置的 Vortex 为对象，从提交结果反查取指、译码、发射和写回。",
+    "evidence": "给出有配置和版本的指令到 RTL 轨迹，修改一处资源并验证结果与代价。",
+    "sequence": "同一任务在软件参考与仿真器上交叉核对。找不到映射的地方保留未证实状态。",
+    "goals": [
+      "front",
+      "score",
+      "ports",
+      "fabric",
+      "verify",
+      "tensor"
+    ]
+  },
+  {
+    "id": "u10",
+    "name": "编译器与算子生成",
+    "question": "源码中的选择如何影响指令和硬件资源？",
+    "mechanism": "对同一内核依次观察高层算子、IR、PTX、反汇编和运行指标。",
+    "evidence": "改变一个编译参数，核对寄存器、溢出、驻留和耗时的变化。",
+    "sequence": "分开讨论语义合法性和成本。比较两条编译路径，避免将不同实现误拼成同一次编译。",
+    "goals": [
+      "ir",
+      "lower",
+      "opt",
+      "alloc",
+      "dsl"
+    ]
+  },
+  {
+    "id": "u11",
+    "name": "神经网络计算与加速",
+    "question": "为什么模型会反复调用矩阵与归约？",
+    "mechanism": "从输入特征到线性层、激活、梯度、注意力及低精度计算。",
+    "evidence": "手算小型注意力，对照朴素与分块实现的误差和中间存储。",
+    "sequence": "推导和代码共用一组小数表，再扩大规模。明确数学相等、浮点误差和性能三种判据。",
+    "goals": [
+      "projection",
+      "prob",
+      "softmax",
+      "grad",
+      "backward",
+      "attention",
+      "async",
+      "quant"
+    ]
+  },
+  {
+    "id": "u12",
+    "name": "AI系统与多GPU",
+    "question": "一次模型执行的时间和空间如何分摊？",
+    "mechanism": "从 PyTorch 调用追踪显存驻留、KV 缓存、分块分配、通信和计算。",
+    "evidence": "为给定批次估算容量和通信量，比较实测与理论。",
+    "sequence": "只研究执行系统。用小模型和可检查轨迹替代无法核查的生产服务数据。",
+    "goals": [
+      "dispatch",
+      "kv",
+      "collective",
+      "distributed",
+      "profile"
+    ]
+  },
+  {
+    "id": "u13",
+    "name": "体系结构研究与协同设计",
+    "question": "如何证明一项改动值得采用？",
+    "mechanism": "从论文复现与失败反例进入软硬件联合设计。",
+    "evidence": "提交基线、改动、正确性证据、成本、复现实验和不适用条件。",
+    "sequence": "可选题目包括游戏局部更新与 AI 分块。一次只改变可识别的因素。",
+    "goals": [
+      "paper",
+      "experiment",
+      "codesign"
+    ]
+  }
+]

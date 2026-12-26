@@ -1,0 +1,723 @@
+{
+  "NVIDIA_Ada_AD102_Whitepaper.pdf": {
+    "path": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf",
+    "bytes": 3856537,
+    "sha256": "7cbe859bf7e63e16921536042fef24788968667c967529427099e97be0805ed1",
+    "title": "NVIDIA_Ada_AD102_Whitepaper",
+    "url": ""
+  },
+  "NVIDIA_Ampere_GA100_Whitepaper.pdf": {
+    "path": "01_nvidia_whitepapers/NVIDIA_Ampere_GA100_Whitepaper.pdf",
+    "bytes": 7979890,
+    "sha256": "3a800ad7668ec37037fa5870a8e3bb681b75f19668b3d11492ab9b0da0d58815",
+    "title": "NVIDIA_Ampere_GA100_Whitepaper",
+    "url": ""
+  },
+  "NVIDIA_Fermi_GF100_Whitepaper.pdf": {
+    "path": "01_nvidia_whitepapers/NVIDIA_Fermi_GF100_Whitepaper.pdf",
+    "bytes": 876380,
+    "sha256": "dedf055c1dde1841671c6094a7a0ba910a82302fb8db06856eb7f5db4854a797",
+    "title": "NVIDIA_Fermi_GF100_Whitepaper",
+    "url": ""
+  },
+  "NVIDIA_Volta_GV100_Whitepaper.pdf": {
+    "path": "01_nvidia_whitepapers/NVIDIA_Volta_GV100_Whitepaper.pdf",
+    "bytes": 3851922,
+    "sha256": "86ab6ff6b0d8633fc196f709810f20e185769af0698ec9274034119bf3feec8d",
+    "title": "NVIDIA_Volta_GV100_Whitepaper",
+    "url": ""
+  },
+  "CUDA_C_Best_Practices_Guide.pdf": {
+    "path": "02_nvidia_cuda_docs/CUDA_C_Best_Practices_Guide.pdf",
+    "bytes": 2337412,
+    "sha256": "0b9475582ca68e9e7012de555913e28174dac81534eb38ce21ff27abe9826298",
+    "title": "CUDA_C_Best_Practices_Guide",
+    "url": ""
+  },
+  "CUDA_C_Programming_Guide.pdf": {
+    "path": "02_nvidia_cuda_docs/CUDA_C_Programming_Guide.pdf",
+    "bytes": 4660774,
+    "sha256": "d1e2b16bc6ed17df22e0fe0043fea6b095d982e7f7471d89121706ec5b10e71e",
+    "title": "CUDA_C_Programming_Guide",
+    "url": ""
+  },
+  "CUDA_Compiler_Driver_NVCC.pdf": {
+    "path": "02_nvidia_cuda_docs/CUDA_Compiler_Driver_NVCC.pdf",
+    "bytes": 473893,
+    "sha256": "e864343d9a47cf244972fa655d0af25275f9367f74e0eb2556eb8f63b7c287cd",
+    "title": "CUDA_Compiler_Driver_NVCC",
+    "url": ""
+  },
+  "PTX_ISA.pdf": {
+    "path": "02_nvidia_cuda_docs/PTX_ISA.pdf",
+    "bytes": 6405921,
+    "sha256": "212249b2ca4fc95c31c44eb584489d6edbbb8e9cbdd9e42e6a73a3308fab9936",
+    "title": "PTX_ISA",
+    "url": ""
+  },
+  "Hill_Marty_2008_Amdahls_Law_Multicore.pdf": {
+    "path": "03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf",
+    "bytes": 1386511,
+    "sha256": "b3aff524be5ced9b1f9fb84e898b343fdd67942d46cd558929140927288c4e73",
+    "title": "Hill_Marty_2008_Amdahls_Law_Multicore",
+    "url": ""
+  },
+  "US8108625B1_NVIDIA_Shared_Memory_Bank.pdf": {
+    "path": "03_papers_and_patents/US8108625B1_NVIDIA_Shared_Memory_Bank.pdf",
+    "bytes": 2391042,
+    "sha256": "1e25df4f8e2502b819d5363f84fc99eaecf2abeadebd860a364c94b8b905336d",
+    "title": "US8108625B1_NVIDIA_Shared_Memory_Bank",
+    "url": ""
+  },
+  "Williams_Waterman_Patterson_2008_Roofline.pdf": {
+    "path": "03_papers_and_patents/Williams_Waterman_Patterson_2008_Roofline.pdf",
+    "bytes": 2430563,
+    "sha256": "c92f852eed1070b140302114339271dc1a4d6d665814ac9000be6ce06a7d6bcb",
+    "title": "Williams_Waterman_Patterson_2008_Roofline",
+    "url": ""
+  },
+  "Caltech_CS179_2020_Lec04_GPU_Memory_Systems.pdf": {
+    "path": "04_university_lectures/Caltech_CS179_2020_Lec04_GPU_Memory_Systems.pdf",
+    "bytes": 7672669,
+    "sha256": "6282f249745b86970808dcf427b04a5d1b3d70ea69e8176fe7ff6b1651fe7e89",
+    "title": "Caltech_CS179_2020_Lec04_GPU_Memory_Systems",
+    "url": ""
+  },
+  "ETH_Mutlu_Fall2025_Lec29a_SIMD.pdf": {
+    "path": "04_university_lectures/ETH_Mutlu_Fall2025_Lec29a_SIMD.pdf",
+    "bytes": 15896363,
+    "sha256": "c4cf49855dd96d5dd433fbc58b163fc1f22f5fa99b622557119d819a91d89d04",
+    "title": "ETH_Mutlu_Fall2025_Lec29a_SIMD",
+    "url": ""
+  },
+  "ETH_Mutlu_Fall2025_Lec29b_GPU.pdf": {
+    "path": "04_university_lectures/ETH_Mutlu_Fall2025_Lec29b_GPU.pdf",
+    "bytes": 15193234,
+    "sha256": "c63a35e666528e57eb988519cdbc32e08025756c2eed697a2f58cdb061c6f2b8",
+    "title": "ETH_Mutlu_Fall2025_Lec29b_GPU",
+    "url": ""
+  },
+  "ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf": {
+    "path": "04_university_lectures/ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf",
+    "bytes": 6832440,
+    "sha256": "25ee041db5505734a076c2ccad3428cedc6ac75b2cce6115e8e18e7d336f3f28",
+    "title": "ETH_Mutlu_Spring2026_Lec20b_GPU_Programming",
+    "url": ""
+  },
+  "ComputeSanitizer.html.txt": {
+    "path": "06_course_references/ComputeSanitizer.html.txt",
+    "bytes": 207478,
+    "sha256": "acf087903ada8211fb86a73eb11a5bbd90fcb840aed3d29332b10aa6be11c35e",
+    "title": "ComputeSanitizer.html",
+    "url": ""
+  },
+  "CUDA_Advanced_Kernels.html.txt": {
+    "path": "06_course_references/CUDA_Advanced_Kernels.html.txt",
+    "bytes": 145518,
+    "sha256": "8d60419ca9b83ffbdb23037d03308940d73ace4ee3a19d4ac355d1ba60b02c2f",
+    "title": "CUDA_Advanced_Kernels.html",
+    "url": ""
+  },
+  "CUDA_Async.html.txt": {
+    "path": "06_course_references/CUDA_Async.html.txt",
+    "bytes": 109749,
+    "sha256": "23ded881b4c59645c22a645208ee98c5b949370224f2493f0d90084757bea881",
+    "title": "CUDA_Async.html",
+    "url": ""
+  },
+  "CUDA_Binary_Utilities.pdf": {
+    "path": "06_course_references/CUDA_Binary_Utilities.pdf",
+    "bytes": 450672,
+    "sha256": "894b5544d61d89296b5c66f73277ccfc77772ab2900d50ca0c61dbb7d2cb4ed2",
+    "title": "CUDA_Binary_Utilities",
+    "url": ""
+  },
+  "CUDA_Graphs.html.txt": {
+    "path": "06_course_references/CUDA_Graphs.html.txt",
+    "bytes": 324672,
+    "sha256": "2860eec1e7dcf3acac0f9a125355f137cf14b1e0004d5b2b76ebd225565f1f8d",
+    "title": "CUDA_Graphs.html",
+    "url": ""
+  },
+  "CUDA_Memory_Model.html.txt": {
+    "path": "06_course_references/CUDA_Memory_Model.html.txt",
+    "bytes": 93618,
+    "sha256": "12df4100fb37a35ee8c09e616e94d90351a674d994e8bbd9790eb079428d9e32",
+    "title": "CUDA_Memory_Model.html",
+    "url": ""
+  },
+  "CUDA_Multi_GPU.html.txt": {
+    "path": "06_course_references/CUDA_Multi_GPU.html.txt",
+    "bytes": 59101,
+    "sha256": "e5e75d71daddf5f970ec51772cd5bde6e399cb394a5365f05b65f25e31640bf3",
+    "title": "CUDA_Multi_GPU.html",
+    "url": ""
+  },
+  "CUDA_Unified.html.txt": {
+    "path": "06_course_references/CUDA_Unified.html.txt",
+    "bytes": 242999,
+    "sha256": "ccf0b678136ef086e6f374d78a91116ba4fb4fcad5f148e1e91c9c19cb462290",
+    "title": "CUDA_Unified.html",
+    "url": ""
+  },
+  "cuSPARSE.html.txt": {
+    "path": "06_course_references/cuSPARSE.html.txt",
+    "bytes": 44426,
+    "sha256": "b3f42405467e025557601acbd245f16468d2fa039ae1faa58762b32a89160cac",
+    "title": "cuSPARSE.html",
+    "url": ""
+  },
+  "CUTLASS_GEMM.html.txt": {
+    "path": "06_course_references/CUTLASS_GEMM.html.txt",
+    "bytes": 70454,
+    "sha256": "cbc5508d1022206c6894217aec8eab2e68e4d0867e75863b7ae98d0ebe4baeb0",
+    "title": "CUTLASS_GEMM.html",
+    "url": ""
+  },
+  "FlashAttention-2205.14135.pdf": {
+    "path": "06_course_references/FlashAttention-2205.14135.pdf",
+    "bytes": 2630825,
+    "sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "title": "FlashAttention-2205.14135",
+    "url": ""
+  },
+  "Floating_Point_on_NVIDIA_GPU.pdf": {
+    "path": "06_course_references/Floating_Point_on_NVIDIA_GPU.pdf",
+    "bytes": 265440,
+    "sha256": "5bdd23f80cf14dddb863113a245613129ffea56ce3c0bf7240dd1c0912e98871",
+    "title": "Floating_Point_on_NVIDIA_GPU",
+    "url": ""
+  },
+  "GPU_Gems_Scan.html.txt": {
+    "path": "06_course_references/GPU_Gems_Scan.html.txt",
+    "bytes": 85450,
+    "sha256": "ca550f2c9e9ef8499323c308626205f82f3ca3942c42201bfdd0de81de463488",
+    "title": "GPU_Gems_Scan.html",
+    "url": ""
+  },
+  "Hopper_Tuning_Guide.pdf": {
+    "path": "06_course_references/Hopper_Tuning_Guide.pdf",
+    "bytes": 168407,
+    "sha256": "6b854aed5c754a7c6225c9f7279718c8ff28f17a304741e58902e3c47c2b05f5",
+    "title": "Hopper_Tuning_Guide",
+    "url": ""
+  },
+  "Linux_DMA.html.txt": {
+    "path": "06_course_references/Linux_DMA.html.txt",
+    "bytes": 62812,
+    "sha256": "ec847230e0f154b773260ee632372b9c5e568d91cd53e2fcbd73096a0e80d48b",
+    "title": "Linux_DMA.html",
+    "url": ""
+  },
+  "Linux_DRM_MM.html.txt": {
+    "path": "06_course_references/Linux_DRM_MM.html.txt",
+    "bytes": 1121215,
+    "sha256": "5b6a0b6b50b5afd67e5c7390795fdc38e119493cb649b47f8cfe49618aff7747",
+    "title": "Linux_DRM_MM.html",
+    "url": ""
+  },
+  "LLVM_NVPTX.html.txt": {
+    "path": "06_course_references/LLVM_NVPTX.html.txt",
+    "bytes": 1258176,
+    "sha256": "41f703831ef92397c2546d3568d3aeb7c71c5fdfdedbc397b9d0e1ced719fd5a",
+    "title": "LLVM_NVPTX.html",
+    "url": ""
+  },
+  "NCCL_Collectives.html.txt": {
+    "path": "06_course_references/NCCL_Collectives.html.txt",
+    "bytes": 88906,
+    "sha256": "0e7dcc34fa623b5564a97931643d48a591fba6a9df79c8c61831ca10ee963400",
+    "title": "NCCL_Collectives.html",
+    "url": ""
+  },
+  "NCCL_Tests.html.txt": {
+    "path": "06_course_references/NCCL_Tests.html.txt",
+    "bytes": 5691,
+    "sha256": "544b1a4bfe9c822b2fb9a63435f9fb3c3a8f45d3cbbbb69c81ed701532e8e0e6",
+    "title": "NCCL_Tests.html",
+    "url": ""
+  },
+  "NVIDIA_Kernel.html.txt": {
+    "path": "06_course_references/NVIDIA_Kernel.html.txt",
+    "bytes": 71977,
+    "sha256": "e4e81b12aa8ef428942978501aa39bfd398adaaaedbb8bb877d5b16d3790ee89",
+    "title": "NVIDIA_Kernel.html",
+    "url": ""
+  },
+  "ProfilingGuide.pdf": {
+    "path": "06_course_references/ProfilingGuide.pdf",
+    "bytes": 3037120,
+    "sha256": "1eb730c1e9329808fa88a6cda9a0f786b5a282ddf2ee264a6c4232b486ed6b9a",
+    "title": "ProfilingGuide",
+    "url": ""
+  },
+  "PT_DDP.html.txt": {
+    "path": "06_course_references/PT_DDP.html.txt",
+    "bytes": 197332,
+    "sha256": "48ab23e1ae6917549b80839303c9536c3dcfc3f2593baef91c17c2ea0852b03a",
+    "title": "PT_DDP.html",
+    "url": ""
+  },
+  "PyTorch_CUDA.html.txt": {
+    "path": "06_course_references/PyTorch_CUDA.html.txt",
+    "bytes": 470414,
+    "sha256": "7fb905f839ba01b14ac6b068007a935d63ed96026b052026b67c03aed38f8ee4",
+    "title": "PyTorch_CUDA.html",
+    "url": ""
+  },
+  "Ramulator2.html.txt": {
+    "path": "06_course_references/Ramulator2.html.txt",
+    "bytes": 74500,
+    "sha256": "f8cf3c90f559139dd82794e364675569049da50342628d93246b2187ab4b2640",
+    "title": "Ramulator2.html",
+    "url": ""
+  },
+  "rdna4-instruction-set-architecture.pdf": {
+    "path": "06_course_references/rdna4-instruction-set-architecture.pdf",
+    "bytes": 3821925,
+    "sha256": "96dc97df3468a4e63a13095e2540ba13aaa75cf4635a29516b59760695e25e0c",
+    "title": "rdna4-instruction-set-architecture",
+    "url": ""
+  },
+  "Stanford_CS149.html.txt": {
+    "path": "06_course_references/Stanford_CS149.html.txt",
+    "bytes": 16779,
+    "sha256": "7a3176babc9c675a1e528d2e670686243c24f7949ff6606b4dfa5caaf20997ab",
+    "title": "Stanford_CS149.html",
+    "url": ""
+  },
+  "Triton_Matmul.html.txt": {
+    "path": "06_course_references/Triton_Matmul.html.txt",
+    "bytes": 128664,
+    "sha256": "03c3af22e2dcc57e49862dbd1f3bfaef9fa49dca155faa904334f31bc86bb795",
+    "title": "Triton_Matmul.html",
+    "url": ""
+  },
+  "Vulkan_Blend.html.txt": {
+    "path": "06_course_references/Vulkan_Blend.html.txt",
+    "bytes": 1740548,
+    "sha256": "f2f8b45514ec8f7a23af5c41a990077b25a2562d80f49bdfd45d82df46aae198",
+    "title": "Vulkan_Blend.html",
+    "url": ""
+  },
+  "Vulkan_Fragments.html.txt": {
+    "path": "06_course_references/Vulkan_Fragments.html.txt",
+    "bytes": 375385,
+    "sha256": "2416c308678de3b28ee3e74d2801ddf11dcf1e3b1714f4c82f7244efd74026f8",
+    "title": "Vulkan_Fragments.html",
+    "url": ""
+  },
+  "Vulkan_Raster.html.txt": {
+    "path": "06_course_references/Vulkan_Raster.html.txt",
+    "bytes": 855497,
+    "sha256": "c812dbe6f90f40f0cc1a7f87c0cef77d589ea4446cc44029e67e319f862b246d",
+    "title": "Vulkan_Raster.html",
+    "url": ""
+  },
+  "address.pdf": {
+    "path": "07_studio/address.pdf",
+    "bytes": 95320,
+    "sha256": "c57de8420ea7bc8afbca5ce3ba92bcc0b32d5f719f4ab613dd9ceb698d537acc",
+    "title": "OSTEP 地址空间",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf"
+  },
+  "alg.pdf": {
+    "path": "07_studio/alg.pdf",
+    "bytes": 25055430,
+    "sha256": "00295b82ff725c52a71351a0bb1ee1bdb1584e594a62395d3fb382aefd0f4d42",
+    "title": "Erickson 算法",
+    "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf"
+  },
+  "arb.html": {
+    "path": "07_studio/arb.html",
+    "bytes": 53811,
+    "sha256": "2898deed180d6e914720f72799228c7bf3408754e32a5a38ec5b801bb26c9769",
+    "title": "仲裁",
+    "url": "https://computationstructures.org/notes/arbitration/notes.html"
+  },
+  "bits.html": {
+    "path": "07_studio/bits.html",
+    "bytes": 62358,
+    "sha256": "3048360d196895d1fa19782e959e724246f6a08452783341c9eae347361cdea3",
+    "title": "位与信息",
+    "url": "https://computationstructures.org/notes/information/notes.html"
+  },
+  "c.pdf": {
+    "path": "07_studio/c.pdf",
+    "bytes": 1692004,
+    "sha256": "208969fec021e4f4ce87a1873765298c73e7bbb5209b1c5868967c7adfc8492e",
+    "title": "C11 草案",
+    "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+  },
+  "cache.html": {
+    "path": "07_studio/cache.html",
+    "bytes": 47250,
+    "sha256": "1172c87fc135dce1247c6abee72a0f388d9844d02122129d90d5cef86198586c",
+    "title": "缓存",
+    "url": "https://www.cs.cornell.edu/courses/cs3410/2024fa/notes/caches.html"
+  },
+  "cpu.html": {
+    "path": "07_studio/cpu.html",
+    "bytes": 92044,
+    "sha256": "33ba758f32c1f4c9530478469c7c68e35994d37e6eb7c26bcb9438038e87c9cf",
+    "title": "Beta 指令",
+    "url": "https://computationstructures.org/notes/isas/notes.html"
+  },
+  "cuda.html": {
+    "path": "07_studio/cuda.html",
+    "bytes": 65503,
+    "sha256": "7d0b3d03b9d51a88a958591e48ecc07fff213783830f8b0c22f7c44bb2b14589",
+    "title": "编程模型",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html"
+  },
+  "cutlass.html": {
+    "path": "07_studio/cutlass.html",
+    "bytes": 62674,
+    "sha256": "bbc72d1ccd1a3635363a2f53910c8ba7e38e332402bfa6ce98bebb2b92547ea0",
+    "title": "分块矩阵乘法",
+    "url": "https://docs.nvidia.com/cutlass/4.5.2/media/docs/cpp/efficient_gemm.html"
+  },
+  "dev.html": {
+    "path": "07_studio/dev.html",
+    "bytes": 164159,
+    "sha256": "a669cbdc531e3bb607d75fa8242a5a39c978410388b3611da9ff47c863b3e01d",
+    "title": "CUDA C++ 基础",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html"
+  },
+  "fa3.pdf": {
+    "path": "07_studio/fa3.pdf",
+    "bytes": 1096663,
+    "sha256": "3d05ca102802e6b8ebbae5181efe777b7d258cd75e2fe9cca209efd2f5e6c6cb",
+    "title": "FlashAttention 3",
+    "url": "https://arxiv.org/pdf/2407.08608"
+  },
+  "float.html": {
+    "path": "07_studio/float.html",
+    "bytes": 62691,
+    "sha256": "4ba983dbb5c31e9e9a5e8779c267a11af42e0df56d2db28b8e47ae709e6ab7df",
+    "title": "浮点运算",
+    "url": "https://docs.nvidia.com/cuda/floating-point/index.html"
+  },
+  "fsm.html": {
+    "path": "07_studio/fsm.html",
+    "bytes": 41754,
+    "sha256": "6ca2887177aab71c10aac73efbf39c623b4aa8f1fcd1ded6d8049a2cd4e80857",
+    "title": "状态机",
+    "url": "https://computationstructures.org/notes/fsms/notes.html"
+  },
+  "gates.html": {
+    "path": "07_studio/gates.html",
+    "bytes": 58850,
+    "sha256": "613a81f17dc77d53f438d3b01dd9db0fc73c9e226cefdfa48afa022fbf8feda6",
+    "title": "组合逻辑",
+    "url": "https://computationstructures.org/notes/combinational_logic/notes.html"
+  },
+  "gemm.py": {
+    "path": "07_studio/gemm.py",
+    "bytes": 10722,
+    "sha256": "d7f5cadf773deb5ab4bcc9f57414e8239b2859c70d2aa6f141576de1ec918823",
+    "title": "线性层源码",
+    "url": "https://raw.githubusercontent.com/pytorch/pytorch/v2.5.1/torch/nn/modules/linear.py"
+  },
+  "geo.html": {
+    "path": "07_studio/geo.html",
+    "bytes": 36744,
+    "sha256": "e4780ca4375173e5005677c2e555e47f8d57e868965a5574744faa9e80901856",
+    "title": "透视与齐次坐标",
+    "url": "https://webgl2fundamentals.org/webgl/lessons/webgl-3d-perspective.html"
+  },
+  "grad.pdf": {
+    "path": "07_studio/grad.pdf",
+    "bytes": 587304,
+    "sha256": "6f72720b86da67c0471efb879677e3909cdf32ff4d73c006663b8c441a4cf552",
+    "title": "自动微分",
+    "url": "https://arxiv.org/pdf/1502.05767"
+  },
+  "intro.html": {
+    "path": "07_studio/intro.html",
+    "bytes": 31660,
+    "sha256": "4193628d2ec45c978bd20aed1def36957f12b8f2a4660cd2f763d1727e2efc50",
+    "title": "异构系统",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html"
+  },
+  "io.pdf": {
+    "path": "07_studio/io.pdf",
+    "bytes": 119742,
+    "sha256": "08546bc068699f5a8be8df72417bd2b4e282b08f8c2a1fe056ca09bfdf0533d5",
+    "title": "外设与 DMA",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+  },
+  "linear.html": {
+    "path": "07_studio/linear.html",
+    "bytes": 188742,
+    "sha256": "b5037b48a487499ac851b9386e0cd916991db3c045729d89623c0a8093768285",
+    "title": "线性层",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.Linear.html"
+  },
+  "ll.pdf": {
+    "path": "07_studio/ll.pdf",
+    "bytes": 171902,
+    "sha256": "349b3b3251a178e8bd725dc710cd2b9a4d30f34a7491390bc7c1b53c015d1515",
+    "title": "锁",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+  },
+  "llvm.html": {
+    "path": "07_studio/llvm.html",
+    "bytes": 3181473,
+    "sha256": "6f3c0337122dc747d05b9f5c6bbe0b79db33d54e3071abcb3e88cee58713bdb3",
+    "title": "LLVM IR",
+    "url": "https://llvm.org/docs/LangRef.html"
+  },
+  "math.pdf": {
+    "path": "07_studio/math.pdf",
+    "bytes": 17565898,
+    "sha256": "3f87b70c64a35d30ec4e565b4d5cfd18fe913002d3b3bed44691c7d0838911bc",
+    "title": "数学教材",
+    "url": "https://mml-book.github.io/book/mml-book.pdf"
+  },
+  "matrix.pdf": {
+    "path": "07_studio/matrix.pdf",
+    "bytes": 115570,
+    "sha256": "c33d0b6e28e874947062997d4014bc4b5e03b7e6bdf54e80e4435f1fb919eca6",
+    "title": "MIT 矩阵乘法",
+    "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/1963da71c4d96e5d14e7939780f79bcc_MIT18_06SCF11_Ses1.3sum.pdf"
+  },
+  "mem.html": {
+    "path": "07_studio/mem.html",
+    "bytes": 214943,
+    "sha256": "8ccdde3e39fa2512e98c1f256e56d0547a2aa058153b8bf187fdc62e2130ce33",
+    "title": "核函数与执行组",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html"
+  },
+  "mlir.html": {
+    "path": "07_studio/mlir.html",
+    "bytes": 62663,
+    "sha256": "242d6b45580b32f7bff97dab6301bf10a3fe3c59f167e2d9315ae9410e2ff66a",
+    "title": "MLIR 降低抽象",
+    "url": "https://mlir.llvm.org/docs/Tutorials/Toy/Ch-5/"
+  },
+  "os.pdf": {
+    "path": "07_studio/os.pdf",
+    "bytes": 160075,
+    "sha256": "98e68cadc18468deed74e490b40aa6d414f1536d3ec8e5dc25b156603edf2a19",
+    "title": "OSTEP 虚拟化",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf"
+  },
+  "paged.pdf": {
+    "path": "07_studio/paged.pdf",
+    "bytes": 1459631,
+    "sha256": "55b3b324d779a67c59dac2519445e3b07c14e6ff5c656fadb47a3d7b5997469e",
+    "title": "PagedAttention",
+    "url": "https://arxiv.org/pdf/2309.06180"
+  },
+  "performance.html": {
+    "path": "07_studio/performance.html",
+    "bytes": 74657,
+    "sha256": "443beb55821aa3d379dd348dc0bc0924dc843050c5317fd607dea53f4850040a",
+    "title": "性能",
+    "url": "https://computationstructures.org/notes/performance/notes.html"
+  },
+  "pipeline.pdf": {
+    "path": "07_studio/pipeline.pdf",
+    "bytes": 611190,
+    "sha256": "8e339d04f5958176fc491a797ebce8e674ff1cc0108dab884bdbe49df4683422",
+    "title": "MIT 流水线",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/db49e401bf3dff26f96252c672480569_pipelined_answers.pdf"
+  },
+  "ptx.html": {
+    "path": "07_studio/ptx.html",
+    "bytes": 3964888,
+    "sha256": "02c041303e0cf1b458672f5f85a4b0b3b126f1ac4833d18d32d1dbe5eff53844",
+    "title": "PTX 官方在线版",
+    "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+  },
+  "python.html": {
+    "path": "07_studio/python.html",
+    "bytes": 71957,
+    "sha256": "5e7e69e004793248209968ffcb519e9f327f391210c6130999c04224c4a0517f",
+    "title": "Python 列表",
+    "url": "https://docs.python.org/3/tutorial/introduction.html"
+  },
+  "quant.pdf": {
+    "path": "07_studio/quant.pdf",
+    "bytes": 264955,
+    "sha256": "049f08b194f03bb401e96c841708da3b71ae0924261224bc34444ebdc41ff675",
+    "title": "整数量化",
+    "url": "https://arxiv.org/pdf/1712.05877"
+  },
+  "raster.html": {
+    "path": "07_studio/raster.html",
+    "bytes": 857657,
+    "sha256": "6118610015e89cdd5599139b64be218e73d7eab11801cb9bf27cd3bf1ef75035",
+    "title": "Vulkan 光栅化",
+    "url": "https://docs.vulkan.org/spec/latest/chapters/primsrast.html"
+  },
+  "relu.html": {
+    "path": "07_studio/relu.html",
+    "bytes": 169606,
+    "sha256": "796a68bde01860f6e52933b6ebf02433e27b85e45c5eb947116d360a538b20cb",
+    "title": "ReLU",
+    "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html"
+  },
+  "roof.pdf": {
+    "path": "03_papers_and_patents/Williams_Waterman_Patterson_2008_Roofline.pdf",
+    "bytes": 2430563,
+    "sha256": "c92f852eed1070b140302114339271dc1a4d6d665814ac9000be6ce06a7d6bcb",
+    "title": "Roofline",
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf"
+  },
+  "rv.pdf": {
+    "path": "07_studio/rv.pdf",
+    "bytes": 4580174,
+    "sha256": "06bb3c23074f72060a0ec061a80933af948cae7ceafdcd9d1fe177b05fd150bc",
+    "title": "RISC-V 非特权规范",
+    "url": "https://docs.riscv.org/reference/isa/_attachments/riscv-unprivileged.pdf"
+  },
+  "scan.cu": {
+    "path": "07_studio/scan.cu",
+    "bytes": 9647,
+    "sha256": "4eb9723c93d98fd792461f3949ffdae5aca962d3b1ab1b73ce104ee652b24d01",
+    "title": "扫描源码",
+    "url": "https://raw.githubusercontent.com/NVIDIA/cuda-samples/v12.5/Samples/2_Concepts_and_Techniques/scan/scan.cu"
+  },
+  "scan.pdf": {
+    "path": "07_studio/scan.pdf",
+    "bytes": 311166,
+    "sha256": "ac142af7295923bb017a95a1b0a08a6bf2cdfeaf071aeb66a3d2c8f69ca7901a",
+    "title": "Blelloch 前缀和",
+    "url": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf"
+  },
+  "sdpa.py": {
+    "path": "07_studio/sdpa.py",
+    "bytes": 60781,
+    "sha256": "d8eaf989a5401fedd23d11a336a7f38e67596d0a4d5a279df14cbe2d7de2ed75",
+    "title": "FlashAttention 接口",
+    "url": "https://raw.githubusercontent.com/Dao-AILab/flash-attention/v2.7.4.post1/flash_attn/flash_attn_interface.py"
+  },
+  "seq.html": {
+    "path": "07_studio/seq.html",
+    "bytes": 60375,
+    "sha256": "d418272692c9e0c8543d12dd6b9e627693c276e804d3163fbc22844de44c04e2",
+    "title": "时序逻辑",
+    "url": "https://computationstructures.org/notes/sequential_logic/notes.html"
+  },
+  "shaders.html": {
+    "path": "07_studio/shaders.html",
+    "bytes": 590272,
+    "sha256": "3e841be5c9eba76791abd81108f117b817adeac5ed2c32d988030d633652084e",
+    "title": "着色阶段",
+    "url": "https://docs.vulkan.org/spec/latest/chapters/shaders.html"
+  },
+  "span.pdf": {
+    "path": "07_studio/span.pdf",
+    "bytes": 144273,
+    "sha256": "4bbf834ded9f70c9949d9ed07a0560021845a80b132db62f502c2ae47ad05cc5",
+    "title": "并行算法教材",
+    "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15210-f25/www/algobook/introduction/parallelism.pdf"
+  },
+  "stack.html": {
+    "path": "07_studio/stack.html",
+    "bytes": 66218,
+    "sha256": "7a9422809e8a2ab86811a2ae72011f013ed24e747123504ad93fdb2b760b8a31",
+    "title": "过程与栈",
+    "url": "https://computationstructures.org/notes/stacks/notes.html"
+  },
+  "threads.pdf": {
+    "path": "07_studio/threads.pdf",
+    "bytes": 125231,
+    "sha256": "04eebf12233463d54c6b39352bbea644241b308312cabd568b24b9aa3b7e4d1e",
+    "title": "OSTEP 并发",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+  },
+  "transformer.pdf": {
+    "path": "07_studio/transformer.pdf",
+    "bytes": 2215244,
+    "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "title": "Transformer",
+    "url": "https://arxiv.org/pdf/1706.03762"
+  },
+  "triton.py": {
+    "path": "07_studio/triton.py",
+    "bytes": 19589,
+    "sha256": "369a87a40a047b94a8909c9530110da1dedd5301734993d9965dc2e01ae57d11",
+    "title": "Triton 示例",
+    "url": "https://raw.githubusercontent.com/triton-lang/triton/main/python/tutorials/03-matrix-multiplication.py"
+  },
+  "vector.cu": {
+    "path": "07_studio/vector.cu",
+    "bytes": 6676,
+    "sha256": "9a156c7c4f1ab0759d859af95c8dab55f2280d867edca7daee4546d63effb583",
+    "title": "NVIDIA vectorAdd",
+    "url": "https://raw.githubusercontent.com/NVIDIA/cuda-samples/v12.5/Samples/0_Introduction/vectorAdd/vectorAdd.cu"
+  },
+  "vllm.py": {
+    "path": "07_studio/vllm.py",
+    "bytes": 21417,
+    "sha256": "b74bb58af73b59cb9e9672c68f8910d58115299bf8b80e234ef33ae4b94960de",
+    "title": "vLLM 块管理器",
+    "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.6.4/vllm/core/block_manager.py"
+  },
+  "vm.pdf": {
+    "path": "07_studio/vm.pdf",
+    "bytes": 117219,
+    "sha256": "0307d990a5638c37d59fb8ca67de75a0afc439461239fa660a7c948dce3bc6d5",
+    "title": "分页",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf"
+  },
+  "vortex.pdf": {
+    "path": "07_studio/vortex.pdf",
+    "bytes": 1139170,
+    "sha256": "e3c577eee18f099131b70d2e57fc1e45b26eb931c7993e118ffb69504156ea38",
+    "title": "Vortex",
+    "url": "https://arxiv.org/pdf/2002.12151"
+  },
+  "VX_fifo_queue.sv": {
+    "path": "05_open_rtl/vortex/hw/rtl/libs/VX_fifo_queue.sv",
+    "bytes": 5501,
+    "sha256": "c280afcd0651175cfd5578fe50c9dbf65d6a7c4017586b9673fd32aee1a0eac2",
+    "title": "VX_fifo_queue",
+    "url": ""
+  },
+  "VX_scoreboard.sv": {
+    "path": "05_open_rtl/vortex/hw/rtl/core/VX_scoreboard.sv",
+    "bytes": 12133,
+    "sha256": "171cfd04c19ab18c29725ddcb13458d13bd83fc0c1c34cd87dd63be1e7078689",
+    "title": "VX_scoreboard",
+    "url": ""
+  },
+  "VX_operands.sv": {
+    "path": "05_open_rtl/vortex/hw/rtl/core/VX_operands.sv",
+    "bytes": 5916,
+    "sha256": "7e2c160d69fe9f6258465909da86e18cb785b483ecd0a72957875fd1a31f0fa9",
+    "title": "VX_operands",
+    "url": ""
+  },
+  "VX_fma_unit_rtl.sv": {
+    "path": "05_open_rtl/vortex/hw/rtl/fpu/VX_fma_unit_rtl.sv",
+    "bytes": 40340,
+    "sha256": "89fc2379130df51f054bd5392a033f55ea27829b73a9e5604c5f822b98bac288",
+    "title": "VX_fma_unit_rtl",
+    "url": ""
+  },
+  "VX_tcu_pe.sv": {
+    "path": "05_open_rtl/vortex/hw/rtl/tcu/VX_tcu_pe.sv",
+    "bytes": 8745,
+    "sha256": "6f8e3c3a44452b2970221e03b349befaed9498a0902edaa7a07500c0f01f2aa8",
+    "title": "VX_tcu_pe",
+    "url": ""
+  },
+  "sgemm.cpp": {
+    "path": "05_open_rtl/vortex/tests/regression/sgemm/kernel.cpp",
+    "bytes": 1317,
+    "sha256": "ff51ade9b547c585486695bb5880a9c745f1bb391442e4ebf7385c285d8fa5ce",
+    "title": "kernel",
+    "url": ""
+  },
+  "sgemm_tcu.cpp": {
+    "path": "05_open_rtl/vortex/tests/regression/sgemm_tcu/kernel.cpp",
+    "bytes": 2994,
+    "sha256": "594df4c4bcfeaac1f3dab330fc2dde6ef95cd6ef40f497333392f708d23c33da",
+    "title": "kernel",
+    "url": ""
+  }
+}

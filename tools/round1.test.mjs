@@ -29,7 +29,7 @@ test('线性变换、地址区段与舍入反例',()=>{
  assert.equal(Math.fround(product-1),-(2**-46))
 })
 test('审阅页脚本可逐项展开第一轮目标、切换片源和跳转',()=>{
- const data={goals:json('knowledge'),needs:json('research/needs'),sources:json('research/findings'),decisions:json('research/reviews'),cards:[]}
+ const data={goals:json('research/round1-knowledge'),needs:json('research/needs'),sources:json('research/findings'),decisions:json('research/reviews'),cards:[]}
  const element=()=>({children:[],value:'',paused:true,currentTime:0,append(x){this.children.push(x)},replaceChildren(){this.children=[]},insertAdjacentHTML(){},add(){},pause(){},classList:{toggle(){}}})
  const nodes=new Map()
  const document={createElement:element,querySelector(k){if(!nodes.has(k))nodes.set(k,element());return nodes.get(k)}}
