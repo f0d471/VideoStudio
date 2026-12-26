@@ -26,7 +26,7 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
   }
   for (const id of goals.keys()) visit(id);
 
-  const errors = [];
+  const errors = [], events = [], branches = [];
   const rows = new Map(knowledge.map(g => [g.id, {...g, plan: [], reviewed: [], uses: [], lessons: []}]));
   // A future lesson cannot fill a gap in the currently reviewed sequence.
   const planned = new Set(), reviewed = new Set();
@@ -35,6 +35,10 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
     check(live || video.status === 'planned', video.id + ' 状态无效');
     check(Array.isArray(video.steps) && video.steps.length, video.id + ' 缺少段落');
     const targets = requireDesign || video.design ? lessonPlan(video, goals, dimensions) : null;
+    for (const b of video.design?.branches ?? []) {
+      const position = id => events.length + video.steps.findIndex(s => s.id === id);
+      branches.push({video:video.id,branch:b.id,start:position(b.enter),end:position(b.resume)});
+    }
     if (targets && video === videos[0] && !video.steps.some(s => s.reading))
       errors.push(video.id + ' 首集缺少原始资料带读');
     let last = -1;
@@ -54,6 +58,8 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
         check(step.objects?.includes(step.reading.object), at + ' 带读原件未在本段使用');
       }
       const needs = new Set([...use, ...teach.flatMap(id => goals.get(id).requires)]);
+      const event = {place,live,needs,taught:[]};
+      events.push(event);
       // All inputs must be available before this step starts.
       for (const id of needs) {
         rows.get(id).uses.push(place);
@@ -67,6 +73,7 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
           rows.get(id).lessons.push({...target, place, evidence: live ? step.evidence[id] : null});
           if (target.scope === 'partial') continue;
         }
+        event.taught.push(id);
         planned.add(id);
         rows.get(id).plan.push(place);
         if (live) {
@@ -76,7 +83,30 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
       }
     }
   }
-  return {errors, rows: [...rows.values()]};
+  const omissions = branches.map(({video,branch,start,end})=>{
+    // Only report new direct gaps. A reviewed step cannot rely on a planned lesson.
+    const missing = [];
+    const removed = new Set(events.slice(start,end).flatMap(e=>e.taught));
+    for (const goal of removed) {
+      let planned=false, reviewed=false, lostReviewed=false;
+      for (const [i,e] of events.entries()) {
+        if (i>=start && i<end) {
+          if (e.live && e.taught.includes(goal)) lostReviewed=true;
+          continue;
+        }
+        if (i>=end && e.needs.has(goal) && (e.live ? lostReviewed&&!reviewed : !planned)) {
+          missing.push({goal,place:e.place});
+          break;
+        }
+        if (e.taught.includes(goal)) {
+          planned=true;
+          if (e.live) reviewed=true;
+        }
+      }
+    }
+    return {video,branch,resume:events[end].place,missing};
+  });
+  return {errors, rows: [...rows.values()], omissions};
 }
 
 // Start every viewing order with an empty ledger, including reviewed episodes.
@@ -113,7 +143,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const dimensions = existsSync(resolve(dir, 'dimensions.json')) ? load('dimensions') : [];
   const objects = load('objects');
   const data = {knowledge:load('knowledge'),objects,videos:load('videos'),dimensions};
-  const {errors, rows: all} = audit(data);
+  const {errors, rows: all, omissions} = audit(data);
   const tracks = existsSync(resolve(dir,'tracks.json')) ? auditTracks(data,load('tracks')) : [];
   const showTracks = process.argv.includes('--tracks');
   check(!showTracks || tracks.length, '该课程未登记独立学科路径');
@@ -124,12 +154,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   check(!showPaths || hasPaths, '该课程尚未建立 paths.json');
   const report = hasPaths ? progression(load('paths'), all) : {stages:[], pending:[]};
   const showCatalog=process.argv.includes('--catalog');
-  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths','--tracks','--catalog'].includes(arg));
+  const showBranches=process.argv.includes('--branches');
+  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths','--tracks','--catalog','--branches'].includes(arg));
+  check(!showBranches||(!showCatalog&&!showTracks&&!showPaths&&!filters.length),'--branches 请单独查看默认片序');
   check(!showCatalog||(!showTracks&&!showPaths&&!filters.length),'--catalog 请与其他视图和筛选分开使用');
   check(!showTracks || (!showPaths && !filters.length), '--tracks 请与路径、学科筛选分开使用');
   check(!showPaths || !filters.length, '--paths 查看完整路径，请单独使用学科筛选');
   const rows = selectGoals(all, dimensions, objects, filters);
-  if (showCatalog) {
+  if (showBranches) {
+    if(!omissions.length) console.log('未登记长分支');
+    for(const b of omissions) {
+      console.log(b.video,b.branch,'返回',b.resume);
+      for(const m of b.missing) console.log('  移除后首次缺少',m.goal,'位置',m.place);
+      if(!b.missing.length) console.log('  未发现新增直接依赖缺口，复核巩固、反例或研究价值');
+    }
+  } else if (showCatalog) {
     if(!data.videos.length) console.log('尚未登记正式课程视频');
     for(const entry of data.videos.map(catalogEntry)){
       console.log(entry.title,'|',entry.id,entry.status,entry.artTitle?'| 作品名 '+entry.artTitle:'');

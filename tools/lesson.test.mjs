@@ -9,6 +9,27 @@ import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};
 import objects from '../courses/gpu/objects.json' with {type:'json'};
 
 const data = () => structuredClone({knowledge,dimensions,objects,videos:[lesson]});
+test('暂时移除讲解只报告新增的直接缺口，不改变原片序或验收',()=>{
+  const d={...data(),videos:[structuredClone(matrix)]};
+  const before=structuredClone(d);
+  const {errors,omissions}=audit(d);
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(omissions[0].missing,[{goal:'pair',place:'example-matrix #4'}]);
+  assert.deepEqual(d,before);
+  d.videos.unshift(lesson);
+  assert.deepEqual(audit(d).omissions[0].missing,[]);
+});
+test('计划中的旧讲解不能替代已审分支，既有缺口单独报告',()=>{
+  const v=structuredClone(matrix),d={...data(),videos:[lesson,v]};
+  v.status='reviewed';
+  v.steps.forEach((s,i)=>Object.assign(s,{second:i*10,evidence:{[s.teach[0]]:'示例'}}));
+  assert.deepEqual(audit(d).omissions[0].missing,[{goal:'pair',place:'example-matrix #4 @30s'}]);
+  v.design.targets[1].scope='partial';
+  v.design.targets[1].remaining='留给点积专题';
+  const result=audit(d);
+  assert.ok(result.errors.some(e=>e.includes('前置仅在计划中 pair')));
+  assert.deepEqual(result.omissions[0].missing,[]);
+});
 test('作品名独立于专业名，章节只在已审成片中使用实际时间',()=>{
   const d=data(),v=d.videos[0];
   v.artTitle='另一个片名';
