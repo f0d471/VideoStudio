@@ -34,6 +34,8 @@ node tools/review.mjs docs/review.example.json view
 
 ## 状态驱动动画实验
 
+按[跨层观察](observation.md)从画面反查输入、模型与运行版本。重剪后抽查事件前后、暂停、跳转及并发关系。复用其他平台或教学模型时核对对应依据，分开记录实测和推演。
+
 《水榭》原实现用渐变进度控制时钟标记和写入提示，却用进度过半控制寄存器值，两者有机会错开。[mac-view.mjs](../courses/gpu/research/film02/mac-view.mjs) 将仿真记录映射到旁白段内的离散边沿。每次写入共用一个判断。讲解时间经过拉伸，只展示采样前后稳定值，不模拟门延迟。
 
 ~~~powershell

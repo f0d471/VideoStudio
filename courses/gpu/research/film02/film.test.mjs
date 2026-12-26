@@ -14,6 +14,14 @@ test('时钟标记、写入提示和显示值共用边沿，禁写时保留旧�
  assert.equal(macView('rtl',5).val,0)
  assert.throws(()=>macView('edge',NaN))
 })
+test('逆序跳转、重复取帧和换周期均可从同一条仿真记录恢复完整状态',()=>{
+ const samples=[['rtl',0,0,false],['edge',1.46,0,true],['edge',1.92,1,false],
+  ['edge',3.35,1,true],['hold',1,2,false],['hold',1.645,2,true]]
+ for(const [shot,s,cycle,high] of [...samples,...samples.slice().reverse(),...samples]){
+  const [a,b,en,old,p,sum,after]=mac[cycle]
+  assert.deepEqual(macView(shot,s),{cycle,a,b,en,old,p,sum,after,high,val:high?after:old})
+ }
+})
 test('六个 CUDA 顶点与两个有序变换逐列一致',()=>{
  for(let i=0;i<6;i++){
   let x=X[i],y=X[i+6]
