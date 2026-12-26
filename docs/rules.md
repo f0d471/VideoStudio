@@ -5,6 +5,7 @@
 | 职责 | 规范与依据 |
 |---|---|
 | 通用工作流 | [生产交接](production.md)、[研究](research.md)、[质量改进与案例](quality.md) |
+| 原创实验世界 | [建设方向、职责与接入检查](worlds.md) |
 | 系统教学 | [学习路径](learning-path.md)、[对象选择与预实验](objects.md)、[游戏的教学职责](games.md)、[设计书](lesson.md)、[叙事](narrative.md)、[学习验证](assessment.md) |
 | 学科与课程 | [GPU 入门](../courses/gpu/entry.md)、[深度](../courses/gpu/depth.md)、[课程专属索引](../courses/gpu/rules.json) |
 | 表达与交付 | [教学方法](teaching.md)、[中文技术讲解](language.md)、[视觉语言](visual-language.md)、[动画与摄影](motion.md)、[SDR 交付](quality.md#sdr-001) |
