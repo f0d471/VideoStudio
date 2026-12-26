@@ -36,6 +36,7 @@ test('未验、失败、缺少独立依据和遗漏强制要求不能通过',()=
 test('拒绝缺失证据、失效任务和把研究假设当成交付门禁',()=>{
   const d=fixture();
   d.context={type:'lesson',capability:['voxel']};
+  assert.ok(review(d).missing.includes('CAPTION-001'));
   d.checks[0].rule='VOXEL-001';
   assert.throws(()=>review(d),/强制规则/);
   delete d.checks[0].rule;

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {audit} from './course.mjs';
+import {catalogEntry} from './lesson.mjs';
 import lesson from '../docs/lesson.example.json' with {type:'json'};
 import matrix from '../docs/branch.example.json' with {type:'json'};
 import knowledge from '../courses/gpu/knowledge.json' with {type:'json'};
@@ -8,6 +9,25 @@ import dimensions from '../courses/gpu/dimensions.json' with {type:'json'};
 import objects from '../courses/gpu/objects.json' with {type:'json'};
 
 const data = () => structuredClone({knowledge,dimensions,objects,videos:[lesson]});
+test('作品名独立于专业名，章节只在已审成片中使用实际时间',()=>{
+  const d=data(),v=d.videos[0];
+  v.artTitle='另一个片名';
+  v.steps[0].second=0;
+  assert.equal(catalogEntry(v).title,'向量点积');
+  assert.deepEqual(catalogEntry(v).chapters[0],{title:'向量下标',step:1});
+  assert.equal(catalogEntry({...v,status:'reviewed'}).chapters[0].second,0);
+  delete v.design.title;
+  assert.throws(()=>audit(d),/title/);
+  assert.deepEqual(catalogEntry(matrix).chapters,[]);
+});
+test('可选名称填写时拒绝空白或错误类型',()=>{
+  const d=data(),v=d.videos[0];
+  v.artTitle=' ';
+  assert.throws(()=>audit(d),/artTitle/);
+  delete v.artTitle;
+  v.steps[0].chapterTitle=42;
+  assert.throws(()=>audit(d),/chapterTitle/);
+});
 test('长分支按位置返回，短解释无需单独标记', () => {
   assert.deepEqual(audit({...data(),videos:[matrix]}).errors,[]);
   assert.deepEqual(audit(data()).errors,[]);

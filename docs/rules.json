@@ -29,10 +29,17 @@
   },
   {
     "id":"TITLE-001","when":{"type":"lesson"},"level":"默认方案",
-    "requirement":"正式教学标题直接标明学习对象。",
-    "reason":"便于识别和回查知识点。","source":"docs/agenda.md 《水榭》反馈",
-    "boundary":"不规定片头结构或镜头内必须出现标题。","verify":"对照标题和单集目标审稿。",
+    "requirement":"课程目录与章节优先使用可检索的专业名称，艺术名称独立管理。",
+    "reason":"便于识别和回查知识点。","source":"docs/information.md，第 40 问",
+    "boundary":"片内按需显示，不预置固定装饰。","verify":"对照课程目录、单集目标和实际画面。",
     "evidence":"叙事式标题曾干扰辨认。","review":"试学反馈无法定位主题时复查。"
+  },
+  {
+    "id":"CAPTION-001","when":{"type":"lesson"},"level":"强制约束",
+    "requirement":"正式教学视频完整、准确、同步地呈现讲解字幕。",
+    "reason":"帮助辨认术语、数值和讲解内容。","source":"docs/information.md，第 40 问第三项原则",
+    "boundary":"无旁白区间可留白。按实际背景选择样式与位置。","verify":"对照最终配音、字幕和交付画面，记录覆盖范围、同步、可读性与遮挡。全片无旁白时记录核实依据。",
+    "evidence":"创作者明确确认。逐片审阅，尚无正式课程成片验证。","review":"配音、字幕、镜头或交付格式变更时复验。"
   },
   {
     "id":"ART-001","when":{"capability":["miniature"]},"level":"艺术偏好","state":"候选",

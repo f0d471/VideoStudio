@@ -2,6 +2,8 @@
 
 每集在写正式脚本、分镜和制作画面之前，先完成教学设计书。把[可运行示例](lesson.example.json)中的一集作为填写参考，在所属课程 videos.json 中以 planned 登记。设计书保存在该集的 design 下，与 steps 共用目标标识。示例仅供测试，不占正式集号。
 
+专业名 design.title 必填，作品艺术名 artTitle 和章节起点 steps[].chapterTitle 按需填写。参见[目录与片内显示](information.md#目录与片内显示)。
+
 ## 四项审阅
 
 | 职责 | 制作前要交代的内容 | 如何审查 |

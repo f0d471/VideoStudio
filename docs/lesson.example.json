@@ -1,5 +1,6 @@
 {
   "id": "example-dot",
+  "artTitle": "交点",
   "status": "planned",
   "design": {
     "title": "向量点积",
@@ -30,8 +31,8 @@
     ]
   },
   "steps": [
-    {"teach":["index"],"use":[]},
-    {"teach":["pair"],"use":["index"],"objects":["vx"],
+    {"chapterTitle":"向量下标","teach":["index"],"use":[]},
+    {"chapterTitle":"乘积与累加","teach":["pair"],"use":["index"],"objects":["vx"],
       "reading":{"object":"vx","excerpt":"kernel_main 普通分支的乘积累加语句","guide":"圈出两处随 k 改变的下标，同步标出一行与一列中取出的数。","inference":"两个取数位置一起前进，每次只把这一对的乘积加入旧和。"}}
   ]
 }

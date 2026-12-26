@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {check, text, index, refs} from './records.mjs';
 import {selectGoals, validateDimensions} from './dimensions.mjs';
 import {progression} from './progression.mjs';
-import {lessonPlan} from './lesson.mjs';
+import {lessonPlan, catalogEntry} from './lesson.mjs';
 
 export function audit({knowledge, objects, videos, dimensions = []}, {requireDesign = true} = {}) {
   const goals = index(knowledge, '知识');
@@ -123,11 +123,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const hasPaths = existsSync(resolve(dir, 'paths.json'));
   check(!showPaths || hasPaths, '该课程尚未建立 paths.json');
   const report = hasPaths ? progression(load('paths'), all) : {stages:[], pending:[]};
-  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths','--tracks'].includes(arg));
+  const showCatalog=process.argv.includes('--catalog');
+  const filters = process.argv.slice(3).filter(arg => !['--complete','--paths','--tracks','--catalog'].includes(arg));
+  check(!showCatalog||(!showTracks&&!showPaths&&!filters.length),'--catalog 请与其他视图和筛选分开使用');
   check(!showTracks || (!showPaths && !filters.length), '--tracks 请与路径、学科筛选分开使用');
   check(!showPaths || !filters.length, '--paths 查看完整路径，请单独使用学科筛选');
   const rows = selectGoals(all, dimensions, objects, filters);
-  if (showTracks) {
+  if (showCatalog) {
+    if(!data.videos.length) console.log('尚未登记正式课程视频');
+    for(const entry of data.videos.map(catalogEntry)){
+      console.log(entry.title,'|',entry.id,entry.status,entry.artTitle?'| 作品名 '+entry.artTitle:'');
+      for(const c of entry.chapters) console.log(' ',c.second===undefined?'#'+c.step:c.second+'s',c.title);
+    }
+  } else if (showTracks) {
     for (const t of tracks) {
       console.log(t.name, '| 跨目标前置', t.support.join('、') || '无');
       console.log('  未排课', t.unplanned.join('、') || '无', '| 已排待审目标', t.pending.join('、') || '无',

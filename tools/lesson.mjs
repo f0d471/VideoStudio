@@ -27,11 +27,28 @@ function checkBranches(video, targets) {
   }
 }
 
+// Catalog entries do not request on-screen graphics.
+export function catalogEntry(video) {
+  const {id,design,artTitle,status,steps}=video;
+  check(text(design?.title),id+' 教学设计书缺少 title');
+  if(artTitle!==undefined) check(text(artTitle),id+' 无效 artTitle');
+  const chapters=[];
+  for(const [i,step] of steps.entries()){
+    if(step.chapterTitle===undefined) continue;
+    check(text(step.chapterTitle),id+' #'+(i+1)+' 无效 chapterTitle');
+    const chapter={title:step.chapterTitle,step:i+1};
+    if(status==='reviewed') chapter.second=step.second;
+    chapters.push(chapter);
+  }
+  return {id,status,title:design.title,artTitle,chapters};
+}
+
 // A local assessment can cover only part of a course outcome.
 export function lessonPlan(video, goals, dimensions) {
   const d = video.design, at = video.id + ' 教学设计书';
   check(d, at + ' 缺失');
-  for (const field of ['title','topic','question','mechanism','boundary'])
+  catalogEntry(video);
+  for (const field of ['topic','question','mechanism','boundary'])
     check(text(d[field]), at + ' 缺少 ' + field);
   const targets = index(d.targets, at + ' 目标');
   check(targets.has(d.main), at + ' 未指定本集主要目标');
