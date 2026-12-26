@@ -35,6 +35,8 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
     check(live || video.status === 'planned', video.id + ' 状态无效');
     check(Array.isArray(video.steps) && video.steps.length, video.id + ' 缺少段落');
     const targets = requireDesign || video.design ? lessonPlan(video, goals, dimensions) : null;
+    if (targets && video === videos[0] && !video.steps.some(s => s.reading))
+      errors.push(video.id + ' 首集缺少原始资料带读');
     let last = -1;
     for (const [i, step] of video.steps.entries()) {
       const at = video.id + ' #' + (i + 1);
@@ -46,6 +48,11 @@ export function audit({knowledge, objects, videos, dimensions = []}, {requireDes
       const teach = refs(step.teach, goals, at);
       const use = refs(step.use, goals, at);
       refs(step.objects ?? [], cases, at);
+      if (step.reading !== undefined) {
+        for (const key of ['object','excerpt','guide','inference'])
+          check(text(step.reading?.[key]), at + ' 原始资料带读缺少 ' + key);
+        check(step.objects?.includes(step.reading.object), at + ' 带读原件未在本段使用');
+      }
       const needs = new Set([...use, ...teach.flatMap(id => goals.get(id).requires)]);
       // All inputs must be available before this step starts.
       for (const id of needs) {

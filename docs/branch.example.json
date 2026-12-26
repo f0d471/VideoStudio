@@ -75,6 +75,13 @@
     },
     {
       "id": "fill",
+      "objects": ["vx"],
+      "reading": {
+        "object": "vx",
+        "excerpt": "kernel_main 普通分支的输出写回下标",
+        "guide": "对应销量表的天数和单价方案，标出输出的行号与列号。",
+        "inference": "固定一天，更换单价方案时，结果写入同一行的不同列。"
+      },
       "teach": [
         "matrix"
       ],

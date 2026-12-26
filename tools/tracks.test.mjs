@@ -13,6 +13,23 @@ onlyMatrix.steps=onlyMatrix.steps.slice(-1);
 onlyMatrix.design.targets=onlyMatrix.design.targets.slice(-1);
 delete onlyMatrix.design.branches;
 const data={knowledge,objects,dimensions,videos:[dot,onlyMatrix]};
+
+test('独立路径按自己的首集检查带读，原件必须在当前段落出现',()=>{
+  const d=structuredClone(data);
+  const step=d.videos[1].steps[0];
+  for(const key of ['object','excerpt','guide','inference']){
+    const copy=structuredClone(d);
+    delete copy.videos[1].steps[0].reading[key];
+    assert.throws(()=>audit(copy),/带读缺少/);
+  }
+  step.objects=[];
+  assert.throws(()=>audit(d),/带读原件/);
+  delete step.reading;
+  assert.deepEqual(audit(d).errors,[]);
+  assert.match(auditTracks(d,[{...track,videos:[onlyMatrix.id]}])[0].errors[0],/首集缺少/);
+  delete d.videos[0].steps[1].reading;
+  assert.match(audit(d).errors[0],/首集缺少/);
+});
 const track={id:'math',name:'数学',scope:'矩阵运算',motivation:'怎样确定输出形状？',
   goals:['matrix'],videos:[dot.id,onlyMatrix.id]};
 
