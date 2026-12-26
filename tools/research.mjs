@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {check, text, index, refs} from './records.mjs';
@@ -7,6 +7,33 @@ const kinds = new Map(Object.entries({
   book:'教材与专著', course:'大学课程', spec:'规范与手册',
   history:'经典论文与技术史', implementation:'工程实现与实验', frontier:'前沿研究'
 }));
+
+// Pilot records track a proposed use, independently of source inventory and course coverage.
+export function reviewPilots(pilots, knowledge, objects) {
+  index(pilots,'对象预实验');
+  const goals=index(knowledge,'知识'), sources=index(objects,'对象');
+  return pilots.map(p=>{
+    check(['candidate','adopted','deferred','rejected'].includes(p.status),p.id+' 状态无效');
+    for(const key of ['name','question','scope','vertical','transfer'])
+      check(text(p[key]),p.id+' 缺少 '+key);
+    check(refs(p.goals,goals,p.id).length,p.id+' 缺少目标');
+    refs(p.objects,sources,p.id);
+    const roles=Object.entries(p.roles??{});
+    check(roles.length&&roles.every(([k,v])=>['核心研究','应用','基础教学','艺术表达'].includes(k)&&text(v)),p.id+' 角色无效');
+    const missing=[];
+    for(const key of ['engineering','teaching','visual']){
+      const stage=p[key];
+      check(text(stage?.plan),p.id+' 缺少预实验设计 '+key);
+      if(!text(stage.evidence)||!text(stage.result)) missing.push(key);
+    }
+    if(p.status!=='candidate') check(text(p.reason),p.id+' 缺少决定理由');
+    if(p.status==='adopted'){
+      check(!missing.length,p.id+' 采用前缺少证据或结果 '+missing.join('、'));
+      check(text(p.decision),p.id+' 缺少采用决定出处');
+    }
+    return {id:p.id,name:p.name,status:p.status,missing};
+  });
+}
 
 export function review({findings, needs, reviews, knowledge, topics}) {
   const areas = index(topics, '研究专题');
@@ -81,6 +108,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2);
   const dir = args.find(a => !a.startsWith('--')) ?? 'courses/gpu';
   const load = file => JSON.parse(readFileSync(resolve(dir, file + '.json'), 'utf8'));
+  if(existsSync(resolve(dir,'research/pilots.json'))){
+    const pilots=reviewPilots(load('research/pilots'),load('knowledge'),load('objects'));
+    for(const p of pilots) console.log('对象预实验',p.id,p.name,p.status,'| 未登记完整结果',p.missing.join('、')||'无');
+  }
   const {pending, decisions, coverage} = review({
     topics:load('research/topics'),
     findings:load('research/findings'), needs:load('research/needs'),

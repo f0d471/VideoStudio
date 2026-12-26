@@ -1,6 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {review} from './research.mjs';
+import {review,reviewPilots} from './research.mjs';
+import pilots from '../courses/gpu/research/pilots.json' with {type:'json'};
+import knowledge from '../courses/gpu/knowledge.json' with {type:'json'};
+import objects from '../courses/gpu/objects.json' with {type:'json'};
+
+test('预实验记录完整也不会自动采用，采用须三类结果及决定出处',()=>{
+  const p=structuredClone(pilots[0]);
+  const run=()=>reviewPilots([p],knowledge,objects)[0];
+  const parts=['engineering','teaching','visual'];
+  p.status='candidate';
+  for(const k of parts) p[k]={plan:'测试计划'};
+  assert.deepEqual(run().missing,parts);
+  for(const k of parts) Object.assign(p[k],{evidence:'测试位置 '+k,result:'测试记录'});
+  assert.equal(run().status,'candidate');
+  Object.assign(p,{status:'adopted',reason:'测试理由',decision:''});
+  assert.throws(run,/出处/);
+  p.decision='测试决定';
+  assert.equal(run().status,'adopted');
+  for(const k of parts) for(const field of ['evidence','result']){
+    const prior=p[k][field];
+    p[k][field]='';
+    assert.throws(run,/缺少证据/);
+    p[k][field]=prior;
+  }
+});
+test('角色按任务选择，拒绝失效引用，暂缓可保留未完成项',()=>{
+  const p={...pilots[0],roles:{艺术表达:'用于验证观察位置'},status:'deferred',reason:'待补证'};
+  const run=patch=>reviewPilots([{...p,...patch}],knowledge,objects);
+  assert.equal(run({})[0].status,'deferred');
+  for(const key of ['objects','goals']) assert.throws(()=>run({[key]:['missing']}),/未定义/);
+  for(const key of ['scope','transfer','vertical','reason']) assert.throws(()=>run({[key]:''}),/缺少/);
+  assert.throws(()=>run({roles:{其他:'未约定'}}),/角色/);
+});
 
 function sample() {
   return {
