@@ -1,0 +1,16 @@
+{
+  "mode":"experiment",
+  "context":{"type":"experiment","course":"gpu","work":"pavilion","scene":"edge"},
+  "tasks":[
+    {"id":"trace","tool":"核对仿真记录","revision":"mac-v1","requires":[]},
+    {"id":"view","tool":"局部渲染","revision":"edge-v2","requires":["trace"]},
+    {"id":"review","tool":"独立审阅","revision":"review-v1","requires":["view"]}
+  ],
+  "checks":[
+    {"id":"MAC-01","task":"trace","risk":"normal","proves":"四条已录制向量满足整数乘加与使能关系","limit":"未重跑 RTL，未穷举位宽边界","fix":"对照 mac.sv 和 mac.csv，复查输入与采样时刻",
+      "result":{"status":"pass","revision":"mac-v1","evidence":"film02/film.test.mjs 与 points.mjs 读取 mac.csv，更新值 8、23、23、8"}},
+    {"id":"MAC-02","task":"view","risk":"normal","rule":"FEEDBACK-001","proves":"时钟、提示与寄存器值使用同一事件，复查写入与保持","limit":"只比较采样帧局部变化，无法判定文字内容","fix":"复查 macView 和 draw.mjs 的 mac-proof 帧对",
+      "result":{"status":"pass","revision":"edge-v2","inputs":{"trace":"mac-v1"},"evidence":"draw.mjs mac-proof，edge 126/128、316/318 写入，hold 168/170 保持。消除标记与写入分别判断的风险。"}},
+    {"id":"MAC-03","task":"review","risk":"high","proves":"独立复查上升沿语义及画面表达","limit":"仅覆盖乘加局部","fix":"独立读取 RTL，对照时序和实际画面，记录复核人和依据"}
+  ]
+}

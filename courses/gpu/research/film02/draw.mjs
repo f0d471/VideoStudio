@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {roof,X,Y,med,mac,sectors,lab,runs} from './points.mjs'
+import {macView} from './mac-view.mjs'
 const {createCanvas}=createRequire(new URL('../art01/package.json',import.meta.url))('@napi-rs/canvas')
 const out='../../../../out/round2/',tl=JSON.parse(fs.readFileSync(out+'timeline.json'))
 const canvas=createCanvas(1920,1080),c=canvas.getContext('2d')
@@ -156,6 +157,23 @@ function draw(k,f){
 }
 
 const arg=process.argv.slice(2)
+if(arg[0]==='mac-proof'){
+ const {default:assert}=await import('node:assert/strict')
+ const sample=(k,f)=>{
+  draw(k,f)
+  const crop=(x,y,w,h)=>Buffer.from(c.getImageData(x,y,w,h).data)
+  return {value:crop(1290,450,172,90),clock:crop(460,750,350,125),label:crop(1000,345,175,90)}
+ }
+ for(const [k,part,position,write] of [['edge',1,.46,true],['edge',3,.35,true],['hold',1,.645,false]]){
+  const [start,end]=tl[k].parts[part]
+  const f=2*Math.ceil((start+(end-start)*position)/2)
+  const before=sample(k,f-2),after=sample(k,f)
+  for(const key of ['clock','value','label'])
+   assert.equal(!before[key].equals(after[key]),key==='clock'||write,k+' @'+f+' '+key)
+  console.log(k,f-2,f,write?'写入':'保持')
+ }
+ process.exit(0)
+}
 for(const k of arg.slice(1).length?arg.slice(1):Object.keys(titles)){
  const n=tl[k].n
  if(arg[0]=='proof'){
@@ -262,10 +280,7 @@ function engineering(k,s,t,id,u,go){
   return
  }
  if(['rtl','edge','hold'].includes(k)){
-  const q=k=='rtl'?0:k=='hold'?2:s>=1.92?1:0
-  const [a,b,en,old,p,sum,after]=mac[q]
-  const high=k=='hold'?go(1.62,.05):k=='rtl'?0:q?go(3.33,.04):go(1.44,.04)
-  const val=high>.5?after:old
+  const {a,b,en,old,p,sum,after,high,val}=macView(k,s)
   mid('8 位有符号输入',283,268,32)
   ;[a,b].forEach((v,i)=>{dot([225,376+i*151],50,blue);mid(v,225,376+i*151,47,paper);arrow([291,376+i*151],[434,437+i*38],ink,4)})
   dot([512,454],69,ink);mid('×',512,449,72,paper)

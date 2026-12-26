@@ -4,6 +4,16 @@ import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const {X,Y,mac,sectors,med,runs}=await import('./points.mjs')
+const {macView}=await import('./mac-view.mjs')
+test('时钟标记、写入提示和显示值共用边沿，禁写时保留旧值',()=>{
+ for(const [shot,s,old,value] of [['edge',1.46,0,8],['edge',3.35,8,23],['hold',1.645,23,23]]){
+  const before=macView(shot,s-.001),after=macView(shot,s)
+  assert.deepEqual([before.high,before.val,after.high,after.val],[false,old,true,value])
+ }
+ assert.equal(macView('hold',2).sum,104)
+ assert.equal(macView('rtl',5).val,0)
+ assert.throws(()=>macView('edge',NaN))
+})
 test('六个 CUDA 顶点与两个有序变换逐列一致',()=>{
  for(let i=0;i<6;i++){
   let x=X[i],y=X[i+6]
