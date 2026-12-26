@@ -10,7 +10,7 @@
 | 工程研究与技术动画 | [跨层观察、证据范围与三种时间](observation.md) |
 | 系统教学 | [学习路径](learning-path.md)、[对象选择与预实验](objects.md)、[游戏的教学职责](games.md)、[设计书](lesson.md)、[叙事](narrative.md)、[学习验证](assessment.md) |
 | 学科与课程 | [GPU 入门](../courses/gpu/entry.md)、[深度](../courses/gpu/depth.md)、[课程专属索引](../courses/gpu/rules.json) |
-| 表达与交付 | [教学方法](teaching.md)、[中文技术讲解](language.md)、[视觉语言](visual-language.md)、[动画与摄影](motion.md)、[SDR 交付](quality.md#sdr-001) |
+| 表达与交付 | [教学方法](teaching.md)、[中文技术讲解](language.md)、[视觉语言](visual-language.md)、[数学动画与抽象图形语言](math-animation.md)、[动画与摄影](motion.md)、[SDR 交付](quality.md#sdr-001) |
 | 信息设计 | [标题、字幕与技术信息](information.md)、[课程目录](information.md#目录与片内显示) |
 | 作品与局部场景 | 查对应作品的设计书、制作记录和原始反馈。例如[水榭](../courses/gpu/research/film02/README.md) |
 
