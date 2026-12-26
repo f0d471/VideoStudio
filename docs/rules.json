@@ -14,6 +14,13 @@
     "evidence":"已有设计规范，学习效果待试学。","review":"发现必需的外部操作时复查。"
   },
   {
+    "id":"ZH-REVIEW-001","when":{"type":"lesson","capability":["zh-narration"]},"level":"默认方案",
+    "requirement":"对照教学目标追查关键推理，朗读或试听，再与动态分镜合看。",
+    "reason":"发现未解释的术语、因果缺口和观众无法定位的指代。","source":"docs/language.md，第 38 问",
+    "boundary":"审阅方法可替换，五项已确认原则保留。","verify":"复查关键判断的前提、读音、画面对应和术语应用。",
+    "evidence":"流水线讨论样稿获得方向认可，尚未试学。","review":"出现听不懂、看不清对象或无法迁移的反馈时复查。"
+  },
+  {
     "id":"MATH-001","when":{"capability":["derivation"]},"level":"强制约束",
     "requirement":"交代数学推导的条件和关键步骤。",
     "reason":"条件改变可能使结论失效。","source":"docs/teaching.md 数学教学",

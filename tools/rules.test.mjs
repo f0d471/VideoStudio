@@ -6,6 +6,15 @@ import {changes} from './rule-changes.mjs';
 const math = {type:'lesson',subject:['math'],capability:['derivation','zh-narration']};
 const ids = context => applicable(context).map(r=>r.id);
 
+test('中文教学审阅跨课程复用，保留课程专属要求的边界',()=>{
+  const id='ZH-REVIEW-001';
+  assert.equal(applicable(math).find(r=>r.id===id).level,'默认方案');
+  assert.ok(ids({...math,course:'gpu'}).includes(id));
+  assert.ok(!ids({...math,type:'art-study'}).includes(id));
+  assert.ok(!ids({...math,capability:['derivation']}).includes(id));
+  assert.ok(!ids(math).includes('GPU-ZH-001'));
+});
+
 test('试验与候选可供比较，暂停与归档保留历史并退出选取',()=>{
   const rule=applicable(math).find(r=>r.id==='TITLE-001');
   for(const state of ['暂停','归档']){
