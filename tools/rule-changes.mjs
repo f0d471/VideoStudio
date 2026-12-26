@@ -26,7 +26,7 @@ export function changes(before, after) {
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const cwd=fileURLToPath(new URL('../',import.meta.url));
-  const base=process.argv[2] ?? 'dd4134f28530f9244c096157430a9247b4218e6d';
+  const base=process.argv[2] ?? 'bfc07cc69d432020b42ead28d7a37ba230095229';
   check(/^[a-f0-9]{7,40}$/.test(base),'请输入已核对的基线提交哈希');
   const git=(...args)=>execFileSync('git',args,{cwd,encoding:'utf8'});
   const files=git('ls-tree','-r','--name-only',base).split(/\r?\n/)
