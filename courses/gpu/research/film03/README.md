@@ -1,13 +1,13 @@
 # 第三轮实验制作工程
 
-[研究结论](../round3.md) · [设计](design.md) · [完整讲稿](script.txt) · [审片](../../../../out/round3/index.html)
+[研究结论](../round3.md) · [设计](design.md) · [完整讲稿](script.txt) · [审片](../../../../out/gpu/research/round3/index.html)
 
 ## 复现环境
 
 在仓库根目录的 PowerShell 7 启动。使用共享 Python 3.12 的 moderngl 5.12、glcontext 3.3.0、numpy 2.2.6 和 pillow 11.3 环境，实际版本以本机导入为准。需要 Windows 微软雅黑和 Consolas、OpenGL 4.3、FFmpeg 与 ffprobe、NVENC、Node 24。图形上下文是 Intel RaptorLake-S Mobile，计算另用 GeForce RTX 4060 Laptop，驱动 616.87。保留配音缓存即可离线重建。审片目录为本机输出，Git 不收录媒体。首次配置可参照[前轮环境](../film02/README.md)。
 
 ~~~powershell
-New-Item -ItemType Directory -Force assets/voice/round3,out/round3 | Out-Null
+New-Item -ItemType Directory -Force assets/voice/round3,out/gpu/research/round3 | Out-Null
 $env:UV_CACHE_DIR="$pwd/.runtime/uv"
 $env:PYTHONPATH="$pwd/.runtime/lib"
 $py=uv python find 3.12

@@ -138,7 +138,8 @@ export function auditTracks(data, tracks) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const dir = process.argv[2] ?? 'courses/gpu';
+  const dir = process.argv[2];
+  if (!dir || dir.startsWith('-')) throw new Error('请指定课程目录 courses/<id>');
   const load = key => JSON.parse(readFileSync(resolve(dir, key + '.json'), 'utf8'));
   const dimensions = existsSync(resolve(dir, 'dimensions.json')) ? load('dimensions') : [];
   const objects = load('objects');

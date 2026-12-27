@@ -2,7 +2,7 @@ import {createCanvas} from '@napi-rs/canvas'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import fs from 'node:fs'
-const dir='../../../../out/round1/'
+const dir='../../../../out/gpu/research/round1/'
 fs.mkdirSync(dir,{recursive:true})
 const rows=fs.readFileSync('../gemm.csv','utf8').trim().split(/\r?\n/).slice(1).map(s=>s.split(','))
 const median=(n,b)=>rows.filter(r=>+r[0]===n&&r[1]===b).map(r=>+r[3]).sort((a,b)=>a-b)[3]

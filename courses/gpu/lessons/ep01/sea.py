@@ -147,4 +147,4 @@ def view(mode='old',az=.46,alt=.88,dist=7,target=2.25):
  return render(coast(mode),az,alt,dist,(0,target,0),stage=0)
 if __name__=='__main__':
  for k,a,d in [('old',.24,14),('stale',1.43,5),('new',1,5)]:
-  im,m=view(k,.36,a,d);im.resize((760,427)).save('../../../../out/ep01/'+k+'.jpg')
+  im,m=view(k,.36,a,d);im.resize((760,427)).save('../../../../out/gpu/lessons/ep01/'+k+'.jpg')

@@ -1,17 +1,17 @@
 # 统一规范入口
 
-接手先读 [README](../README.md) 和[决策原文](decisions.md)中相关决定。按本次任务查下表，运行选取工具，对照输出核实是否漏选维度，再读对应原文。首批索引只覆盖代表性规则，未收录的已确认决定仍然有效。
+接手先读 [README](../README.md) 和[决策原文](history/decisions.md)中相关决定。按本次任务查下表，运行选取工具，对照输出核实是否漏选维度，再读对应原文。首批索引只覆盖代表性规则，未收录的已确认决定仍然有效。
 
 | 职责 | 规范与依据 |
 |---|---|
-| 通用工作流 | [生产交接](production.md)、[研究](research.md)、[质量改进与案例](quality.md) |
-| 原创实验世界 | [建设方向、职责与接入检查](worlds.md) |
-| 艺术指导 | [艺术品质、独立创作与三类审阅](art-research.md#艺术品质与独立艺术指导) |
-| 工程研究与技术动画 | [跨层观察、证据范围与三种时间](observation.md)、[工程结构、数据流与硬件行为](engineering-views.md) |
-| 系统教学 | [学习路径](learning-path.md)、[对象选择与预实验](objects.md)、[游戏的教学职责](games.md)、[设计书](lesson.md)、[叙事](narrative.md)、[学习验证](assessment.md) |
+| 通用工作流 | [生产交接](studio/production.md)、[研究](research/research.md)、[质量改进与案例](studio/quality.md) |
+| 原创实验世界 | [建设方向、职责与接入检查](visual/worlds.md) |
+| 艺术指导 | [艺术品质、独立创作与三类审阅](research/art-research.md#艺术品质与独立艺术指导) |
+| 工程研究与技术动画 | [跨层观察、证据范围与三种时间](visual/observation.md)、[工程结构、数据流与硬件行为](visual/engineering-views.md) |
+| 系统教学 | [学习路径](teaching/learning-path.md)、[对象选择与预实验](teaching/objects.md)、[游戏的教学职责](visual/games.md)、[设计书](teaching/lesson.md)、[叙事](teaching/narrative.md)、[学习验证](teaching/assessment.md) |
 | 学科与课程 | [GPU 入门](../courses/gpu/entry.md)、[深度](../courses/gpu/depth.md)、[课程专属索引](../courses/gpu/rules.json) |
-| 表达与交付 | [教学方法](teaching.md)、[中文技术讲解](language.md)、[视觉语言](visual-language.md)、[数学动画与抽象图形语言](math-animation.md)、[动画与摄影](motion.md)、[视听创作](audiovisual.md)、[SDR 交付](quality.md#sdr-001) |
-| 信息设计 | [标题、字幕与技术信息](information.md)、[课程目录](information.md#目录与片内显示) |
+| 表达与交付 | [教学方法](teaching/teaching.md)、[中文技术讲解](teaching/language.md)、[视觉语言](visual/visual-language.md)、[数学动画与抽象图形语言](visual/math-animation.md)、[动画与摄影](visual/motion.md)、[视听创作](visual/audiovisual.md)、[SDR 交付](studio/quality.md#sdr-001) |
+| 信息设计 | [标题、字幕与技术信息](visual/information.md)、[课程目录](visual/information.md#目录与片内显示) |
 | 作品与局部场景 | 查对应作品的设计书、制作记录和原始反馈。例如[水榭](../courses/gpu/research/film02/README.md) |
 
 ## 选取本次需要的规则
@@ -30,7 +30,7 @@ node tools/rules.mjs type=art-study capability=miniature work=study scene=wide
 
 ## 如何保留经验
 
-每条长期规则分别写明适用条件 when、约束强度 level、核验方法 verify。另写唯一 id、具体要求 requirement、保护的价值 reason、依据 source、适用边界与例外 boundary、历史结果 evidence 和重评条件 review。按[质量改进](quality.md)维护案例和复测。新增课程可在自己的目录中维护同格式索引。
+每条长期规则分别写明适用条件 when、约束强度 level、核验方法 verify。另写唯一 id、具体要求 requirement、保护的价值 reason、依据 source、适用边界与例外 boundary、历史结果 evidence 和重评条件 review。按[质量改进](studio/quality.md)维护案例和复测。新增课程可在自己的目录中维护同格式索引。
 
 | 强度 | 在适用范围内怎样执行 |
 |---|---|
@@ -49,7 +49,7 @@ node tools/rules.mjs type=art-study capability=miniature work=study scene=wide
 2. 每项自动指标须能从 verify 追溯到 reason。若为了通过检查而增加无用字幕或多余镜头，应复查指标和误报。
 3. Agent 可以主动在独立实验中挑战默认方案，保留原版对照，提出有证据的改进建议。
 4. 普通工程实现可根据证据优化。更改创作者明确要求或核心原则，包括缩小适用范围、放松验收和停用，须先取得本人确认。索引未收录或强度标注有误时仍需遵守原决定。
-5. 重要作品完成后，按[交付复盘](review.md#交付复盘)检查教学、艺术、工程和规范对作品的实际影响。
+5. 重要作品完成后，按[交付复盘](studio/review.md#交付复盘)检查教学、艺术、工程和规范对作品的实际影响。
 
 ### 从观察到退出
 
@@ -65,6 +65,6 @@ node tools/rules.mjs type=art-study capability=miniature work=study scene=wide
 
 ### 修改规范时的检查
 
-运行 `node tools/rule-changes.mjs`，默认对照第 40 问提交 bfc07cc。工具比较 Git 基线和工作树中共享及各课程索引，包含当前作品没选到的条目。新增、删除或改变强制项的执行条件会返回非零。只补充证据、重评条件或历史时列出差异供复核。经确认变更后，在[决策原文](decisions.md)留据，再以已核实的提交哈希更新基线。可传哈希做临时对照。需要本机有对应 Git 历史。
+运行 `node tools/rule-changes.mjs`，默认对照第 40 问提交 bfc07cc。工具比较 Git 基线和工作树中共享及各课程索引，包含当前作品没选到的条目。新增、删除或改变强制项的执行条件会返回非零。只补充证据、重评条件或历史时列出差异供复核。经确认变更后，在[决策原文](history/decisions.md)留据，再以已核实的提交哈希更新基线。可传哈希做临时对照。需要本机有对应 Git 历史。
 
 这项检查不能判断授权真伪、正文含义和检查器实现是否改变，审阅变更时还要比对决策、规范正文和回归案例。

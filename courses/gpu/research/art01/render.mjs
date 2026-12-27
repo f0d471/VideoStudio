@@ -4,7 +4,7 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 const mode=process.argv[2]||'clay', proof=process.argv.includes('proof'), flat=mode==='plan', ink=mode==='print'
 const W=1920,H=1080,F=24,L=22,canvas=createCanvas(W,H), c=canvas.getContext('2d')
-const dir='../../../../out/round1/'
+const dir='../../../../out/gpu/research/round1/'
 fs.mkdirSync(dir,{recursive:true})
 const PI=Math.PI, mix=(x,y,t)=>x+(y-x)*t
 let seed=1

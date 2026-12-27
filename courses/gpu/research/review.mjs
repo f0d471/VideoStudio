@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process'
 import {dirname,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const base=dirname(fileURLToPath(import.meta.url))
-const output=resolve(base,'../../../out/round1')
+const output=resolve(base,'../../../out/gpu/research/round1')
 fs.mkdirSync(output,{recursive:true})
 const read=f=>JSON.parse(fs.readFileSync(resolve(base,f+'.json'),'utf8'))
 const goals=read('round1-knowledge'), needs=read('needs'),sources=read('findings'),decisions=read('reviews')

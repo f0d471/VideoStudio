@@ -12,7 +12,7 @@ def links(k):
  return f'<a href="{k}.mp4">{labels[k]}　{stamp(qc[k]["sec"])}</a>'
 html="""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第三轮 · 作品审阅</title>
 <style>body{max-width:1240px;margin:auto;padding:3vw;background:#0d1623;color:#faf3df;font:17px/1.7 'Microsoft YaHei',sans-serif}h1{font-size:clamp(32px,5vw,72px);margin:0}h2{margin-top:65px}video,img{width:100%;display:block;margin:14px 0;border-radius:6px;background:#080d14;aspect-ratio:16/9}a{color:#99e5db;text-decoration:none;margin-right:16px}button,select{background:#213850;color:white;font:inherit;cursor:pointer;border:0;padding:6px 12px;margin:4px}button:hover{background:#305870}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}details{margin:16px 0;color:#c8d5dc}summary{cursor:pointer}p{color:#c8d5dc}small{color:#c8914e}</style>
-<a href="Studio.mp4">连续播放 · 26 章</a><br><small>ARCHITECTURE STUDIO　 /　 03</small><h1>队列、空间与并行计算</h1><p>研究作品　·　1080p　·　24 fps</p>"""
+<a href="Studio.mp4">连续播放 · 26 章</a><br><small>VideoStudio　 /　 03</small><h1>队列、空间与并行计算</h1><p>研究作品　·　1080p　·　24 fps</p>"""
 html+=''.join(f'<a href="#{k}">{labels[k]}</a>' for k in titles)+'<a href="#arts">艺术短片</a><a href="#ab">同步对照</a><a href="#lang">叙述对照</a><a href="qc.json">检测记录</a>'
 for k in titles:
  cues=json.loads((out/(k+'.json')).read_text(encoding='utf8'))

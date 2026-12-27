@@ -106,7 +106,8 @@ export function review({findings, needs, reviews, knowledge, topics}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  const dir = args.find(a => !a.startsWith('--')) ?? 'courses/gpu';
+  const dir = args.find(a => !a.startsWith('--'));
+  if (!dir || dir.startsWith('-')) throw new Error('请指定课程目录 courses/<id>');
   const load = file => JSON.parse(readFileSync(resolve(dir, file + '.json'), 'utf8'));
   if(existsSync(resolve(dir,'research/pilots.json'))){
     const pilots=reviewPilots(load('research/pilots'),load('knowledge'),load('objects'));

@@ -3,13 +3,14 @@ import sys,subprocess as sp,json,wave,hashlib,math
 import numpy as np
 sys.path.insert(0,str(Path('../../../../tools').resolve()))
 from voice_asset import asset_path
-out=Path('../../../../out/ep01')
+out=Path('../../../../out/gpu/lessons/ep01')
 voice=Path('../../../../assets/voice/ep01')
 script={k:s.split('/') for k,s in (l.split('|') for l in Path('script.txt').read_text('utf8').splitlines())}
 def stamp(f):
  ms=round(f/24*1000)
  return f'00:{ms//60000:02}:{ms//1000%60:02},{ms%1000:03}'
 def mixdown():
+ out.mkdir(parents=True,exist_ok=True)
  cues=[];speech=[];srt=[];t=0;hashes={}
  rng=np.random.default_rng(87)
  for k,lines in script.items():

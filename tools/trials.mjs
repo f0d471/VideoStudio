@@ -23,7 +23,8 @@ export function reportTrials(knowledge, attempts) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [, , course = 'courses/gpu', path] = process.argv;
+  const [, , course, path] = process.argv;
+  if (!course || course.startsWith('-')) throw new Error('请指定课程目录 courses/<id>');
   const read = file => JSON.parse(readFileSync(file, 'utf8'));
   for (const line of reportTrials(read(resolve(course,'knowledge.json')), path ? read(path) : []))
     console.log(line);

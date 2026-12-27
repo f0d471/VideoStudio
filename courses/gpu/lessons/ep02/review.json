@@ -1,0 +1,138 @@
+{
+  "mode": "release",
+  "context": {
+    "type": "lesson",
+    "course": "gpu",
+    "subject": [
+      "architecture"
+    ],
+    "capability": [
+      "zh-narration"
+    ],
+    "profile": "sdr-001"
+  },
+  "tasks": [
+    {
+      "id": "design",
+      "tool": "P5 教学设计与隔离实验",
+      "revision": "p5-r2",
+      "requires": []
+    },
+    {
+      "id": "film",
+      "tool": "EP02 正式成片",
+      "revision": "p6-r2",
+      "requires": [
+        "design"
+      ]
+    },
+    {
+      "id": "audience",
+      "tool": "独立审片",
+      "revision": "rc2",
+      "requires": [
+        "film"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "FEEDBACK-001",
+      "rule": "FEEDBACK-001",
+      "task": "design",
+      "risk": "normal",
+      "proves": "从着色器原件生成教材代码。剖面横移、镜头上升后再标注坑底，区分外表面、剖面和内壁。",
+      "limit": "不代替独立审美与试学评价",
+      "fix": "检查 world.py 与 scenes.py 的投影、方向标尺与安全区",
+      "result": {
+        "status": "pass",
+        "revision": "p5-r2",
+        "evidence": "verify.py 核查真实着色器、各方向和 16 号格切面的 +z 位。补录输出顺序、角块与阴影适用条件。"
+      }
+    },
+    {
+      "id": "LESSON-001",
+      "rule": "LESSON-001",
+      "task": "design",
+      "risk": "normal",
+      "proves": "教学设计与定稿讲稿完整覆盖从题设、推导到迁移与解答",
+      "limit": "真人试学未开展",
+      "fix": "复核 design.md 与 script.txt",
+      "result": {
+        "status": "pass",
+        "revision": "p5-r2",
+        "evidence": "25 个导航点、194 句；列表、正反编号、同面数不同方向、逐位掩码、反查修改范围、角块、空腔、棱上移除及光照迁移。"
+      }
+    },
+    {
+      "id": "GPU-001",
+      "rule": "GPU-001",
+      "task": "design",
+      "risk": "normal",
+      "proves": "GPU 计算着色器全量/局部与独立 CPU 参考 225 组逐格逐方向一致",
+      "limit": "未做帧率性能推断，本集聚焦几何状态与更新范围",
+      "fix": "复核 experiment.py、verify.py 与 trace.json",
+      "result": {
+        "status": "pass",
+        "revision": "p5-r2",
+        "evidence": "Intel(R) RaptorLake-S Mobile Graphics Controller OpenGL 4.3 实测 n=1..5 共 225 例零差异；python.html §3.1.3 与 mesh.py 哈希及摘录通过 verify.py。"
+      }
+    },
+    {
+      "id": "GPU-ZH-001",
+      "rule": "GPU-ZH-001",
+      "task": "design",
+      "risk": "normal",
+      "proves": "原创中文旁白禁用词扫描",
+      "limit": "扫描覆盖文本。抽听重点片段，未做逐字听写。",
+      "fix": "运行 node tools/language.mjs courses/gpu/lessons/ep02/script.json",
+      "result": {
+        "status": "pass",
+        "revision": "p5-r2",
+        "evidence": "阻断 0、复核 0、提示 0；无 4×4×4、96、102。"
+      }
+    },
+    {
+      "id": "CAPTION-001",
+      "rule": "CAPTION-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "194 句录音与字幕的对应关系、混音区间及成片字幕区匹配",
+      "limit": "图像和波形核对不能验证全部读音，独立人工审片待完成。",
+      "fix": "复查 score.py、film.py 与 deliver.py",
+      "result": {
+        "status": "pass",
+        "revision": "p6-r2",
+        "inputs": {
+          "design": "p5-r2"
+        },
+        "evidence": "194 句，21867 帧。除片头 53 帧外，字幕区逐帧对照最高 RMS 0.9941，逐句音频最低相关系数 0.99961。 SHA-256 8e9005ab9abae0d2e2b62b9f7e72dc71ba76daaf1e61c659de465e5a61601c29"
+      }
+    },
+    {
+      "id": "SDR-001",
+      "rule": "SDR-001",
+      "task": "film",
+      "risk": "normal",
+      "proves": "最终交付文件符合 BT.709 H.264 SDR 配置且无黑帧",
+      "limit": "目标播放器本机色彩策略仍影响观看",
+      "fix": "复查 tools/sdr709.py 与 delivery.json",
+      "result": {
+        "status": "pass",
+        "revision": "p6-r2",
+        "inputs": {
+          "design": "p5-r2"
+        },
+        "evidence": "BT.709 SDR H.264 yuv420p tv。画面最低标准差 13.04。check_shots.py 复核 15 帧，坑底蓝色与石板亮度变化通过。 SHA-256 8e9005ab9abae0d2e2b62b9f7e72dc71ba76daaf1e61c659de465e5a61601c29"
+      }
+    },
+    {
+      "id": "EP02-independent",
+      "task": "audience",
+      "risk": "high",
+      "proves": "独立复核教学解释、艺术完成度与陌生任务迁移效果",
+      "limit": "未经创作者审片前 videos.json 保留 planned",
+      "fix": "交由创作者审阅 EP02-review.mp4 并记录意见"
+    }
+  ]
+}

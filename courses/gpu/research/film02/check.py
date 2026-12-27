@@ -2,7 +2,7 @@ import subprocess as sp,json,os,pathlib,math,hashlib,sys
 from PIL import Image,ImageDraw
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / 'tools'))
 import sdr709
-R=pathlib.Path('../../../../out/round2')
+R=pathlib.Path('../../../../out/gpu/research/round2')
 os.chdir(R)
 movie='WaterPavilion-709.mp4'
 timeline=json.loads(pathlib.Path('timeline.json').read_text(encoding='utf8'))

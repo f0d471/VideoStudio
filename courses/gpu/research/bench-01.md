@@ -35,8 +35,8 @@
 从新仓库根目录在 PowerShell 执行。先确保本机有微软雅黑、ffmpeg、ffprobe、Node 与 NVENC。生成网页另需本地原件和 Poppler。重新测量的表格单独保存，避免覆盖拍片时的读数。
 
 ~~~powershell
-New-Item -ItemType Directory -Force out/round1
-pwsh -NoProfile -File courses/gpu/research/gemm.ps1 > out/round1/repeat.csv
+New-Item -ItemType Directory -Force out/gpu/research/round1
+pwsh -NoProfile -File courses/gpu/research/gemm.ps1 > out/gpu/research/round1/repeat.csv
 Push-Location courses/gpu/research/art01
 npm ci --ignore-scripts --no-fund --no-audit
 node render.mjs clay

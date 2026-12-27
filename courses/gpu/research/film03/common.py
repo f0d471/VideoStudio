@@ -3,7 +3,7 @@ import math,random,functools,json
 from pathlib import Path
 from math import sin,cos,pi
 cache=functools.lru_cache
-out=Path('../../../../out/round3')
+out=Path('../../../../out/gpu/research/round3')
 ink='#152942';paper='#f3f6f1';blue='#10689b';red='#bc4027';jade='#007666';grey='#566e80';gold='#ffb625';white='#fff8dc'
 def ease(t):
  t=max(0,min(1,t));return t*t*(3-2*t)

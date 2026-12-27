@@ -1,7 +1,7 @@
 import numpy as np,moderngl as gl,math,random,sys,subprocess,json
 from pathlib import Path
 from PIL import Image,ImageDraw
-root=Path('../../../../out/round2')
+root=Path('../../../../out/gpu/research/round2')
 rng=random.Random(43); ctx=gl.create_standalone_context()
 print(ctx.info['GL_RENDERER'],flush=True)
 V=np.array

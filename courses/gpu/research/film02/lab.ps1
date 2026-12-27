@@ -1,4 +1,4 @@
-param([string]$OutputDirectory="$PSScriptRoot/../../../../out/round2/repeat")
+param([string]$OutputDirectory="$PSScriptRoot/../../../../out/gpu/research/round2/repeat")
 $ErrorActionPreference='Stop'
 # Share the driver bindings and baseline without executing the original benchmark.
 $raw=Get-Content "$PSScriptRoot/../gemm.ps1" -Raw

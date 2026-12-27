@@ -6,7 +6,7 @@ import {once} from 'node:events'
 import {roof,X,Y,med,mac,sectors,lab,runs} from './points.mjs'
 import {macView} from './mac-view.mjs'
 const {createCanvas}=createRequire(new URL('../art01/package.json',import.meta.url))('@napi-rs/canvas')
-const out='../../../../out/round2/',tl=JSON.parse(fs.readFileSync(out+'timeline.json'))
+const out='../../../../out/gpu/research/round2/',tl=JSON.parse(fs.readFileSync(out+'timeline.json'))
 const canvas=createCanvas(1920,1080),c=canvas.getContext('2d')
 const ink='#1d373b',red='#b14624',blue='#116a91',teal='#207864',pale='#a09987',light='#ddd6c6',paper='#fcf7e9',gold='#d79839'
 const lim=t=>Math.min(1,Math.max(0,t)),e=t=>lim(t)**2*(3-2*lim(t)),mix=(a,b,t)=>a+(b-a)*t

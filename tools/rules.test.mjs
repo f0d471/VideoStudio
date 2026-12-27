@@ -9,10 +9,8 @@ const ids = context => applicable(context).map(r=>r.id);
 test('中文教学审阅跨课程复用，保留课程专属要求的边界',()=>{
   const id='ZH-REVIEW-001';
   assert.equal(applicable(math).find(r=>r.id===id).level,'默认方案');
-  assert.ok(ids({...math,course:'gpu'}).includes(id));
   assert.ok(!ids({...math,type:'art-study'}).includes(id));
   assert.ok(!ids({...math,capability:['derivation']}).includes(id));
-  assert.ok(!ids(math).includes('GPU-ZH-001'));
 });
 
 test('试验与候选可供比较，暂停与归档保留历史并退出选取',()=>{
@@ -37,15 +35,6 @@ test('独立比较默认方案不改变正式要求，检查跨范围撤销和�
   assert.equal(changes([rule],[{...rule,evidence:'补充复验记录'}])[0].review,false);
 });
 
-test('作品类型、课程、学科与表达能力独立组合',()=>{
-  const gpu = {...math,course:'gpu',subject:['architecture','math']};
-  assert.ok(ids(gpu).includes('GPU-001'));
-  assert.ok(ids(gpu).includes('GPU-ZH-001'));
-  assert.ok(!ids({...math,course:'gpu'}).includes('GPU-001'));
-  assert.ok(!ids({...gpu,type:'art-study'}).includes('GPU-001'));
-  assert.ok(!ids(math).some(id=>id.startsWith('GPU-')));
-  for(const c of [math,gpu]) assert.ok(ids(c).includes('MATH-001'));
-});
 test('美术偏好与研究假设保留强度，发行配置按需选用',()=>{
   const art={type:'art-study',capability:['miniature']};
   assert.equal(applicable(art).find(r=>r.id==='ART-001').level,'艺术偏好');
@@ -64,5 +53,5 @@ test('局部规则要求同一作品和全部条件，拒绝范围与依据缺�
   assert.throws(()=>selectRules([rule],{type:'lesson',scene:'wide'}),/作品/);
   assert.throws(()=>selectRules([{...rule,source:''}],c),/source/);
   assert.throws(()=>selectRules([rule,rule],c),/重复/);
-  assert.throws(()=>applicable({...math,course:'../gpu'}),/无效范围/);
+  assert.throws(()=>applicable({...math,course:'../invalid'}),/无效范围/);
 });

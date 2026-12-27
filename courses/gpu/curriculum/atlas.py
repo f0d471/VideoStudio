@@ -34,8 +34,12 @@ def row(k):
 <details><summary>依据与验收</summary>{'<br>'.join(map(escape,claims))}<p>题目　{escape(a)}</p><p>核对　{escape(b)}</p></details></article>"""
 head="""<!doctype html><html lang="zh"><meta charset="utf-8"><title>GPU 体系结构 · 学习地图</title>
 <style>body{max-width:1080px;margin:auto;padding:4vw;background:#f6f6f2;color:#162837;font:17px/1.75 system-ui,'Microsoft YaHei'}a,summary{color:#005d75;cursor:pointer}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}header{position:sticky;top:0;background:#f6f6f2;padding:12px 0}input,select{font:inherit;max-width:44%;padding:6px}article{border-top:1px solid #cad6d9;padding:18px 0}h3{margin:5px 0}h2{margin-top:45px}small{color:#536b75}article,section{scroll-margin-top:100px}:target{background:#fff1be}summary{width:fit-content}details{padding:6px 0}section>p{max-width:850px}b{color:#963c22}</style>
-<h1>GPU 体系结构 · 学习地图</h1><p>课程规划　/　尚无正式成片。选择学科可筛选主责目标，点击前置可跨学科追溯。原件链接指向本机资料库，网页快照可能缺图。</p>"""
-page=[head,'<nav>']
+<h1>GPU 体系结构 · 学习地图</h1><p>选择学科可筛选主责目标，点击前置可跨学科追溯。原件链接指向本机资料库，网页快照可能缺图。</p>"""
+page=[head]
+for player in sorted((root/'out/gpu/lessons').glob('*/index.html')):
+    if player.with_name(player.parent.name.upper()+'-review.mp4').is_file():
+        page.append(f'<a href="lessons/{escape(player.parent.name)}/index.html">本机审阅 · {escape(player.parent.name.upper())}</a>　')
+page.append('<nav>')
 for u in units:page.append(f'<a href="#{u["id"]}">{u["id"][1:]}　{u["name"]}</a>')
 page.append('</nav><header><select id="track"><option value="">全部学科</option>'+''.join(f'<option value="{k}">{t["name"]}</option>' for k,t in tracks.items())+'</select> <input type="search" placeholder="搜索概念、出处或验收题" id="q"> <span id="count"></span></header>')
 for i,u in enumerate(units,1):
@@ -59,7 +63,7 @@ document.querySelector('#count').textContent=n+' 项'}
 track.onchange=q.oninput=filter;filter();
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){q.value=track.value='';filter()}})
 </script></html>""")
-p=root/'out/atlas.html'
-p.parent.mkdir(exist_ok=True)
+p=root/'out/gpu/atlas.html'
+p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text('\n'.join(page),encoding='utf8')
 print(p)

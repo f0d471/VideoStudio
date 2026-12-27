@@ -1,6 +1,6 @@
 # 第三轮研究 · 队列、空间与并行计算
 
-[连续播放](../../../out/round3/Studio.mp4) · [分片、双窗对照和逐句定位](../../../out/round3/index.html) · [实际解码帧](../../../out/round3/review.jpg) · [制作工程](film03/README.md) · [教学设计](film03/design.md) · [讲稿](film03/script.txt)
+[连续播放](../../../out/gpu/research/round3/Studio.mp4) · [分片、双窗对照和逐句定位](../../../out/gpu/research/round3/index.html) · [实际解码帧](../../../out/gpu/research/round3/review.jpg) · [制作工程](film03/README.md) · [教学设计](film03/design.md) · [讲稿](film03/script.txt)
 
 ## 这轮解决了哪些问题
 
@@ -10,7 +10,7 @@
 
 ## FIFO 与背压 · 4 分 38.75 秒
 
-[正片](../../../out/round3/FIFO.mp4) · [五拍图版](../../../out/round3/cycle.jpg) · [RTL](film03/queue.sv) · [波形一](film03/base.vcd) · [波形二](film03/swap.vcd)
+[正片](../../../out/gpu/research/round3/FIFO.mp4) · [五拍图版](../../../out/gpu/research/round3/cycle.jpg) · [RTL](film03/queue.sv) · [波形一](film03/base.vcd) · [波形二](film03/swap.vcd)
 
 * 00:00–01:00。码头装卸机停工。箱子到达、吊车松手、下游取走是三件事。通过时钟和两根握手信号说明交接的判据。类比只负责表现归属。机械运动需要时间，电路在时钟沿采样。
 * 01:00–01:51。第三拍到第五拍发送内容始终是丙。前两次队列没有接收，第三次才接收。波形图按上升沿前的采样值重绘，最下行显示更新后数量，不能用它读出组合逻辑延迟。
@@ -24,7 +24,7 @@
 
 ## 射线与网格遍历 · 4 分 13.79 秒
 
-[正片](../../../out/round3/Grid.mp4) · [几何和面集合](film03/checks.json) · [GPU 实验](film03/mesh.py) · [逐次计时](film03/mesh.json)
+[正片](../../../out/gpu/research/round3/Grid.mp4) · [几何和面集合](film03/checks.json) · [GPU 实验](film03/mesh.py) · [逐次计时](film03/mesh.json)
 
 * 00:00–00:42。保留原点 (0.5,5.8,0.4) 和方向 (1,−0.48,0.5)。准星位于三维视口的中心，外部相机观察同一条射线。俯视时先只保留 x、z。
 * 00:42–01:38。t 是参数，方向没有单位化。到第一条竖线要 0.5，到第一条横线要 1.2。先过竖线后只更新竖线的时刻，加一变成 1.5。横线仍是 1.2，因此第二步跨横线。遇到一条横线后加二。
@@ -43,7 +43,7 @@
 
 ## 并行归约 · 4 分 11.08 秒
 
-[正片](../../../out/round3/Sum.mp4) · [手写 PTX](film03/reduce.ptx) · [驱动调用](film03/cuda.py) · [160 个结果与主机计时](film03/gpu.json)
+[正片](../../../out/gpu/research/round3/Sum.mp4) · [手写 PTX](film03/reduce.ptx) · [驱动调用](film03/cuda.py) · [160 个结果与主机计时](film03/gpu.json)
 
 * 00:00–01:36。每次二元加法只减少一个待合并的数，因此 n 个输入需要 n−1 次有用合并。经过 d 层，至多覆盖 2 的 d 次方个输入。配对、奇数时保留末项，可以达到向上取整的以二为底的对数下界。条件是同层有足够资源，按一层算一步。两台加法器处理八个输入需要四步。参考程序遍历长度 1–257。
 * 01:36–02:44。线程编号从零起，输入从一开始。把跨度依次设成 16、8、4、2、1。驱动加载目标 sm_89 的 PTX 并运行。成片直接读取程序源码和全局内存回读结果，不展示未经验证的原生指令。
@@ -54,16 +54,16 @@
 
 ## 四组对照与创作判断
 
-1. [像素](../../../out/round3/pixel.mp4)、[三维](../../../out/round3/factory.mp4)、[平面](../../../out/round3/plain.mp4)、[信号](../../../out/round3/signal.mp4)、[混合](../../../out/round3/hybrid.mp4)各 625 帧，同 AAC。像素吊爪清楚表现等待，三维提供工位关系，波形可以复查每拍，但提前给出了后面的结果，不能拿来做盲测。混合版切换时要重新辨认位置。我更倾向用像素建立问题，再用图和波形核对。
-2. [连续移镜](../../../out/round3/flight.mp4)与[硬切](../../../out/round3/cut.mp4)各 423 帧，同 AAC。保留金砖和石台。连续版可以观察镜头怎么离开眼睛，硬切版能更早停下来读射线。俯视与命中是正片中的后续视图，没有逐个做独立变量测试。
-3. [定义](../../../out/round3/definition.mp4)、[现象](../../../out/round3/phenomenon.mp4)、[需求](../../../out/round3/need.mp4)、[预测](../../../out/round3/predict.mp4)共用揭示段。四版信息量、时长和提示程度不同，适合审阅讲法。试学时只给每人一版，另外统一说明满时禁写，再用三格迁移，分别记录预测与理由。分段教学研究给了暂停和按句回看的设计动机。实验条件涉及学习者主动控制，片内预留时间的效果还需测试。 [Mayer 与 Chandler](https://tecfa.unige.ch/tecfa/teaching/methodo/Mayer_Chandler01.pdf)
+1. [像素](../../../out/gpu/research/round3/pixel.mp4)、[三维](../../../out/gpu/research/round3/factory.mp4)、[平面](../../../out/gpu/research/round3/plain.mp4)、[信号](../../../out/gpu/research/round3/signal.mp4)、[混合](../../../out/gpu/research/round3/hybrid.mp4)各 625 帧，同 AAC。像素吊爪清楚表现等待，三维提供工位关系，波形可以复查每拍，但提前给出了后面的结果，不能拿来做盲测。混合版切换时要重新辨认位置。我更倾向用像素建立问题，再用图和波形核对。
+2. [连续移镜](../../../out/gpu/research/round3/flight.mp4)与[硬切](../../../out/gpu/research/round3/cut.mp4)各 423 帧，同 AAC。保留金砖和石台。连续版可以观察镜头怎么离开眼睛，硬切版能更早停下来读射线。俯视与命中是正片中的后续视图，没有逐个做独立变量测试。
+3. [定义](../../../out/gpu/research/round3/definition.mp4)、[现象](../../../out/gpu/research/round3/phenomenon.mp4)、[需求](../../../out/gpu/research/round3/need.mp4)、[预测](../../../out/gpu/research/round3/predict.mp4)共用揭示段。四版信息量、时长和提示程度不同，适合审阅讲法。试学时只给每人一版，另外统一说明满时禁写，再用三格迁移，分别记录预测与理由。分段教学研究给了暂停和按句回看的设计动机。实验条件涉及学习者主动控制，片内预留时间的效果还需测试。 [Mayer 与 Chandler](https://tecfa.unige.ch/tecfa/teaching/methodo/Mayer_Chandler01.pdf)
 4. 同一个五拍任务，像素、三维、图、信号和混合输出墙钟约 9.5、24.1、8.6、8.7、15.0 秒。Pillow 与 ModernGL 经过相同 NVENC 输出。单次运行且构图不同，尚不能据此排名渲染引擎。没有做商业离线工具、峰值显存或完整交互引擎的横评。
 
-独立艺术研究包含[像素码头](../../../out/round3/night.mp4)、[体素山谷](../../../out/round3/river.mp4)、[阵列雕塑](../../../out/round3/mill.mp4)、[基向量](../../../out/round3/basis.mp4)、[纹理对照](../../../out/round3/paint.mp4)。阵列是运动雕塑。数学片白箭头始终等于青箭头的两倍加黄箭头。纹理片参考迪士尼将线条运动与三维运动联系的制作思路，实际比较屏幕和静态场景坐标采样。局部纹理太轻，远看差别小，还需近景、移动物体和遮挡测试。未复现原片算法。 [Disney Animation 制作论文](https://disneyanimation.com/publications/computer-assisted-animation-of-line-and-paint-in-disneys-paperman/)
+独立艺术研究包含[像素码头](../../../out/gpu/research/round3/night.mp4)、[体素山谷](../../../out/gpu/research/round3/river.mp4)、[阵列雕塑](../../../out/gpu/research/round3/mill.mp4)、[基向量](../../../out/gpu/research/round3/basis.mp4)、[纹理对照](../../../out/gpu/research/round3/paint.mp4)。阵列是运动雕塑。数学片白箭头始终等于青箭头的两倍加黄箭头。纹理片参考迪士尼将线条运动与三维运动联系的制作思路，实际比较屏幕和静态场景坐标采样。局部纹理太轻，远看差别小，还需近景、移动物体和遮挡测试。未复现原片算法。 [Disney Animation 制作论文](https://disneyanimation.com/publications/computer-assisted-animation-of-line-and-paint-in-disneys-paperman/)
 
 ## 复验与交接
 
-[分片检测](../../../out/round3/qc.json) · [合辑检测](../../../out/round3/collection.json) · [关键帧](../../../out/round3/focus.jpg) · [回归程序](film03/proof.py)
+[分片检测](../../../out/gpu/research/round3/qc.json) · [合辑检测](../../../out/gpu/research/round3/collection.json) · [关键帧](../../../out/gpu/research/round3/focus.jpg) · [回归程序](film03/proof.py)
 
 初版出现未接收的丙滑向出口，原因是位置函数把未入队和已出队合并处理。修复后检查持有者、基线和改版第 4 拍终态，回读 MP4 六个时刻的像素块。再测同一相机复现、字幕局部改动和截断暂存文件拒收。最终三片渲染分别约 78、107、79 秒。草稿在新增源码和实测段之前生成，最终版以正式 MP4 为准。
 

@@ -1,6 +1,6 @@
 # ART-01 · 画面与动作审阅
 
-[看片与图版](../../../out/round1/index.html) · [同一时刻的 15 帧](../../../out/round1/board.jpg) · [访存四帧](../../../out/round1/access.jpg)
+[看片与图版](../../../out/gpu/research/round1/index.html) · [同一时刻的 15 帧](../../../out/gpu/research/round1/board.jpg) · [访存四帧](../../../out/gpu/research/round1/access.jpg)
 
 ## 参考库如何用于镜头
 
@@ -18,9 +18,9 @@
 
 ## 九张本地图版
 
-[1](../../../out/round1/refs/1.jpg) 和 [2](../../../out/round1/refs/2.jpg) 分别展示对齐与跨步访问。使用编号和高亮格代替交叉箭头，代价是观众要先知道哪一个线程对应哪一个格。 [3](../../../out/round1/refs/3.jpg) 将块和矩阵画在一起，可用于解释一个块覆盖哪些输出。[4](../../../out/round1/refs/4.jpg) 以文字概括 coalescing，适合查词，单看页上术语很难预测地址。
+[1](../../../out/gpu/research/round1/refs/1.jpg) 和 [2](../../../out/gpu/research/round1/refs/2.jpg) 分别展示对齐与跨步访问。使用编号和高亮格代替交叉箭头，代价是观众要先知道哪一个线程对应哪一个格。 [3](../../../out/gpu/research/round1/refs/3.jpg) 将块和矩阵画在一起，可用于解释一个块覆盖哪些输出。[4](../../../out/gpu/research/round1/refs/4.jpg) 以文字概括 coalescing，适合查词，单看页上术语很难预测地址。
 
-[5](../../../out/round1/refs/5.jpg) 与 [6](../../../out/round1/refs/6.jpg) 展现芯片整体和存储层次。两页选取的抽象层不同，不能数格子比较两个厂商的算力。[7](../../../out/round1/refs/7.jpg) 把 SRAM、HBM 与分块算法联系起来，[8](../../../out/round1/refs/8.jpg) 给出指定条件下的实验结果。将机制和测量分开展示，让观众先给预测。[9](../../../out/round1/refs/9.jpg) 固定坐标语法比较多颗处理器，可用于教学中改变峰值和带宽两个约束。
+[5](../../../out/gpu/research/round1/refs/5.jpg) 与 [6](../../../out/gpu/research/round1/refs/6.jpg) 展现芯片整体和存储层次。两页选取的抽象层不同，不能数格子比较两个厂商的算力。[7](../../../out/gpu/research/round1/refs/7.jpg) 把 SRAM、HBM 与分块算法联系起来，[8](../../../out/gpu/research/round1/refs/8.jpg) 给出指定条件下的实验结果。将机制和测量分开展示，让观众先给预测。[9](../../../out/gpu/research/round1/refs/9.jpg) 固定坐标语法比较多颗处理器，可用于教学中改变峰值和带宽两个约束。
 
 ## 实际样片
 

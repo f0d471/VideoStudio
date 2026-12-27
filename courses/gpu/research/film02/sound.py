@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[4]/"tools"))
 from voice_asset import asset_path
 import numpy as np, pathlib,hashlib,subprocess,json,wave,re
 from pathlib import Path
-root=Path('../../../../out/round2')
+root=Path('../../../../out/gpu/research/round2')
 rate=24000
 rng=np.random.default_rng(27)
 data=[];frames=0;timeline={};sub=[]

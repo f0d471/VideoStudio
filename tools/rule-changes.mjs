@@ -32,10 +32,14 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const files=git('ls-tree','-r','--name-only',base).split(/\r?\n/)
     .filter(p=>/^(docs|courses\/[^/]+)\/rules\.json$/.test(p));
   check(files.includes('docs/rules.json'),'基线缺少共享规范');
-  const current=['docs/rules.json',...readdirSync(cwd+'courses').map(d=>'courses/'+d+'/rules.json')
+  const current=['docs/rules.json',...(existsSync(cwd+'courses') ? readdirSync(cwd+'courses') : []).map(d=>'courses/'+d+'/rules.json')
     .filter(p=>existsSync(cwd+p))];
+  // Resolve only historical, flat document locations. Current citations are compared verbatim.
+  const migrate = source => source.replace(/docs\/(quality|assessment|language|teaching|information|agenda)\.md/g,
+    (_,name) => 'docs/'+({quality:'studio',information:'visual',agenda:'history'}[name] ?? 'teaching')+'/'+name+'.md');
   const load=(paths,read)=>paths.flatMap(path=>JSON.parse(read(path)).map(r=>({...r,path})));
-  const delta=changes(load(files,p=>git('show',base+':'+p)),load(current,p=>readFileSync(cwd+p,'utf8')));
+  const previous=load(files,p=>git('show',base+':'+p)).map(r=>({...r,source:migrate(r.source)}));
+  const delta=changes(previous,load(current,p=>readFileSync(cwd+p,'utf8')));
   for (const d of delta) console.log(d.review?'需确认':'复核',d.id,d.detail);
   console.log('对照',base,'变动',delta.length,'待确认',delta.filter(d=>d.review).length);
   if(delta.some(d=>d.review)) process.exitCode=1;

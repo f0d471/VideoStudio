@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>屋檐上的点 · Architecture Studio</title>
+<title>屋檐上的点 · VideoStudio</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:92%;max-width:1280px;background:#f7f4ed;color:#1c303a;font:16px/1.8 "Microsoft YaHei",sans-serif}header{margin:3em 0 1.2em;display:flex;justify-content:space-between;letter-spacing:.08em;border-top:2px solid;padding-top:12px}a{color:#145f76;text-decoration:none}h1{font:700 clamp(34px,5vw,75px)/1.2 SimSun,serif;margin:36px 0 12px}h2{margin:2.4em 0 .3em;border-top:1px solid #97a09e;padding-top:1em}p{max-width:55em}video{display:block;width:100%;aspect-ratio:16/9;background:#ebe4d6}button,select{cursor:pointer;padding:10px 16px;color:inherit;background:#e9e7dd;border:0;font:inherit;margin:4px 6px 4px 0}button.active,button:hover{background:#164657;color:white}small,strong{color:#a23e26}nav{margin:18px 0}#strip,#refs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}img{display:block;width:100%}#refs img{background:white;object-fit:contain;height:340px}section{background:#fffdf7;padding:24px;margin-top:14px}#graph button{font-size:14px;text-align:left;padding:7px 12px}#graph{margin:18px 0}#graph button.parent{box-shadow:inset 0 -3px #ab4226}#graph button.child{box-shadow:inset 0 -3px #247693}#detail{overflow-wrap:anywhere}summary{cursor:pointer}footer{margin:4em 0} @media(max-width:730px){#refs,#strip{grid-template-columns:1fr}header{display:block}button{padding:5px 8px}}
 </style>
-<header><b>ARCHITECTURE STUDIO　/　01</b><div><a href="#map">知识地图</a>　<a href="#library">参考图版</a>　<a href="#reading">研究报告</a></div></header>
+<header><b>VideoStudio　/　01</b><div><a href="#map">知识地图</a>　<a href="#library">参考图版</a>　<a href="#reading">研究报告</a></div></header>
 <h1>屋檐上的点</h1>
 <p>同一组数字，先描述一个顶点的位置，再变成程序需要读取的数据。前三版可在同一时刻切换，第四段用本机实测解释访存。全部为无声视觉样片。</p>
 <nav id="movies"></nav>
@@ -43,5 +43,5 @@ function show(id){
 }
 show('coalesce')
 cards.forEach((label,i)=>$('#refs').insertAdjacentHTML('beforeend','<a href="refs/'+(i+1)+'.jpg"><img loading="lazy" src="refs/'+(i+1)+'.jpg">'+label+'</a>'))
-for(const [file,name] of [['round1','专题推导'],['learning-01','教学研究'],['art-review','视觉评审'],['bench-01','性能与复现']])$('footer').insertAdjacentHTML('beforeend','<a href="../../courses/gpu/research/'+file+'.md">'+name+'</a>　　 ')
+for(const [file,name] of [['round1','专题推导'],['learning-01','教学研究'],['art-review','视觉评审'],['bench-01','性能与复现']])$('footer').insertAdjacentHTML('beforeend','<a href="../../../../courses/gpu/research/'+file+'.md">'+name+'</a>　　 ')
 </script></html>

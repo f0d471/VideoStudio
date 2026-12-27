@@ -2,7 +2,7 @@ from pathlib import Path
 import json,subprocess,os,sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools'))
 import sdr709
-os.chdir('../../../../out/round2')
+os.chdir('../../../../out/gpu/research/round2')
 tl=json.loads(Path('timeline.json').read_text(encoding='utf8'))
 def run(*args):subprocess.run(['ffmpeg','-hide_banner','-nostdin','-loglevel','error','-y',*args],check=True)
 def time(f):
